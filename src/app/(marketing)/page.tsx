@@ -6,30 +6,74 @@ import "./marketing.css";
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "";
 
-const faqs = [
+interface FaqItem {
+  q: string;
+  a: string;
+}
+
+const FAQS: FaqItem[] = [
   {
-    q: "What is Chow45?",
-    a: "Chow45 is a modern, fast food delivery marketplace built for students, staff, and residents around OOU Sagamu campus and Sagamu town.",
+    q: "Where does Chow45 deliver?",
+    a: "Chow45 is actively operating across OOU Sagamu Medical Campus (OSUTH, Clinical Hostels, Faculty of Clinical Sciences) and OGITECH Ibogun Campus (Student Village, College of Engineering), plus surrounding student residential lodges and hotspots.",
   },
   {
-    q: "How fast is delivery?",
-    a: "Most orders from nearby campus vendors and cafeterias arrive within 15 to 30 minutes, delivered right to your hostel, hall, or department.",
+    q: "How long does delivery take?",
+    a: "Most orders arrive within 15 to 25 minutes. Once your meal is prepared, our dedicated campus dispatch riders pick it up and deliver it straight to your hostel gate, hall room, or faculty block.",
   },
   {
-    q: "How do I order food?",
-    a: "Enter your delivery location or hostel above, choose your favourite meals from verified vendors, and check out securely in a few taps.",
+    q: "Can I become a Chow45 vendor?",
+    a: "Yes! If you run a cafeteria, kitchen, bakery, or student meal brand around campus, you can sign up on our Vendor Portal in under 5 minutes to receive instant digital orders, automated dispatch, and daily payouts.",
   },
   {
-    q: "Can I sell food on Chow45 as a vendor?",
-    a: "Yes! If you run a cafeteria, kitchen, or food business around campus, you can sign up as a vendor to receive digital orders and grow your sales.",
+    q: "How do riders get paid?",
+    a: "Chow45 riders earn competitive delivery fees for every completed dropoff plus 100% of customer tips. Earnings accumulate in your rider wallet and can be withdrawn directly to your Nigerian bank account anytime.",
+  },
+];
+
+const DISHES = [
+  {
+    id: "jollof",
+    tag: "CAMPUS CLASSIC",
+    title: "Jollof Rice & Turkey",
+    price: "₦1,800",
+    image: "/marketing/dish_jollof_hd.png",
+    cardBg: "#FEF08A",
+    borderColor: "#FDE047",
+    badgeBg: "#FEF9C3",
+    badgeText: "#854D0E",
   },
   {
-    q: "Can I earn money as a dispatch rider?",
-    a: "Absolutely. Chow45 is onboarding student and local riders for flexible campus deliveries with transparent per-order payouts.",
+    id: "egusi",
+    tag: "LOCAL FAVORITE",
+    title: "Egusi & Semovita",
+    price: "₦1,400",
+    image: "/marketing/dish_egusi_hd.png",
+    cardBg: "#DCFCE7",
+    borderColor: "#86EFAC",
+    badgeBg: "#F0FDF4",
+    badgeText: "#166534",
   },
   {
-    q: "What payment methods are supported?",
-    a: "We support seamless online payments via debit cards, bank transfers, and student-friendly wallet balance.",
+    id: "ofada",
+    tag: "HOT & SPICY",
+    title: "Ofada rice & Sauce",
+    price: "₦1,500",
+    image: "/marketing/dish_ofada_hd.png",
+    cardBg: "#F3E8FF",
+    borderColor: "#D8B4FE",
+    badgeBg: "#FAF5FF",
+    badgeText: "#6B21A8",
+  },
+  {
+    id: "fried_rice",
+    tag: "AFTER-CLASS FUEL",
+    title: "Fried Rice & Chicken",
+    price: "₦1,900",
+    image: "/marketing/dish_fried_rice_hd.png",
+    cardBg: "#FFEDD5",
+    borderColor: "#FDBA74",
+    badgeBg: "#FFF7ED",
+    badgeText: "#9A3412",
   },
 ];
 
@@ -45,7 +89,7 @@ function useReveal() {
           observer.unobserve(entry.target);
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.08 }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -75,10 +119,8 @@ function Reveal({
 
 export default function MarketingPage() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [modalOpen, setModalOpen] = useState(false);
-  const [modalRole, setModalRole] = useState<"customer" | "vendor" | "rider">("customer");
   const [addressInput, setAddressInput] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   // Campus modal prompt state
   const [campusPromptOpen, setCampusPromptOpen] = useState(false);
@@ -113,14 +155,6 @@ export default function MarketingPage() {
     ],
   };
 
-  // Check if visitor has selected a campus; if not, open campus popup immediately
-  useEffect(() => {
-    const savedCampus = localStorage.getItem("chow45_selected_campus");
-    if (!savedCampus) {
-      setCampusPromptOpen(true);
-    }
-  }, []);
-
   // If a vendor visits chow45.app, automatically redirect directly to the vendor dashboard
   useEffect(() => {
     try {
@@ -147,14 +181,6 @@ export default function MarketingPage() {
       })
       .catch(() => {});
   }, []);
-
-  const openModal = (role: "customer" | "vendor" | "rider" = "customer") => {
-    setModalRole(role);
-    setSubmitted(false);
-    setModalOpen(true);
-  };
-
-  const closeModal = () => setModalOpen(false);
 
   const handleSelectCampus = (campus: "sagamu" | "ibogun") => {
     setChosenCampus(campus);
@@ -249,54 +275,70 @@ export default function MarketingPage() {
     setIsSearchingAutocomplete(true);
 
     autocompleteTimerRef.current = setTimeout(async () => {
-      const q = val.trim().toLowerCase();
-      const campus = chosenCampus;
-      const localMatches = (CAMPUS_LANDMARKS[campus] || [])
-        .filter((l) => l.name.toLowerCase().includes(q) || l.sub.toLowerCase().includes(q))
-        .map((l) => ({ text: l.name, sub: l.sub, lat: l.lat, lng: l.lng, isCampus: true }));
-
-      let googleMatches: Array<{ text: string; sub: string; placeId?: string; isCampus: boolean }> = [];
       try {
-        const campusContext = campus === "ibogun" ? "Ibogun" : "Sagamu";
-        const res = await fetch(`/api/geocode/autocomplete?q=${encodeURIComponent(val + " " + campusContext)}`);
+        const query = val.trim();
+        const campusKey = chosenCampus;
+        const campusBias = campusKey === "ibogun" ? "6.7200,3.3900" : "6.8400,3.6500";
+
+        const landmarks = (CAMPUS_LANDMARKS[campusKey] || []).filter(
+          (l) =>
+            l.name.toLowerCase().includes(query.toLowerCase()) ||
+            l.sub.toLowerCase().includes(query.toLowerCase())
+        );
+
+        const localSuggestions = landmarks.map((l) => ({
+          text: l.name,
+          sub: l.sub,
+          lat: l.lat,
+          lng: l.lng,
+          isCampus: true,
+        }));
+
+        const res = await fetch(
+          `/api/geocode/autocomplete?q=${encodeURIComponent(query)}&location=${campusBias}`
+        );
+        let apiSuggestions: any[] = [];
         if (res.ok) {
           const data = await res.json();
-          if (Array.isArray(data.results)) {
-            googleMatches = data.results.map((r: any) => ({
-              text: r.text || r.placeName.split(",")[0],
-              sub: r.placeName,
-              placeId: r.placeId,
-              isCampus: false,
+          if (Array.isArray(data.suggestions)) {
+            apiSuggestions = data.suggestions.map((s: any) => ({
+              text: s.text || s.description || s.main_text || query,
+              sub: s.sub || s.secondary_text || (campusKey === "ibogun" ? "Ibogun, Ogun State" : "Sagamu, Ogun State"),
+              placeId: s.placeId || s.place_id,
             }));
           }
         }
-      } catch {}
 
-      setIsSearchingAutocomplete(false);
-      const seen = new Set<string>();
-      const combined: Array<{ text: string; sub: string; placeId?: string; lat?: number; lng?: number; isCampus?: boolean }> = [];
-      [...localMatches, ...googleMatches].forEach((item) => {
-        const k = item.text.toLowerCase().trim();
-        if (!seen.has(k)) {
-          seen.add(k);
-          combined.push(item);
-        }
-      });
-
-      setAutocompleteSuggestions(combined.slice(0, 6));
-      setAutocompleteOpen(combined.length > 0);
-    }, 220);
+        const combined = [...localSuggestions, ...apiSuggestions].slice(0, 6);
+        setAutocompleteSuggestions(combined);
+        setAutocompleteOpen(combined.length > 0);
+      } catch {
+        setAutocompleteOpen(false);
+      } finally {
+        setIsSearchingAutocomplete(false);
+      }
+    }, 280);
   };
 
-  const handleSelectAutocompleteSuggestion = async (s: { text: string; sub: string; placeId?: string; lat?: number; lng?: number }) => {
-    setCampusAddress(s.text);
+  const handleSelectSuggestion = async (sug: {
+    text: string;
+    sub: string;
+    placeId?: string;
+    lat?: number;
+    lng?: number;
+    isCampus?: boolean;
+  }) => {
+    setCampusAddress(sug.text);
     setAutocompleteOpen(false);
 
-    if (s.lat && s.lng) {
-      setSelectedCoords({ lat: s.lat, lng: s.lng });
-    } else if (s.placeId) {
+    if (sug.lat && sug.lng) {
+      setSelectedCoords({ lat: sug.lat, lng: sug.lng });
+      return;
+    }
+
+    if (sug.placeId) {
       try {
-        const res = await fetch(`/api/geocode/details?placeId=${encodeURIComponent(s.placeId)}`);
+        const res = await fetch(`/api/geocode/place-details?placeId=${encodeURIComponent(sug.placeId)}`);
         if (res.ok) {
           const data = await res.json();
           if (data.lat && data.lng) {
@@ -367,82 +409,68 @@ export default function MarketingPage() {
     }
   };
 
-  const handleModalSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const triggerOrderNow = () => {
     const savedCampus = localStorage.getItem("chow45_selected_campus");
     if (!savedCampus) {
-      if (addressInput.trim()) setCampusAddress(addressInput.trim());
       setCampusPromptOpen(true);
-      return;
+    } else {
+      window.location.href = "/app";
     }
-    setSubmitted(true);
   };
 
   return (
-    <div className="min-h-screen bg-[#fafafa] text-black flex flex-col font-sans selection:bg-[#00a205] selection:text-white">
+    <div className="min-h-screen bg-[#FFFFFF] text-black flex flex-col font-sans selection:bg-[#00a205] selection:text-white">
       {/* =====================================================================
-          NAVIGATION BAR (Minimal, compact, conversion-first)
+          1. NAVIGATION BAR (Clean, white/off-white, pill CTAs)
           ===================================================================== */}
-      <header className="sticky top-0 z-40 bg-[#fafafa]/90 backdrop-blur-md border-b border-[#e5e7eb] px-4 sm:px-8 py-3.5">
+      <header className="sticky top-0 z-40 bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#EBEBEB] px-4 sm:px-8 py-3.5">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
           {/* Brand Logo */}
           <Link href="/" className="flex items-center gap-2.5">
             <img
               src="/logo.png"
               alt="Chow45 Logo"
-              className="h-9 w-9 object-contain rounded-full border border-[#e5e7eb] p-0.5 bg-white"
+              className="h-8 w-8 object-contain rounded-md"
             />
-            <span className="font-bold text-xl tracking-tight text-black">
+            <span className="font-extrabold text-xl tracking-tight text-black">
               Chow<span className="text-[#00a205]">45</span>
             </span>
           </Link>
 
-          {/* Desktop Links */}
-          <nav className="hidden md:flex items-center gap-8">
-            <a
-              href="#how-it-works"
-              className="text-sm font-medium text-[#374151] hover:text-black transition"
-            >
+          {/* Desktop Nav Links */}
+          <nav className="hidden md:flex items-center gap-8 text-[14px] font-medium text-[#4B5563]">
+            <a href="#how-it-works" className="hover:text-black transition">
               How it works
             </a>
-            <a
-              href="#vendors"
-              className="text-sm font-medium text-[#374151] hover:text-black transition"
-            >
+            <a href="#vendors" className="hover:text-black transition">
               For vendors
             </a>
-            <Link
-              href="/rider"
-              className="text-sm font-medium text-[#374151] hover:text-black transition"
-            >
+            <Link href="/rider" className="hover:text-black transition">
               For riders
             </Link>
-            <a
-              href="#faq"
-              className="text-sm font-medium text-[#374151] hover:text-black transition"
-            >
+            <a href="#faq" className="hover:text-black transition">
               FAQ
             </a>
           </nav>
 
-          {/* Action CTAs */}
-          <div className="flex items-center gap-3">
+          {/* Right Action Buttons */}
+          <div className="flex items-center gap-4">
             <Link
               href="/app"
-              className="text-sm font-medium text-black px-3 py-2 hover:text-[#00a205] transition"
+              className="text-[14px] font-medium text-[#111827] hover:text-[#00a205] transition"
             >
-              Sign In
+              Sign in
             </Link>
-            <Link
-              href="/app"
-              className="inline-flex items-center justify-center bg-black text-white text-sm font-medium px-6 py-2.5 rounded-full hover:bg-neutral-800 transition min-h-[44px]"
+            <button
+              onClick={triggerOrderNow}
+              className="bg-black text-white text-[13px] sm:text-[14px] font-semibold px-5 py-2.5 rounded-full hover:bg-neutral-800 transition shadow-sm"
             >
-              Order Food
-            </Link>
+              Order food now
+            </button>
             {/* Mobile hamburger */}
             <button
               onClick={() => setMenuOpen(!menuOpen)}
-              className="md:hidden flex items-center justify-center p-2 rounded-full border border-[#e5e7eb] text-black"
+              className="md:hidden flex items-center justify-center p-2 rounded-full border border-[#E5E7EB] text-black"
               aria-label="Toggle navigation menu"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -456,9 +484,9 @@ export default function MarketingPage() {
           </div>
         </div>
 
-        {/* Mobile Dropdown */}
+        {/* Mobile Dropdown Menu */}
         {menuOpen && (
-          <div className="md:hidden border-t border-[#e5e7eb] mt-3 pt-4 pb-3 flex flex-col gap-3">
+          <div className="md:hidden border-t border-[#E5E7EB] mt-3 pt-4 pb-3 flex flex-col gap-3 px-2">
             <a
               href="#how-it-works"
               onClick={() => setMenuOpen(false)}
@@ -488,49 +516,69 @@ export default function MarketingPage() {
               FAQ
             </a>
             <div className="pt-2 flex flex-col gap-2">
-              <Link
-                href="/app"
-                className="w-full text-center bg-black text-white text-sm font-medium py-3 rounded-full"
+              <button
+                onClick={() => {
+                  setMenuOpen(false);
+                  triggerOrderNow();
+                }}
+                className="w-full text-center bg-black text-white text-sm font-semibold py-3 rounded-full"
               >
-                Launch Marketplace App
-              </Link>
+                Order food now
+              </button>
             </div>
           </div>
         )}
       </header>
 
-      {/* =====================================================================
-          HERO SECTION (Spacious, bold headline, green highlight, pill address)
-          ===================================================================== */}
       <main className="flex-1">
-        <section className="pt-16 pb-20 md:pt-24 md:pb-32 px-4 sm:px-8">
-          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-            {/* Left Content (7 Cols) */}
+        {/* =====================================================================
+            2. HERO SECTION (Headline with curved green swoosh + Green graphic)
+            ===================================================================== */}
+        <section className="pt-10 pb-16 md:pt-16 md:pb-24 px-4 sm:px-8 max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+            {/* Left Column (Hero copy + Search input) */}
             <div className="lg:col-span-7 flex flex-col items-start text-left">
-              {/* Pill Location Tag */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#e5e7eb] text-xs font-semibold text-black mb-6">
+              {/* Location Badge */}
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F3F4F6] border border-[#E5E7EB] text-xs font-semibold text-[#111827] mb-6">
                 <span className="w-2 h-2 rounded-full bg-[#00a205] animate-pulse" />
-                <span>OOU Sagamu Campus &amp; Sagamu Town</span>
+                <span>Now live on Sagamu &amp; Ibogun campuses</span>
               </div>
 
-              {/* Display Headline */}
-              <h1 className="text-[44px] sm:text-[68px] lg:text-[84px] font-bold text-black tracking-[-2px] sm:tracking-[-3px] lg:tracking-[-4px] leading-[1.04] mb-6">
-                Your favourite food,{" "}
-                <span className="text-[#00a205]">delivered fast.</span>
+              {/* Bold Main Headline: Hunger handled. */}
+              <h1 className="text-[52px] sm:text-[68px] lg:text-[80px] font-extrabold text-[#111827] tracking-tight leading-[1.04] mb-5">
+                Hunger <br />
+                <span className="relative inline-block text-[#00a205]">
+                  handled.
+                  {/* Organic Green Underline Swoosh */}
+                  <svg
+                    className="absolute -bottom-3 left-0 w-full h-5 text-[#00a205] pointer-events-none overflow-visible"
+                    viewBox="0 0 250 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M 5,14 Q 75,23 150,17 Q 210,12 235,13 Q 248,14 242,8 Q 235,1 222,8 Q 200,19 165,21"
+                      stroke="currentColor"
+                      strokeWidth="4.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
               </h1>
 
-              {/* Body Text */}
-              <p className="text-[17px] sm:text-[18px] text-[#4b5563] leading-[26px] max-w-xl mb-9">
-                Hungry on campus? Order delicious Nigerian meals, quick snacks, and drinks from verified vendors in Sagamu straight to your hostel or desk.
+              {/* Sub-headline */}
+              <p className="text-[17px] sm:text-[18px] text-[#4B5563] leading-[26px] max-w-xl mb-8 mt-2">
+                Find trusted local meals, see the full cost, and follow your delivery from kitchen to hostel.
               </p>
 
-              {/* Pill Address / Search Input + Primary CTA */}
+              {/* Location Input Bar with "Find food" button */}
               <form
                 onSubmit={handleSearchSubmit}
-                className="w-full max-w-xl bg-white border border-[#e5e7eb] rounded-full p-2 pl-5 flex items-center gap-3 transition focus-within:border-black focus-within:ring-1 focus-within:ring-black"
+                className="w-full max-w-xl bg-white border border-[#D1D5DB] rounded-full p-2 pl-5 flex items-center gap-3 shadow-sm hover:border-[#9CA3AF] transition focus-within:border-black focus-within:ring-1 focus-within:ring-black mb-6"
               >
                 <span className="text-[#00a205] flex-shrink-0">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
                     <circle cx="12" cy="10" r="3" />
                   </svg>
@@ -539,66 +587,46 @@ export default function MarketingPage() {
                   type="text"
                   value={addressInput}
                   onChange={(e) => setAddressInput(e.target.value)}
-                  placeholder="Enter your delivery address or hostel..."
-                  className="flex-1 bg-transparent border-none outline-none text-black placeholder:text-[#9ca3af] text-sm sm:text-base font-normal min-w-0"
+                  placeholder="Where are you on campus?"
+                  className="flex-1 bg-transparent border-none outline-none text-[#111827] placeholder:text-[#9CA3AF] text-sm sm:text-base font-medium min-w-0"
                 />
                 <button
                   type="submit"
-                  className="bg-black text-white px-7 py-3 rounded-full text-sm sm:text-base font-medium min-h-[48px] hover:bg-neutral-800 transition flex items-center gap-2 flex-shrink-0"
+                  className="bg-black text-white px-6 sm:px-7 py-3 rounded-full text-sm sm:text-base font-semibold hover:bg-neutral-800 transition flex items-center gap-2 flex-shrink-0"
                 >
-                  <span>Find Food</span>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <span>Find food</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <line x1="5" y1="12" x2="19" y2="12" />
                     <polyline points="12 5 19 12 12 19" />
                   </svg>
                 </button>
               </form>
 
-              {/* App Store Download Badges */}
-              <div className="mt-9 flex flex-wrap items-center gap-3">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#6b7280]">
-                  Get the app:
+              {/* Micro Trust Strip */}
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-[#4B5563]">
+                <span className="flex items-center gap-1.5">
+                  <span className="text-[#00a205]">⚡</span> 15–25m delivery
                 </span>
-                <button
-                  type="button"
-                  onClick={() => openModal("customer")}
-                  className="inline-flex items-center gap-2.5 bg-black text-white px-5 py-2.5 rounded-full text-xs font-medium hover:bg-neutral-800 transition"
-                >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M3.609 1.814L13.792 12 3.61 22.186c-.378-.445-.61-.994-.61-1.614V3.428c0-.62.232-1.169.61-1.614zm11.3 11.3l2.427-2.427-9.52-5.498 7.093 7.925zm0 1.772l-7.093 7.925 9.52-5.498-2.427-2.427zm1.114-1.114l3.528-2.037c.875-.505.875-1.332 0-1.838l-3.528-2.037-2.022 2.022 2.022 2.053z" />
-                  </svg>
-                  <span>Google Play</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => openModal("customer")}
-                  className="inline-flex items-center gap-2.5 bg-black text-white px-5 py-2.5 rounded-full text-xs font-medium hover:bg-neutral-800 transition"
-                >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.86c.66-.82 1.11-1.96.99-3.1-.96.04-2.12.64-2.8 1.44-.6.69-1.13 1.83-1 2.94 1.07.08 2.16-.46 2.81-1.28z" />
-                  </svg>
-                  <span>App Store</span>
-                </button>
+                <span className="text-[#D1D5DB]">•</span>
+                <span className="flex items-center gap-1.5">
+                  <span className="text-[#00a205]">🔒</span> Secure Paystack checkout
+                </span>
+                <span className="text-[#D1D5DB]">•</span>
+                <span className="flex items-center gap-1.5">
+                  <span className="text-[#00a205]">📍</span> Live GPS tracking
+                </span>
               </div>
             </div>
 
-            {/* Right Graphic / Food Showcase (5 Cols) */}
-            <div className="lg:col-span-5 relative">
-              <div className="relative rounded-2xl border border-[#e5e7eb] bg-white overflow-hidden">
-                <img
-                  src="/app/hero-food-bg.jpg"
-                  alt="Delicious Meals on Chow45"
-                  className="w-full h-[380px] sm:h-[460px] object-cover"
-                />
-                {/* Floating pill badge 1: Speed */}
-                <div className="absolute top-4 left-4 inline-flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2 rounded-full border border-[#e5e7eb] text-xs font-semibold text-black">
-                  <span className="text-[#00a205]">⚡</span>
-                  <span>15–25 min campus delivery</span>
-                </div>
-                {/* Floating pill badge 2: Popularity */}
-                <div className="absolute bottom-4 right-4 inline-flex items-center gap-2 bg-black text-white px-4 py-2 rounded-full text-xs font-medium">
-                  <span className="text-[#00a205]">🛵</span>
-                  <span>Fast campus delivery</span>
+            {/* Right Column: Hero Graphic Matching Mockup Exactly */}
+            <div className="lg:col-span-5 flex justify-center lg:justify-end">
+              <div className="relative w-full max-w-[440px] group">
+                <div className="relative rounded-[28px] overflow-hidden shadow-2xl transition duration-500 hover:scale-[1.01]">
+                  <img
+                    src="/marketing/hero_graphic_hd.png"
+                    alt="Delicious Campus Meals on Chow45"
+                    className="w-full h-auto object-cover rounded-[28px]"
+                  />
                 </div>
               </div>
             </div>
@@ -606,695 +634,648 @@ export default function MarketingPage() {
         </section>
 
         {/* =====================================================================
-            HOW IT WORKS SECTION (3 Flat Bordered Cards, 8px radius)
+            3. TICKER MARQUEE STRIP (Pure Black with Neon Green Bullets)
             ===================================================================== */}
-        <section id="how-it-works" className="py-20 md:py-28 bg-white border-y border-[#e5e7eb] px-4 sm:px-8">
-          <div className="max-w-7xl mx-auto">
-            <Reveal className="text-center max-w-2xl mx-auto mb-16">
-              <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-black mb-4">
-                How it <span className="text-[#00a205]">works</span>
-              </h2>
-              <p className="text-[17px] text-[#4b5563] leading-relaxed">
-                Enjoy hassle-free food delivery in three straightforward steps.
-              </p>
-            </Reveal>
+        <section className="bg-[#0B0F0C] border-y border-[#1F2937] py-3.5 overflow-hidden">
+          <div className="animate-marquee flex items-center gap-8 whitespace-nowrap text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white">
+            <span className="flex items-center gap-8">
+              <span>OSUTH SAGAMU CAMPUS</span>
+              <span className="text-[#00e055]">•</span>
+              <span>OGITECH IBOGUN CAMPUS</span>
+              <span className="text-[#00e055]">•</span>
+              <span>NO HIDDEN FEES</span>
+              <span className="text-[#00e055]">•</span>
+              <span>REAL-TIME TRACKING</span>
+              <span className="text-[#00e055]">•</span>
+              <span>TRUSTED LOCAL KITCHENS</span>
+              <span className="text-[#00e055]">•</span>
+              <span>FAST HOSTEL DISPATCH</span>
+              <span className="text-[#00e055]">•</span>
+            </span>
+            {/* Duplicate for infinite seamless scroll */}
+            <span className="flex items-center gap-8" aria-hidden="true">
+              <span>OSUTH SAGAMU CAMPUS</span>
+              <span className="text-[#00e055]">•</span>
+              <span>OGITECH IBOGUN CAMPUS</span>
+              <span className="text-[#00e055]">•</span>
+              <span>NO HIDDEN FEES</span>
+              <span className="text-[#00e055]">•</span>
+              <span>REAL-TIME TRACKING</span>
+              <span className="text-[#00e055]">•</span>
+              <span>TRUSTED LOCAL KITCHENS</span>
+              <span className="text-[#00e055]">•</span>
+              <span>FAST HOSTEL DISPATCH</span>
+              <span className="text-[#00e055]">•</span>
+            </span>
+          </div>
+        </section>
 
+        {/* =====================================================================
+            4. HOW IT WORKS SECTION (Deep Black background, 3 Cards)
+            ===================================================================== */}
+        <section id="how-it-works" className="bg-[#0B0F0C] text-white py-20 px-4 sm:px-8">
+          <div className="max-w-7xl mx-auto">
+            {/* Top Green Tag */}
+            <div className="text-[11px] font-bold tracking-widest uppercase text-[#00e055] mb-4">
+              HOW CHOW45 WORKS
+            </div>
+
+            {/* Header Split: Left Title, Right Description */}
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start mb-12">
+              <div className="md:col-span-7">
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-[1.1]">
+                  From craving to <br />
+                  eating. Fast.
+                </h2>
+              </div>
+              <div className="md:col-span-5">
+                <p className="text-sm sm:text-base text-[#9CA3AF] leading-relaxed">
+                  No guesswork. No walking across campus under the hot sun. Just hot meals delivered straight to your hostel or faculty block.
+                </p>
+              </div>
+            </div>
+
+            {/* 3 Steps Cards Grid */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {[
-                {
-                  step: "01",
-                  title: "Set your location",
-                  desc: "Choose your campus hostel, lecture hall, or address in Sagamu to see active nearby kitchens.",
-                  icon: "📍",
-                },
-                {
-                  step: "02",
-                  title: "Choose your chow",
-                  desc: "Browse authentic dishes, snacks, and drinks from top vendors with real student prices.",
-                  icon: "🍲",
-                },
-                {
-                  step: "03",
-                  title: "Rider delivers fast",
-                  desc: "Track your food order in real-time as a dedicated rider brings it hot to your doorstep.",
-                  icon: "🛵",
-                },
-              ].map((item, idx) => (
-                <Reveal key={item.step} delay={idx > 0}>
-                  <div className="h-full bg-[#fafafa] border border-[#e5e7eb] rounded-lg p-6 sm:p-8 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between mb-6">
-                        <span className="text-3xl">{item.icon}</span>
-                        <span className="text-xs font-bold text-[#6b7280] tracking-widest uppercase">
-                          STEP {item.step}
-                        </span>
-                      </div>
-                      <h3 className="text-xl font-bold text-black mb-3">
-                        {item.title}
-                      </h3>
-                      <p className="text-sm text-[#4b5563] leading-relaxed">
-                        {item.desc}
-                      </p>
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        
-
-        {/* =====================================================================
-            PARTNER SECTIONS: FOR VENDORS & FOR RIDERS (2 Column Cards)
-            ===================================================================== */}
-        <section id="vendors" className="py-20 md:py-28 bg-white border-t border-[#e5e7eb] px-4 sm:px-8">
-          <div className="max-w-7xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {/* Card 1: Vendors */}
-              <Reveal>
-                <div className="bg-[#fafafa] border border-[#e5e7eb] rounded-lg p-8 sm:p-10 flex flex-col justify-between h-full">
-                  <div>
-                    <div className="inline-block px-3 py-1 rounded-full bg-white border border-[#e5e7eb] text-xs font-semibold text-black mb-5">
-                      For Restaurant &amp; Food Vendors
-                    </div>
-                    <h3 className="text-2xl sm:text-4xl font-bold text-black tracking-tight mb-4">
-                      Grow your food business on <span className="text-[#00a205]">Chow45</span>
-                    </h3>
-                    <p className="text-[16px] text-[#4b5563] leading-relaxed mb-8">
-                      Reach hundreds of students and campus residents every single day without the stress of manual phone coordination. Manage your menu and get paid fast.
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-4">
-                    <button
-                      type="button"
-                      onClick={() => openModal("vendor")}
-                      className="bg-black text-white px-7 py-3 rounded-full text-sm font-medium hover:bg-neutral-800 transition min-h-[48px]"
-                    >
-                      Register as Vendor
-                    </button>
-                    <Link
-                      href="/vendor"
-                      className="text-sm font-semibold text-[#00a205] hover:underline"
-                    >
-                      Vendor dashboard →
-                    </Link>
-                  </div>
+              {/* Card 01 */}
+              <div className="bg-[#121714] border border-[#1E2621] rounded-2xl p-7 flex flex-col justify-between hover:border-[#00e055]/50 transition duration-300">
+                <div className="flex items-center justify-between mb-8">
+                  <span className="text-xs font-mono font-bold text-[#6B7280]">01</span>
+                  <span className="text-[#6B7280]">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <line x1="7" y1="17" x2="17" y2="7" />
+                      <polyline points="7 7 17 7 17 17" />
+                    </svg>
+                  </span>
                 </div>
-              </Reveal>
-
-              {/* Card 2: Riders */}
-              <Reveal delay>
-                <div id="riders" className="bg-[#fafafa] border border-[#e5e7eb] rounded-lg p-8 sm:p-10 flex flex-col justify-between h-full">
-                  <div>
-                    <div className="inline-block px-3 py-1 rounded-full bg-white border border-[#e5e7eb] text-xs font-semibold text-black mb-5">
-                      For Delivery Riders
-                    </div>
-                    <h3 className="text-2xl sm:text-4xl font-bold text-black tracking-tight mb-4">
-                      Deliver and earn on your <span className="text-[#00a205]">schedule</span>
-                    </h3>
-                    <p className="text-[16px] text-[#4b5563] leading-relaxed mb-8">
-                      Earn consistent income delivering meals across campus. Keep 100% of your delivery tips, get live mission updates, and withdraw your funds smoothly.
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-4">
-                    <Link
-                      href="/rider"
-                      className="bg-black text-white px-7 py-3 rounded-full text-sm font-medium hover:bg-neutral-800 transition min-h-[48px] inline-flex items-center justify-center"
-                    >
-                      Rider Portal
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() => openModal("rider")}
-                      className="text-sm font-semibold text-[#00a205] hover:underline"
-                    >
-                      Apply to ride →
-                    </button>
-                  </div>
+                <div>
+                  <h3 className="text-lg font-bold text-white mb-2">Drop your pin</h3>
+                  <p className="text-xs sm:text-sm text-[#9CA3AF] leading-relaxed">
+                    Select your exact hostel, hall, or faculty block so riders know where to meet you.
+                  </p>
                 </div>
-              </Reveal>
-            </div>
-          </div>
-        </section>
-
-        {/* =====================================================================
-            FAQ ACCORDION
-            ===================================================================== */}
-        <section id="faq" className="py-20 md:py-28 px-4 sm:px-8 bg-[#fafafa] border-t border-[#e5e7eb]">
-          <div className="max-w-4xl mx-auto">
-            <Reveal className="text-center mb-14">
-              <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-black mb-3">
-                Frequently asked <span className="text-[#00a205]">questions</span>
-              </h2>
-              <p className="text-[17px] text-[#4b5563]">
-                Got questions? We have answers.
-              </p>
-            </Reveal>
-
-            <div className="flex flex-col gap-3">
-              {faqs.map((faq, idx) => (
-                <Reveal key={faq.q} delay={idx > 2}>
-                  <details
-                    className="group bg-white border border-[#e5e7eb] rounded-lg p-5 sm:p-6 transition open:border-black/30"
-                    open={idx === 0}
-                  >
-                    <summary className="flex items-center justify-between cursor-pointer list-none font-bold text-base sm:text-lg text-black marker:content-none [&::-webkit-details-marker]:hidden">
-                      <span>{faq.q}</span>
-                      <span className="text-xl font-bold text-[#00a205] transition-transform duration-200 group-open:rotate-45">
-                        +
-                      </span>
-                    </summary>
-                    <p className="mt-3.5 text-sm sm:text-base text-[#4b5563] leading-relaxed">
-                      {faq.a}
-                    </p>
-                  </details>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* =====================================================================
-            BOTTOM CONVERSION CTA BANNER
-            ===================================================================== */}
-        <section className="py-20 md:py-28 px-4 sm:px-8 bg-black text-white text-center">
-          <div className="max-w-3xl mx-auto">
-            <Reveal>
-              <h2 className="text-3xl sm:text-6xl font-bold tracking-tight mb-6">
-                Ready to taste the <span className="text-[#00a205]">difference?</span>
-              </h2>
-              <p className="text-base sm:text-lg text-neutral-300 max-w-xl mx-auto mb-9">
-                Join students and campus residents in Sagamu who get their daily food delivered effortlessly with Chow45.
-              </p>
-              <div className="flex flex-wrap items-center justify-center gap-4">
-                <Link
-                  href="/app"
-                  className="bg-[#00a205] text-white px-8 py-3.5 rounded-full text-base font-semibold hover:bg-[#008704] transition min-h-[48px] inline-flex items-center justify-center"
-                >
-                  Order Food Now
-                </Link>
-                <Link
-                  href="/vendor"
-                  className="bg-white text-black px-8 py-3.5 rounded-full text-base font-semibold hover:bg-neutral-100 transition min-h-[48px] inline-flex items-center justify-center border border-[#e5e7eb]"
-                >
-                  Become a Vendor
-                </Link>
               </div>
-            </Reveal>
+
+              {/* Card 02 */}
+              <div className="bg-[#121714] border border-[#1E2621] rounded-2xl p-7 flex flex-col justify-between hover:border-[#00e055]/50 transition duration-300">
+                <div className="flex items-center justify-between mb-8">
+                  <span className="text-xs font-mono font-bold text-[#6B7280]">02</span>
+                  <span className="text-[#6B7280]">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <line x1="7" y1="17" x2="17" y2="7" />
+                      <polyline points="7 7 17 7 17 17" />
+                    </svg>
+                  </span>
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold text-white mb-2">Pick your plate</h3>
+                  <p className="text-xs sm:text-sm text-[#9CA3AF] leading-relaxed">
+                    Explore verified local vendors, popular cafeteria meals, and customize your orders.
+                  </p>
+                </div>
+              </div>
+
+              {/* Card 03 */}
+              <div className="bg-[#121714] border border-[#1E2621] rounded-2xl p-7 flex flex-col justify-between hover:border-[#00e055]/50 transition duration-300">
+                <div className="flex items-center justify-between mb-8">
+                  <span className="text-xs font-mono font-bold text-[#6B7280]">03</span>
+                  <span className="text-[#6B7280]">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <line x1="7" y1="17" x2="17" y2="7" />
+                      <polyline points="7 7 17 7 17 17" />
+                    </svg>
+                  </span>
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold text-white mb-2">Meet your rider</h3>
+                  <p className="text-xs sm:text-sm text-[#9CA3AF] leading-relaxed">
+                    Track your rider live on campus map, provide your secure 4-digit PIN, and enjoy.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* =====================================================================
+            5. CAMPUS CRAVINGS SECTION (4 Colorful Pastel Cards)
+            ===================================================================== */}
+        <section className="bg-[#F6F3EB] py-20 px-4 sm:px-8">
+          <div className="max-w-7xl mx-auto">
+            {/* Top Tag & Header */}
+            <div className="text-[11px] font-bold tracking-wider uppercase text-[#6B7280] mb-2">
+              POPULAR ON CAMPUS
+            </div>
+            <div className="flex items-center justify-between mb-10">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#111827] tracking-tight">
+                Campus cravings.
+              </h2>
+              <Link
+                href="/app"
+                className="text-xs sm:text-sm font-bold text-[#111827] hover:underline flex items-center gap-1.5"
+              >
+                <span>See all dishes</span>
+                <span>→</span>
+              </Link>
+            </div>
+
+            {/* 4 Dish Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {DISHES.map((dish) => (
+                <div
+                  key={dish.id}
+                  onClick={triggerOrderNow}
+                  className="craving-card cursor-pointer rounded-2xl overflow-hidden border bg-white flex flex-col justify-between"
+                  style={{ borderColor: dish.borderColor }}
+                >
+                  {/* Dish Photo */}
+                  <div className="w-full h-44 overflow-hidden bg-neutral-100">
+                    <img
+                      src={dish.image}
+                      alt={dish.title}
+                      className="w-full h-full object-cover transition duration-300 hover:scale-105"
+                    />
+                  </div>
+
+                  {/* Colored Bottom Block */}
+                  <div
+                    className="p-4 sm:p-5 flex flex-col justify-between flex-1"
+                    style={{ backgroundColor: dish.cardBg }}
+                  >
+                    <div>
+                      {/* Dish Pill Tag */}
+                      <span
+                        className="inline-block text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full mb-2 tracking-wide"
+                        style={{ backgroundColor: dish.badgeBg, color: dish.badgeText }}
+                      >
+                        {dish.tag}
+                      </span>
+                      {/* Dish Title */}
+                      <h3 className="text-base font-extrabold text-[#111827] mb-3">
+                        {dish.title}
+                      </h3>
+                    </div>
+
+                    {/* Price & Action Circle */}
+                    <div className="flex items-center justify-between pt-2">
+                      <span className="font-extrabold text-sm text-[#111827]">
+                        {dish.price}
+                      </span>
+                      <span className="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center craving-arrow shadow-sm">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                          <line x1="5" y1="12" x2="19" y2="12" />
+                          <polyline points="12 5 19 12 12 19" />
+                        </svg>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* =====================================================================
+            6. CAMPUS CULTURE SPLIT BANNER (Light Sage Card Container)
+            ===================================================================== */}
+        <section className="py-16 px-4 sm:px-8 max-w-7xl mx-auto">
+          <div className="bg-[#E2ECE1] border border-[#CBDBC9] rounded-[28px] overflow-hidden p-6 sm:p-10 lg:p-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              {/* Left Column: Authentic Nigerian Soup Bowls Photo */}
+              <div className="lg:col-span-6 relative">
+                <div className="rounded-2xl overflow-hidden shadow-lg border border-[#CBDBC9] bg-white">
+                  <img
+                    src="/marketing/culture_soups_hd.png"
+                    alt="Authentic Nigerian Soups and Swallow on Chow45"
+                    className="w-full h-auto object-cover"
+                  />
+                </div>
+                <div className="inline-flex items-center gap-2 mt-4 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-[#CBDBC9] text-xs font-semibold text-[#166534] shadow-sm">
+                  <span>🍲 Authentically Nigerian &amp; Campus-Made</span>
+                </div>
+              </div>
+
+              {/* Right Column: Copy */}
+              <div className="lg:col-span-6 flex flex-col items-start lg:pl-6">
+                <div className="text-[11px] font-bold tracking-widest uppercase text-[#166534] mb-3">
+                  BUILT BY AND FOR STUDENTS
+                </div>
+                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#111827] tracking-tight leading-[1.1] mb-5">
+                  Not just <br />
+                  food. <br />
+                  Campus <br />
+                  culture.
+                </h2>
+                <p className="text-sm sm:text-base text-[#374151] leading-relaxed max-w-md">
+                  Chow45 powers every campus craving from late-night revision hunger to midday fuel after heavy lectures. Verified local vendors, familiar flavors, and fast dispatch across Sagamu &amp; Ibogun.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* =====================================================================
+            7. DUAL PARTNER BANNERS (50/50 Split: Food Vendors & Riders)
+            ===================================================================== */}
+        <section id="vendors" className="py-6 px-4 sm:px-8 max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 rounded-[28px] overflow-hidden shadow-md">
+            {/* Left Block: For Food Vendors (Solid Green) */}
+            <div className="bg-[#008751] text-white p-8 sm:p-12 lg:p-14 flex flex-col justify-between items-start">
+              <div>
+                <div className="text-[11px] font-extrabold uppercase tracking-widest text-[#A7F3D0] mb-4">
+                  FOR FOOD VENDORS
+                </div>
+                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-snug mb-4">
+                  Turn great food into daily growth.
+                </h3>
+                <p className="text-xs sm:text-sm text-[#E6F4EA] leading-relaxed max-w-md mb-8">
+                  Expand your reach beyond your walk-in crowd. Receive orders instantly and let our rider fleet handle the logistics.
+                </p>
+              </div>
+              <Link
+                href="/vendor"
+                className="bg-black text-white text-xs sm:text-sm font-bold px-6 py-3.5 rounded-full hover:bg-neutral-900 transition shadow-sm flex items-center gap-2"
+              >
+                <span>Open vendor store</span>
+                <span>→</span>
+              </Link>
+            </div>
+
+            {/* Right Block: For Dispatch Riders (Solid Warm Gold) */}
+            <div className="bg-[#FBBF24] text-[#111827] p-8 sm:p-12 lg:p-14 flex flex-col justify-between items-start">
+              <div>
+                <div className="text-[11px] font-extrabold uppercase tracking-widest text-[#78350F] mb-4">
+                  FOR DISPATCH RIDERS
+                </div>
+                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#111827] tracking-tight leading-snug mb-4">
+                  Your schedule. Your wheels. Your income.
+                </h3>
+                <p className="text-xs sm:text-sm text-[#78350F] leading-relaxed max-w-md mb-8">
+                  Deliver food on campus when you want. Keep 100% of your tips, earn guaranteed delivery fees, and cash out quickly.
+                </p>
+              </div>
+              <Link
+                href="/rider"
+                className="bg-black text-white text-xs sm:text-sm font-bold px-6 py-3.5 rounded-full hover:bg-neutral-900 transition shadow-sm flex items-center gap-2"
+              >
+                <span>Ride with us</span>
+                <span>→</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* =====================================================================
+            8. FAQ SECTION: Quick Answers.
+            ===================================================================== */}
+        <section id="faq" className="bg-[#F7F4EE] py-20 px-4 sm:px-8 mt-12">
+          <div className="max-w-7xl mx-auto">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+              {/* Left Column: Heading & Contact info */}
+              <div className="lg:col-span-5">
+                <div className="text-[11px] font-bold tracking-widest uppercase text-[#6B7280] mb-2">
+                  NEED TO KNOW
+                </div>
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#111827] tracking-tight leading-tight mb-5">
+                  Quick <br />
+                  Answers.
+                </h2>
+                <p className="text-xs sm:text-sm text-[#4B5563] leading-relaxed">
+                  Still have questions? Reach out to us at{" "}
+                  <a
+                    href="mailto:hello@chow45.app"
+                    className="font-bold underline text-black hover:text-[#00a205]"
+                  >
+                    hello@chow45.app
+                  </a>
+                </p>
+              </div>
+
+              {/* Right Column: Accordion List */}
+              <div className="lg:col-span-7 divide-y divide-[#E5E7EB] border-t border-b border-[#E5E7EB]">
+                {FAQS.map((faq, idx) => {
+                  const isOpen = openFaq === idx;
+                  const numStr = String(idx + 1).padStart(2, "0");
+                  return (
+                    <div key={idx} className="py-5">
+                      <button
+                        onClick={() => setOpenFaq(isOpen ? null : idx)}
+                        className="w-full flex items-center justify-between text-left gap-4 group"
+                      >
+                        <div className="flex items-center gap-3">
+                          <span className="text-xs font-mono font-bold text-[#9CA3AF]">
+                            {numStr}
+                          </span>
+                          <span className="text-sm sm:text-base font-extrabold text-[#111827] group-hover:text-[#00a205] transition">
+                            {faq.q}
+                          </span>
+                        </div>
+                        <span className="text-lg font-bold text-[#6B7280] flex-shrink-0">
+                          {isOpen ? "−" : "+"}
+                        </span>
+                      </button>
+                      {isOpen && (
+                        <p className="mt-3 text-xs sm:text-sm text-[#4B5563] leading-relaxed pl-7">
+                          {faq.a}
+                        </p>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* =====================================================================
+            9. FINAL CTA: Ready to taste the difference?
+            ===================================================================== */}
+        <section className="bg-[#0B0F0C] text-white py-24 px-4 sm:px-8 relative overflow-hidden">
+          {/* Subtle Ambient Glowing Gradients in Corners */}
+          <div className="absolute -top-24 -left-24 w-96 h-96 bg-[#00a205]/20 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-[#FBBF24]/15 rounded-full blur-3xl pointer-events-none" />
+
+          {/* Large Watermark in Background */}
+          <div
+            className="absolute inset-0 flex items-center justify-center opacity-[0.03] select-none pointer-events-none text-[120px] sm:text-[180px] font-black tracking-tighter"
+            aria-hidden="true"
+          >
+            Chow45.app
+          </div>
+
+          <div className="relative max-w-3xl mx-auto text-center flex flex-col items-center">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight mb-4">
+              Ready to taste the <br />
+              <span className="text-[#00E055]">difference?</span>
+            </h2>
+            <p className="text-xs sm:text-sm text-[#9CA3AF] max-w-xl mb-8 leading-relaxed">
+              Join thousands of students and campus staff enjoying seamless food ordering across Nigerian tertiary institutions.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <button
+                onClick={triggerOrderNow}
+                className="bg-[#00a205] hover:bg-[#008751] text-white text-sm font-extrabold px-8 py-3.5 rounded-full transition shadow-lg"
+              >
+                Order food now
+              </button>
+              <Link
+                href="/vendor"
+                className="bg-white text-black hover:bg-neutral-100 text-sm font-extrabold px-8 py-3.5 rounded-full transition shadow-md"
+              >
+                Join as vendor
+              </Link>
+            </div>
           </div>
         </section>
       </main>
 
       {/* =====================================================================
-          FOOTER (Bright, clean, minimal 1px border)
+          10. FOOTER
           ===================================================================== */}
-      <footer className="bg-white border-t border-[#e5e7eb] px-4 sm:px-8 py-14 text-sm text-[#4b5563]">
-        {/* Partner Routing Cards */}
-        <div className="max-w-7xl mx-auto mb-12 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="bg-[#fcfaf7] border border-[#ede7e0] rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:border-[#00a205] transition-all">
-            <div>
-              <span className="text-3xl mb-2 block">🍳</span>
-              <h3 className="font-extrabold text-lg text-black mb-1">Become a Vendor</h3>
-              <p className="text-xs text-[#6b7280] mb-4 leading-relaxed">
-                Run a cafeteria, restaurant, bakery, or snack stall around campus? Partner with Chow45 to reach students across Sagamu &amp; Ibogun campuses with digital orders.
-              </p>
-            </div>
-            <div>
-              <Link
-                href="/vendor"
-                className="inline-flex items-center gap-2 bg-[#00a205] hover:bg-[#008751] text-white font-bold text-xs px-5 py-2.5 rounded-xl transition-all shadow-sm"
-              >
-                <span>Become a Vendor</span>
-                <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-          </div>
-
-          <div className="bg-[#fcfaf7] border border-[#ede7e0] rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:border-[#00a205] transition-all">
-            <div>
-              <span className="text-3xl mb-2 block">🛵</span>
-              <h3 className="font-extrabold text-lg text-black mb-1">Become a Rider</h3>
-              <p className="text-xs text-[#6b7280] mb-4 leading-relaxed">
-                Have a motorcycle, scooter, bicycle, or delivery vehicle? Join the verified Chow45 campus delivery fleet for flexible hours and direct ₦200/km payouts.
-              </p>
-            </div>
-            <div>
-              <Link
-                href="/rider/register"
-                className="inline-flex items-center gap-2 bg-[#00a205] hover:bg-[#008751] text-white font-bold text-xs px-5 py-2.5 rounded-xl transition-all shadow-sm"
-              >
-                <span>Become a Rider</span>
-                <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-          </div>
-        </div>
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
-          {/* Col 1 */}
-          <div className="md:col-span-1">
-            <Link href="/" className="flex items-center gap-2 mb-4">
-              <img
-                src="/logo.png"
-                alt="Chow45 Logo"
-                className="h-8 w-8 object-contain rounded-full border border-[#e5e7eb] p-0.5"
-              />
-              <span className="font-bold text-lg text-black">
+      <footer className="bg-white border-t border-[#E5E7EB] py-12 px-4 sm:px-8 text-[#4B5563]">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 mb-12">
+          {/* Brand Info */}
+          <div className="md:col-span-5 flex flex-col items-start">
+            <Link href="/" className="flex items-center gap-2 mb-3">
+              <img src="/logo.png" alt="Chow45" className="h-7 w-7 object-contain" />
+              <span className="font-extrabold text-lg text-black">
                 Chow<span className="text-[#00a205]">45</span>
               </span>
             </Link>
-            <p className="text-xs text-[#6b7280] leading-relaxed">
-              Fast, reliable food delivery marketplace built for OOU Sagamu campus and surrounding communities.
+            <p className="text-xs sm:text-sm text-[#6B7280] leading-relaxed max-w-sm">
+              Empowering campus food culture and swift hostel delivery across Nigeria.
             </p>
           </div>
 
-          {/* Col 2 */}
-          <div>
-            <h4 className="font-bold text-xs uppercase tracking-wider text-black mb-3">Explore</h4>
-            <ul className="space-y-2 text-xs">
-              <li><Link href="/app" className="hover:text-black transition">Marketplace</Link></li>
-              <li><a href="#how-it-works" className="hover:text-black transition">How It Works</a></li>
-              <li><a href="#faq" className="hover:text-black transition">FAQs</a></li>
+          {/* Links Column 1: Explore */}
+          <div className="md:col-span-2">
+            <div className="text-xs font-bold uppercase tracking-wider text-black mb-3">
+              Explore
+            </div>
+            <ul className="space-y-2 text-xs sm:text-sm">
+              <li>
+                <button onClick={triggerOrderNow} className="hover:text-black transition">
+                  Order Food
+                </button>
+              </li>
+              <li>
+                <Link href="/app" className="hover:text-black transition">
+                  Campus Vendors
+                </Link>
+              </li>
+              <li>
+                <Link href="/app" className="hover:text-black transition">
+                  Track Order
+                </Link>
+              </li>
             </ul>
           </div>
 
-          {/* Col 3 */}
-          <div>
-            <h4 className="font-bold text-xs uppercase tracking-wider text-black mb-3">Partners</h4>
-            <ul className="space-y-2 text-xs">
-              <li><Link href="/vendor" className="font-bold text-[#00a205] hover:underline transition">Become a Vendor</Link></li>
-              <li><Link href="/rider" className="hover:text-black transition">Rider Portal</Link></li>
-              <li><Link href="/rider/register" className="font-bold text-[#00a205] hover:underline transition">Become a Rider</Link></li>
+          {/* Links Column 2: Portals */}
+          <div className="md:col-span-2">
+            <div className="text-xs font-bold uppercase tracking-wider text-black mb-3">
+              Portals
+            </div>
+            <ul className="space-y-2 text-xs sm:text-sm">
+              <li>
+                <Link href="/vendor" className="hover:text-black transition">
+                  Vendor Dashboard
+                </Link>
+              </li>
+              <li>
+                <Link href="/rider" className="hover:text-black transition">
+                  Rider Hub
+                </Link>
+              </li>
+              <li>
+                <Link href="/admin" className="hover:text-black transition">
+                  Admin Portal
+                </Link>
+              </li>
             </ul>
           </div>
 
-          {/* Col 4 */}
-          <div>
-            <h4 className="font-bold text-xs uppercase tracking-wider text-black mb-3">Contact</h4>
-            <ul className="space-y-2 text-xs">
-              <li><a href="mailto:hello@chow45.com" className="hover:text-black transition">hello@chow45.com</a></li>
-              <li><span>Sagamu, Ogun State, Nigeria</span></li>
-              <li className="pt-2 text-[#00a205] font-semibold">● Operating Daily</li>
+          {/* Links Column 3: Campuses */}
+          <div className="md:col-span-3">
+            <div className="text-xs font-bold uppercase tracking-wider text-black mb-3">
+              Campuses
+            </div>
+            <ul className="space-y-2 text-xs sm:text-sm">
+              <li>Sagamu Campus (OSUTH)</li>
+              <li>Ibogun Campus (OGITECH)</li>
+              <li>
+                <a href="mailto:hello@chow45.app" className="hover:text-black transition">
+                  hello@chow45.app
+                </a>
+              </li>
             </ul>
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto pt-6 border-t border-[#e5e7eb] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#6b7280]">
-          <p>© {new Date().getFullYear()} Chow45. All rights reserved.</p>
-          <p>Built with care for OOU Sagamu campus community.</p>
+        {/* Bottom Bar */}
+        <div className="max-w-7xl mx-auto pt-6 border-t border-[#E5E7EB] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9CA3AF]">
+          <div>&copy; 2026 Chow45 Technologies Inc. All rights reserved.</div>
+          <div className="flex items-center gap-6">
+            <a href="#how-it-works" className="hover:text-black transition">
+              How it works
+            </a>
+            <a href="#faq" className="hover:text-black transition">
+              FAQ
+            </a>
+            <a href="mailto:hello@chow45.app" className="hover:text-black transition">
+              Contact
+            </a>
+          </div>
         </div>
       </footer>
 
       {/* =====================================================================
-          ACTION MODAL (Waitlist / Fast Application)
-          ===================================================================== */}
-      {/* =====================================================================
-          CAMPUS & LOCATION PROMPT POPUP (Immediate on arrival if not set)
+          CAMPUS & ADDRESS SELECTION MODAL
           ===================================================================== */}
       {campusPromptOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-[#e5e7eb] shadow-2xl relative">
+          <div className="animate-modal-in w-full max-w-lg bg-white rounded-3xl p-6 sm:p-8 shadow-2xl relative border border-[#E5E7EB]">
+            {/* Close button */}
+            <button
+              onClick={() => setCampusPromptOpen(false)}
+              className="absolute top-5 right-5 p-2 rounded-full text-[#9CA3AF] hover:text-black hover:bg-neutral-100 transition"
+              aria-label="Close campus selector"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+
             {campusStep === 1 ? (
               <div>
-                <div className="flex items-center justify-between mb-4">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E8F8EE] border border-[#C7EDD4] text-xs font-bold text-[#008704]">
-                    <span className="w-2 h-2 rounded-full bg-[#00a205] animate-pulse" />
+                <div className="text-center mb-6">
+                  <span className="inline-block p-3 bg-[#E8F5E9] rounded-2xl mb-3 text-2xl">
+                    🎓
+                  </span>
+                  <h3 className="text-2xl font-extrabold text-[#111827]">
                     Select Your Campus
-                  </div>
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#4B5563] mt-1">
+                    Choose your university campus to see available food vendors and instant dispatch pricing.
+                  </p>
                 </div>
 
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] mb-2 tracking-tight">
-                  Which campus are you in?
-                </h3>
-                <p className="text-sm text-[#64748B] mb-6 leading-relaxed">
-                  We show verified vendors and instant delivery directly for your campus.
-                </p>
-
-                <div className="flex flex-col gap-3">
-                  {/* Sagamu Campus Card */}
+                <div className="space-y-3">
                   <button
-                    type="button"
                     onClick={() => handleSelectCampus("sagamu")}
-                    className="flex items-start gap-4 text-left p-4 rounded-2xl border-2 border-[#e2e8f0] hover:border-[#00a205] bg-[#fafafa] hover:bg-white hover:shadow-md transition-all group cursor-pointer"
+                    className="w-full p-4 rounded-2xl border-2 border-[#E5E7EB] hover:border-[#00a205] hover:bg-[#F0FDF4] transition flex items-center justify-between text-left group"
                   >
-                    <div className="w-12 h-12 rounded-xl bg-[#E8F8EE] text-[#00a205] text-2xl flex items-center justify-center flex-shrink-0">
-                      🏥
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between gap-2 mb-1">
-                        <span className="font-bold text-base text-[#0F172A]">Sagamu Campus</span>
-                        <span className="text-[11px] font-bold text-[#008704] bg-[#E8F8EE] px-2.5 py-0.5 rounded-full">
-                          Verified Kitchens
-                        </span>
+                    <div>
+                      <div className="font-extrabold text-[#111827] group-hover:text-[#00a205] transition">
+                        Sagamu Campus (OSUTH)
                       </div>
-                      <div className="text-xs font-semibold text-[#334155] mb-0.5">
-                        OOU Medical Campus &amp; OSUTH
-                      </div>
-                      <div className="text-xs text-[#64748B]">
-                        Hospital Road, Ewusi, Sabo, GRA &amp; Sagamu Town
+                      <div className="text-xs text-[#6B7280]">
+                        Olabisi Onabanjo University Teaching Hospital, Sagamu
                       </div>
                     </div>
-                    <span className="text-[#94a3b8] group-hover:text-[#00a205] text-xl self-center transition-colors">
-                      →
-                    </span>
+                    <span className="text-[#00a205] font-bold">→</span>
                   </button>
 
-                  {/* Ibogun Campus Card */}
                   <button
-                    type="button"
                     onClick={() => handleSelectCampus("ibogun")}
-                    className="flex items-start gap-4 text-left p-4 rounded-2xl border-2 border-[#e2e8f0] hover:border-[#2563EB] bg-[#fafafa] hover:bg-white hover:shadow-md transition-all group cursor-pointer"
+                    className="w-full p-4 rounded-2xl border-2 border-[#E5E7EB] hover:border-[#00a205] hover:bg-[#F0FDF4] transition flex items-center justify-between text-left group"
                   >
-                    <div className="w-12 h-12 rounded-xl bg-[#EFF6FF] text-[#2563EB] text-2xl flex items-center justify-center flex-shrink-0">
-                      🏫
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between gap-2 mb-1">
-                        <span className="font-bold text-base text-[#0F172A]">Ibogun Campus</span>
-                        <span className="text-[11px] font-bold text-[#1E40AF] bg-[#DBEAFE] px-2.5 py-0.5 rounded-full">
-                          OGITECH / Ibogun
-                        </span>
+                    <div>
+                      <div className="font-extrabold text-[#111827] group-hover:text-[#00a205] transition">
+                        Ibogun Campus (OGITECH / OOU)
                       </div>
-                      <div className="text-xs font-semibold text-[#334155] mb-0.5">
-                        OGITECH &amp; OOU Ibogun Campus
-                      </div>
-                      <div className="text-xs text-[#64748B]">
-                        Student Village, Campus Hostels &amp; Ibogun Market
+                      <div className="text-xs text-[#6B7280]">
+                        College of Engineering, Technology &amp; Student Village
                       </div>
                     </div>
-                    <span className="text-[#94a3b8] group-hover:text-[#2563EB] text-xl self-center transition-colors">
-                      →
-                    </span>
+                    <span className="text-[#00a205] font-bold">→</span>
                   </button>
                 </div>
               </div>
             ) : (
               <div>
-                <div className="flex items-center justify-between mb-4">
-                  <button
-                    type="button"
-                    onClick={() => setCampusStep(1)}
-                    className="text-xs font-bold text-[#64748B] hover:text-black flex items-center gap-1 cursor-pointer"
-                  >
-                    ← Back to Campus Choice
-                  </button>
-                  <span
-                    className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${
-                      chosenCampus === "ibogun"
-                        ? "bg-[#DBEAFE] text-[#1E40AF]"
-                        : "bg-[#E8F8EE] text-[#008704]"
-                    }`}
-                  >
-                    {chosenCampus === "ibogun" ? "Ibogun Campus" : "Sagamu Campus"}
-                  </span>
-                </div>
+                <button
+                  onClick={() => setCampusStep(1)}
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#6B7280] hover:text-black mb-4"
+                >
+                  <span>←</span> Change Campus (
+                  {chosenCampus === "ibogun" ? "Ibogun" : "Sagamu"})
+                </button>
 
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] mb-1 tracking-tight">
+                <h3 className="text-xl font-extrabold text-[#111827] mb-1">
                   Where should we deliver?
                 </h3>
-                <p className="text-xs sm:text-sm text-[#64748B] mb-5 leading-relaxed">
-                  Enter your hostel, lodge, department or room address in {chosenCampus === "ibogun" ? "Ibogun" : "Sagamu"}.
+                <p className="text-xs sm:text-sm text-[#4B5563] mb-5">
+                  Enter your hostel, room number, or landmark.
                 </p>
 
-                {/* GPS Detect Button */}
-                <div className="mb-3.5">
-                  <button
-                    type="button"
-                    onClick={handleDetectGps}
-                    disabled={detectingGps}
-                    className="w-full h-11 bg-[#F8FAFC] border-2 border-dashed border-[#00a205] hover:bg-[#E8F8EE] text-[#008704] rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition cursor-pointer"
-                  >
-                    {detectingGps ? (
-                      <span>⏳ Detecting &amp; checking Google Maps...</span>
-                    ) : (
-                      <span>📍 Detect My Street via Google Maps</span>
-                    )}
-                  </button>
-                </div>
+                {/* GPS quick detection */}
+                <button
+                  onClick={handleDetectGps}
+                  disabled={detectingGps}
+                  className="w-full mb-4 py-2.5 px-4 bg-[#F0FDF4] border border-[#86EFAC] rounded-xl text-xs font-bold text-[#166534] hover:bg-[#DCFCE7] transition flex items-center justify-center gap-2"
+                >
+                  <span>📍</span>
+                  <span>{detectingGps ? "Detecting GPS location..." : "Use My Current GPS Location"}</span>
+                </button>
 
-                {/* Detected Location Confirmation Card */}
                 {detectedGps && (
-                  <div className="mb-4 p-4 bg-[#F0FDF4] border-2 border-[#86EFAC] rounded-2xl shadow-sm">
-                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#166534] mb-1 flex items-center gap-1.5">
-                      <span>📍</span> Street detected on Google Maps
+                  <div className="mb-4 p-3 bg-[#ECFDF5] border border-[#6EE7B7] rounded-xl text-xs flex items-center justify-between">
+                    <div>
+                      <span className="font-bold text-[#065F46]">Detected: </span>
+                      <span className="text-[#047857]">{detectedGps.street}</span>
                     </div>
-                    <div className="text-base sm:text-lg font-extrabold text-[#0F172A] mb-0.5">
-                      {detectedGps.street}
-                    </div>
-                    <div className="text-xs text-[#475569] mb-3 leading-snug">
-                      {detectedGps.fullAddress}
-                    </div>
-                    <div className="text-xs font-bold text-[#1E293B] mb-2.5">
-                      Is this your correct delivery location?
-                    </div>
-                    <div className="flex gap-2">
-                      <button
-                        type="button"
-                        onClick={handleConfirmDetectedGps}
-                        className="flex-1 py-2.5 bg-[#00a205] text-white text-xs font-bold rounded-lg hover:bg-[#008704] transition cursor-pointer"
-                      >
-                        Yes, Deliver Here ✓
-                      </button>
-                      <button
-                        type="button"
-                        onClick={handleRejectDetectedGps}
-                        className="px-4 py-2.5 bg-white border border-[#CBD5E1] text-[#475569] text-xs font-bold rounded-lg hover:bg-[#f8fafc] transition cursor-pointer"
-                      >
-                        No, Change ✎
-                      </button>
-                    </div>
+                    <button
+                      onClick={handleConfirmDetectedGps}
+                      className="bg-[#059669] text-white px-3 py-1 rounded-lg font-bold"
+                    >
+                      Use
+                    </button>
                   </div>
                 )}
 
-                <form onSubmit={handleCampusConfirm}>
-                  {/* Address Input with Live Suggestions Dropdown */}
-                  <div className="mb-4 relative">
-                    <div className="flex items-center justify-between mb-1.5">
-                      <label className="block text-xs font-bold uppercase tracking-wider text-[#475569]">
-                        Hostel / Room / Street Address
-                      </label>
-                      {isSearchingAutocomplete && (
-                        <span className="text-[11px] font-bold text-[#008704] animate-pulse">
-                          Searching Google Maps...
-                        </span>
-                      )}
-                    </div>
+                {campusError && (
+                  <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-xl text-xs text-red-600 font-medium">
+                    {campusError}
+                  </div>
+                )}
+
+                {/* Form Input */}
+                <form onSubmit={handleCampusConfirm} className="space-y-4">
+                  <div className="relative">
                     <input
                       type="text"
-                      required
                       value={campusAddress}
                       onChange={(e) => handleAddressInputChange(e.target.value)}
-                      onFocus={() => {
-                        if (campusAddress.trim().length >= 2 && autocompleteSuggestions.length > 0) {
-                          setAutocompleteOpen(true);
-                        }
-                      }}
-                      placeholder={
-                        chosenCampus === "ibogun"
-                          ? "e.g. OGITECH Main Gate, Student Village, Room 3"
-                          : "e.g. Clinical Hostel, OSUTH Gate, Room 14"
-                      }
-                      className="w-full bg-[#f8fafc] border-2 border-[#cbd5e1] rounded-xl px-4 py-3 text-sm font-medium text-black outline-none focus:border-[#00a205] transition-colors"
-                      autoFocus
-                      autoComplete="off"
+                      placeholder="e.g. Clinical Hostel Block A, Room 14"
+                      className="w-full px-4 py-3 rounded-xl border border-[#D1D5DB] text-sm focus:outline-none focus:border-black focus:ring-1 focus:ring-black"
                     />
 
-                    {/* Autocomplete Dropdown */}
+                    {/* Autocomplete dropdown */}
                     {autocompleteOpen && autocompleteSuggestions.length > 0 && (
-                      <div className="absolute top-full left-0 right-0 mt-1 bg-white border-2 border-[#cbd5e1] rounded-xl shadow-xl max-h-56 overflow-y-auto z-50">
-                        {autocompleteSuggestions.map((item, idx) => (
+                      <div className="absolute left-0 right-0 top-full mt-1 bg-white border border-[#E5E7EB] rounded-xl shadow-xl z-50 max-h-48 overflow-y-auto divide-y divide-[#F3F4F6]">
+                        {autocompleteSuggestions.map((sug, i) => (
                           <div
-                            key={idx}
-                            onClick={() => handleSelectAutocompleteSuggestion(item)}
-                            className="p-3 border-b border-[#f1f5f9] hover:bg-[#f8fafc] cursor-pointer flex items-center gap-2.5 transition"
+                            key={i}
+                            onClick={() => handleSelectSuggestion(sug)}
+                            className="p-2.5 hover:bg-[#F9FAFB] cursor-pointer text-xs"
                           >
-                            <span className="text-base flex-shrink-0">
-                              {item.isCampus ? (chosenCampus === "ibogun" ? "🏫" : "🏥") : "📍"}
-                            </span>
-                            <div className="flex-1 min-w-0">
-                              <div className="text-xs sm:text-sm font-bold text-[#0F172A] truncate">
-                                {item.text}
-                              </div>
-                              <div className="text-[11px] text-[#64748B] truncate">
-                                {item.sub}
-                              </div>
-                            </div>
+                            <div className="font-bold text-[#111827]">{sug.text}</div>
+                            <div className="text-[11px] text-[#6B7280]">{sug.sub}</div>
                           </div>
                         ))}
                       </div>
                     )}
                   </div>
 
-                  {/* Preset chips */}
-                  <div className="mb-4">
-                    <div className="text-[11px] font-bold text-[#64748B] uppercase tracking-wider mb-2">
-                      Popular Campus Spots:
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {(chosenCampus === "ibogun"
-                        ? ["OGITECH Main Gate", "Student Village", "Campus Hostels", "Ibogun Market Road"]
-                        : ["OSUTH Gate", "Clinical Hostel", "Hospital Road", "OOU Med Campus", "Ewusi Street"]
-                      ).map((spot) => (
-                        <button
-                          key={spot}
-                          type="button"
-                          onClick={() => {
-                            setCampusAddress(spot);
-                            setCampusError("");
-                            setAutocompleteOpen(false);
-                            const landmark = (CAMPUS_LANDMARKS[chosenCampus] || []).find((l) => l.name === spot);
-                            if (landmark) setSelectedCoords({ lat: landmark.lat, lng: landmark.lng });
-                          }}
-                          className={`text-xs px-2.5 py-1 rounded-full border transition-all cursor-pointer ${
-                            campusAddress === spot
-                              ? "bg-[#E8F8EE] border-[#00a205] text-[#008704] font-bold"
-                              : "bg-[#F8FAFC] border-[#cbd5e1] text-[#334155] font-semibold hover:border-black"
-                          }`}
-                        >
-                          {spot}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  {campusError && (
-                    <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-xl text-xs font-semibold text-red-700">
-                      {campusError}
-                    </div>
-                  )}
-
                   <button
                     type="submit"
-                    className="w-full py-3.5 rounded-xl bg-[#00a205] text-white font-extrabold text-sm sm:text-base hover:bg-[#008704] transition-all shadow-lg shadow-[#00a205]/20 cursor-pointer min-h-[48px]"
+                    className="w-full bg-[#00a205] hover:bg-[#008751] text-white font-extrabold py-3.5 rounded-xl transition shadow-md text-sm"
                   >
-                    Confirm &amp; Explore Food 🚀
+                    Confirm &amp; Browse Food →
                   </button>
                 </form>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
-      {modalOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
-        >
-          <div
-            onClick={closeModal}
-            className="absolute inset-0 bg-black/50 backdrop-blur-xs"
-          />
-          <div className="relative z-10 w-full max-w-lg bg-white rounded-2xl border border-[#e5e7eb] p-6 sm:p-8 animate-modal-in shadow-xl">
-            <button
-              onClick={closeModal}
-              aria-label="Close modal"
-              className="absolute top-4 right-4 text-[#6b7280] hover:text-black p-2 rounded-full hover:bg-[#fafafa]"
-            >
-              ✕
-            </button>
-
-            {!submitted ? (
-              <>
-                <div className="mb-6">
-                  <div className="inline-block px-3 py-1 rounded-full bg-[#e6f6e6] text-[#00a205] text-xs font-semibold mb-2">
-                    {modalRole === "vendor" ? "Vendor Partner" : modalRole === "rider" ? "Rider Network" : "Early Access"}
-                  </div>
-                  <h3 className="text-2xl font-bold text-black tracking-tight">
-                    {modalRole === "vendor"
-                      ? "Register your Food Store"
-                      : modalRole === "rider"
-                      ? "Join the Dispatch Team"
-                      : "Order on Chow45"}
-                  </h3>
-                  <p className="text-sm text-[#4b5563] mt-1">
-                    Fill in your details below and we&rsquo;ll get in touch right away.
-                  </p>
-                </div>
-
-                <form onSubmit={handleModalSubmit} className="flex flex-col gap-4">
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-black mb-1.5">
-                      Full Name *
-                    </label>
-                    <input
-                      required
-                      type="text"
-                      placeholder="e.g. Tolani Adeleke"
-                      className="w-full bg-[#fafafa] border border-[#e5e7eb] rounded-lg px-4 py-3 text-sm text-black outline-none focus:border-black"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-black mb-1.5">
-                      Phone Number (WhatsApp) *
-                    </label>
-                    <input
-                      required
-                      type="tel"
-                      placeholder="080 1234 5678"
-                      className="w-full bg-[#fafafa] border border-[#e5e7eb] rounded-lg px-4 py-3 text-sm text-black outline-none focus:border-black"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-black mb-1.5">
-                      Email Address *
-                    </label>
-                    <input
-                      required
-                      type="email"
-                      placeholder="name@example.com"
-                      className="w-full bg-[#fafafa] border border-[#e5e7eb] rounded-lg px-4 py-3 text-sm text-black outline-none focus:border-black"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-black mb-1.5">
-                      Hostel / Campus Location
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="e.g. Sagamu OSUTH Campus / Main Gate"
-                      className="w-full bg-[#fafafa] border border-[#e5e7eb] rounded-lg px-4 py-3 text-sm text-black outline-none focus:border-black"
-                    />
-                  </div>
-
-                  <div className="pt-2 flex flex-col sm:flex-row gap-3">
-                    <button
-                      type="button"
-                      onClick={closeModal}
-                      className="w-full sm:w-1/3 py-3 rounded-full border border-[#e5e7eb] text-sm font-semibold text-black hover:bg-[#fafafa]"
-                    >
-                      Cancel
-                    </button>
-                    <button
-                      type="submit"
-                      className="w-full sm:w-2/3 py-3 rounded-full bg-black text-white text-sm font-semibold hover:bg-neutral-800 transition min-h-[48px]"
-                    >
-                      Submit Details
-                    </button>
-                  </div>
-                </form>
-              </>
-            ) : (
-              <div className="text-center py-6">
-                <div className="w-14 h-14 bg-[#e6f6e6] text-[#00a205] text-2xl font-bold rounded-full flex items-center justify-center mx-auto mb-4">
-                  ✓
-                </div>
-                <h4 className="text-2xl font-bold text-black mb-2">
-                  You&rsquo;re all set!
-                </h4>
-                <p className="text-sm text-[#4b5563] max-w-sm mx-auto mb-6">
-                  Thanks for connecting with Chow45. Our campus operations team will reach out to you via WhatsApp / email.
-                </p>
-                <button
-                  onClick={closeModal}
-                  className="bg-black text-white px-7 py-3 rounded-full text-sm font-semibold hover:bg-neutral-800 transition"
-                >
-                  Back to Home
-                </button>
               </div>
             )}
           </div>

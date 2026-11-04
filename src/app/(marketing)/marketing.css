@@ -1,6 +1,6 @@
 /* ==========================================================================
-   HEYFOOD / CHOW45 MARKETING HOMEPAGE STYLES
-   Bright, minimal, conversion-first aesthetic with 1px neutral borders & pills
+   CHOW45 MODERN MARKETING HOMEPAGE STYLES
+   Fresh, vibrant, campus-first design matching exact Figma layout
    ========================================================================== */
 
 @keyframes modal-in {
@@ -28,4 +28,43 @@
 .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Continuous ticker marquee */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Card hover effect */
+.craving-card {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.craving-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.08);
+}
+
+.craving-card:hover .craving-arrow {
+  transform: translateX(3px);
+}
+
+.craving-arrow {
+  transition: transform 0.2s ease;
 }
