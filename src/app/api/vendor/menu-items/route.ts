@@ -89,64 +89,72 @@ function parseExtras(raw: unknown, menuItemId: string, extraType: "REQUIRED" | "
 }
 
 export async function GET(request: Request) {
-  const url = new URL(request.url);
-  const storeId = url.searchParams.get("storeId");
-  const vendorIdParam = url.searchParams.get("vendorId");
-  const emailParam = url.searchParams.get("email");
+  try {
+    const url = new URL(request.url);
+    const storeId = url.searchParams.get("storeId");
+    const vendorIdParam = url.searchParams.get("vendorId");
+    const emailParam = url.searchParams.get("email");
 
-  const auth = await requireVendor(request, {
-    storeId: storeId || undefined,
-    vendorId: vendorIdParam || undefined,
-    email: emailParam || undefined,
-  });
+    const auth = await requireVendor(request, {
+      storeId: storeId || undefined,
+      vendorId: vendorIdParam || undefined,
+      email: emailParam || undefined,
+    });
 
-  if (!auth.ok) {
+    if (!auth.ok) {
+      return NextResponse.json(
+        { error: auth.error, message: "Unauthorized. Please sign in as a vendor to view your menu." },
+        { status: auth.status }
+      );
+    }
+
+    if (!auth.vendor) {
+      return NextResponse.json({ error: "Store not found" }, { status: 404 });
+    }
+    const vendorId = auth.vendor.id;
+
+    const items = await db
+      .select()
+      .from(menuItems)
+      .where(eq(menuItems.vendorId, vendorId))
+      .orderBy(asc(menuItems.createdAt));
+
+    if (items.length === 0) {
+      return NextResponse.json({ items: [], sizes: [], extras: [] });
+    }
+
+    const itemIds = items.map((i) => i.id);
+
+    const sizes = await db
+      .select()
+      .from(menuItemSizes)
+      .where(
+        and(
+          eq(menuItemSizes.isAvailable, true),
+          inArray(menuItemSizes.menuItemId, itemIds),
+        ),
+      )
+      .orderBy(asc(menuItemSizes.sortOrder));
+
+    const extras = await db
+      .select()
+      .from(menuExtras)
+      .where(
+        and(
+          eq(menuExtras.isAvailable, true),
+          inArray(menuExtras.menuItemId, itemIds),
+        ),
+      )
+      .orderBy(asc(menuExtras.sortOrder));
+
+    return NextResponse.json({ items, sizes, extras });
+  } catch (err: any) {
+    console.error("[GET /api/vendor/menu-items] Error loading menu items:", err);
     return NextResponse.json(
-      { error: auth.error, message: "Unauthorized. Please sign in as a vendor to view your menu." },
-      { status: auth.status }
+      { error: err?.message || "Failed to load menu items", items: [], sizes: [], extras: [] },
+      { status: 500 }
     );
   }
-
-  if (!auth.vendor) {
-    return NextResponse.json({ error: "Store not found" }, { status: 404 });
-  }
-  const vendorId = auth.vendor.id;
-
-  const items = await db
-    .select()
-    .from(menuItems)
-    .where(eq(menuItems.vendorId, vendorId))
-    .orderBy(asc(menuItems.createdAt));
-
-  if (items.length === 0) {
-    return NextResponse.json({ items: [], sizes: [], extras: [] });
-  }
-
-  const itemIds = items.map((i) => i.id);
-
-  const sizes = await db
-    .select()
-    .from(menuItemSizes)
-    .where(
-      and(
-        eq(menuItemSizes.isAvailable, true),
-        inArray(menuItemSizes.menuItemId, itemIds),
-      ),
-    )
-    .orderBy(asc(menuItemSizes.sortOrder));
-
-  const extras = await db
-    .select()
-    .from(menuExtras)
-    .where(
-      and(
-        eq(menuExtras.isAvailable, true),
-        inArray(menuExtras.menuItemId, itemIds),
-      ),
-    )
-    .orderBy(asc(menuExtras.sortOrder));
-
-  return NextResponse.json({ items, sizes, extras });
 }
 
 export async function POST(request: Request) {

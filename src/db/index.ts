@@ -39,23 +39,47 @@ const fullSchema = {
     ...waitlistSchema,
 };
 
+function getDatabaseUrl(): string {
+    let url = process.env.DATABASE_URL || "";
+    if (!url) return url;
+
+    // Supabase PgBouncer session mode runs on port 5432 with a strict 15-connection limit (EMAXCONNSESSION).
+    // Port 6543 is Supabase's transaction mode pooler, which multiplexes queries and handles
+    // thousands of concurrent connections. Automatically rewrite pooler 5432 to 6543.
+    if (url.includes("pooler.supabase.com:5432")) {
+        url = url.replace("pooler.supabase.com:5432", "pooler.supabase.com:6543");
+    }
+
+    return url;
+}
+
 const globalForDb = globalThis as unknown as {
     pool: Pool | undefined;
 };
 
+const isProd = process.env.NODE_ENV === "production";
+
 const pool =
     globalForDb.pool ??
     new Pool({
-        connectionString: process.env.DATABASE_URL!,
+        connectionString: getDatabaseUrl(),
         ssl: { rejectUnauthorized: false },
-        max: 5,
-        idleTimeoutMillis: 30000,
+        // In serverless / multi-instance Next.js, keep max connections conservative per instance
+        max: isProd ? 3 : 5,
+        // Free idle connections quickly so Supabase connection slots aren't held unnecessarily
+        idleTimeoutMillis: 10000,
         connectionTimeoutMillis: 10000,
     });
 
-if (process.env.NODE_ENV !== "production") {
-    globalForDb.pool = pool;
-}
+// ALWAYS cache the pool on globalThis across all environments.
+// In Next.js production builds, route handlers and server actions are bundled into
+// separate chunks. Without caching on globalThis, each chunk imports db and spins up
+// an independent Pool, rapidly exhausting Supabase's pool.
+globalForDb.pool = pool;
+
+pool.on("error", (err) => {
+    console.error("[db pool] Unexpected error on idle client:", err);
+});
 
 export const db = drizzle({ client: pool, schema: fullSchema });
 

@@ -17,29 +17,29 @@ function slugify(name: string): string {
 }
 
 async function uniqueStoreId(base: string): Promise<string> {
-  for (let n = 0; n < 50; n += 1) {
-    const candidate = n === 0 ? `rest-${base}` : `rest-${base}-${n + 1}`;
-    const taken = await db
-      .select({ id: vendors.id })
-      .from(vendors)
-      .where(eq(vendors.storeId, candidate))
-      .limit(1);
-    if (taken.length === 0) return candidate;
-  }
-  return `rest-${base}-${Date.now().toString(36)}`;
+  const primary = `rest-${base}`;
+  const taken = await db
+    .select({ id: vendors.id })
+    .from(vendors)
+    .where(eq(vendors.storeId, primary))
+    .limit(1);
+
+  if (taken.length === 0) return primary;
+
+  // If primary candidate is taken, append short random suffix in 1 step
+  return `rest-${base}-${nanoid(4).toLowerCase()}`;
 }
 
 async function uniqueSlug(base: string): Promise<string> {
-  for (let n = 0; n < 50; n += 1) {
-    const candidate = n === 0 ? base : `${base}-${n + 1}`;
-    const taken = await db
-      .select({ id: vendors.id })
-      .from(vendors)
-      .where(eq(vendors.slug, candidate))
-      .limit(1);
-    if (taken.length === 0) return candidate;
-  }
-  return `${base}-${Date.now().toString(36)}`;
+  const taken = await db
+    .select({ id: vendors.id })
+    .from(vendors)
+    .where(eq(vendors.slug, base))
+    .limit(1);
+
+  if (taken.length === 0) return base;
+
+  return `${base}-${nanoid(4).toLowerCase()}`;
 }
 
 export async function POST(request: Request) {
@@ -54,35 +54,29 @@ export async function POST(request: Request) {
     const image = typeof body.image === "string" ? body.image : null;
 
     // Validate or derive coordinates so delivery fees can be calculated immediately
-    let latitude: string | null = null;
-    let longitude: string | null = null;
+    let latitude = "6.841500";
+    let longitude = "3.649200";
+
     if (body.latitude !== undefined && body.latitude !== null && body.latitude !== "") {
       const n = Number(body.latitude);
       if (Number.isFinite(n) && n >= -90 && n <= 90) {
         latitude = n.toFixed(6);
       }
-    }
-    if (body.longitude !== undefined && body.longitude !== null && body.longitude !== "") {
-      const n = Number(body.longitude);
-      if (Number.isFinite(n) && n >= -180 && n <= 180) {
-        longitude = n.toFixed(6);
-      }
-    }
-
-    // Fallback coordinates based on address keywords if GPS coordinates were omitted
-    if ((!latitude || !longitude) && address) {
+    } else if (address) {
       const lower = address.toLowerCase();
       if (lower.includes("ibogun") || lower.includes("ogitech")) {
         latitude = "6.721000";
         longitude = "3.391000";
-      
       } else if (lower.includes("ago-iwoye") || lower.includes("ago iwoye")) {
         latitude = "6.932000";
         longitude = "3.918000";
-      } else {
-        // Default to Sagamu OSUTH Campus center
-        latitude = "6.841500";
-        longitude = "3.649200";
+      }
+    }
+
+    if (body.longitude !== undefined && body.longitude !== null && body.longitude !== "") {
+      const n = Number(body.longitude);
+      if (Number.isFinite(n) && n >= -180 && n <= 180) {
+        longitude = n.toFixed(6);
       }
     }
 
@@ -112,38 +106,19 @@ export async function POST(request: Request) {
 
     if (existingUser.length > 0) {
       userId = existingUser[0].id;
-      // Ensure user has VENDOR role and verified email
+      // Ensure user has VENDOR role, verified email, and phone
       await db
         .update(users)
-        .set({ role: "VENDOR", emailVerified: true, updatedAt: new Date() })
+        .set({ role: "VENDOR", emailVerified: true, phone, updatedAt: new Date() })
         .where(eq(users.id, userId));
     } else {
-      // Create user via Better Auth to ensure proper credentials and password hashing
+      // Create user directly and deterministically
+      const randSuffix = Math.random().toString(36).slice(2, 8).toUpperCase();
+      const username = (email.split("@")[0].replace(/[^a-zA-Z0-9]/g, "") + randSuffix).slice(0, 45);
+      const refCode = ("RF" + randSuffix + Date.now().toString(36).slice(-4)).slice(0, 18).toUpperCase();
+      const pubId = ("pub_" + randSuffix + Date.now().toString(36).slice(-4)).slice(0, 20);
+
       try {
-        const signUpRes = await vendorAuth.api.signUpEmail({
-          body: {
-            email,
-            password,
-            name: storeName,
-          },
-        });
-
-        if (signUpRes?.user?.id) {
-          userId = Number(signUpRes.user.id);
-          // Set role: VENDOR and emailVerified: true
-          await db
-            .update(users)
-            .set({ role: "VENDOR", emailVerified: true, phone, updatedAt: new Date() })
-            .where(eq(users.id, userId));
-        }
-      } catch (authErr: any) {
-        console.warn("[vendor register] Better Auth signUp warning:", authErr?.message);
-        // Fallback: direct insert if Better Auth threw because user existed in auth internals
-        const randSuffix = Math.random().toString(36).slice(2, 8).toUpperCase();
-        const username = (email.split("@")[0].replace(/[^a-zA-Z0-9]/g, "") + randSuffix).slice(0, 45);
-        const refCode = ("RF" + randSuffix + Date.now().toString(36).slice(-4)).slice(0, 18).toUpperCase();
-        const pubId = ("pub_" + randSuffix + Date.now().toString(36).slice(-4)).slice(0, 20);
-
         const [createdUser] = await db
           .insert(users)
           .values({
@@ -163,6 +138,16 @@ export async function POST(request: Request) {
           .returning();
 
         userId = createdUser?.id ?? null;
+      } catch (insertErr: any) {
+        console.warn("[vendor register] Error inserting user directly:", insertErr);
+        const recheck = await db
+          .select({ id: users.id })
+          .from(users)
+          .where(sql`LOWER(${users.email}) = ${email}`)
+          .limit(1);
+        if (recheck.length > 0) {
+          userId = recheck[0].id;
+        }
       }
     }
 
@@ -181,14 +166,19 @@ export async function POST(request: Request) {
         .where(eq(accounts.userId, userId))
         .limit(1);
 
+      const hashedPassword = await hashPassword(password);
       if (existingAccount.length === 0) {
-        const hashedPassword = await hashPassword(password);
         await db.insert(accounts).values({
           userId,
           accountId: String(userId),
           providerId: "credential",
           password: hashedPassword,
         });
+      } else {
+        await db
+          .update(accounts)
+          .set({ password: hashedPassword, updatedAt: new Date() })
+          .where(eq(accounts.id, existingAccount[0].id));
       }
     } catch (accErr) {
       console.warn("[vendor register] Error ensuring account credentials:", accErr);

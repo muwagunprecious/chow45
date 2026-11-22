@@ -76,40 +76,41 @@ describe("Distance Calculation (Haversine)", () => {
 });
 
 describe("Delivery Fee Calculation Policy", () => {
-  test("Formula: deliveryFee = max(200, ceil((distanceMeters / 1000) * 200))", () => {
-    // 0 - 1,000m -> ₦200
+  test("Formula: deliveryFee = max(200, ceil((distanceMeters / 1000) * 400))", () => {
+    // 0 - 500m -> ₦200 (minimum delivery fee)
     assert.equal(calculateDeliveryFee(0), 200);
     assert.equal(calculateDeliveryFee(100), 200);
     assert.equal(calculateDeliveryFee(500), 200);
-    assert.equal(calculateDeliveryFee(1000), 200);
+    // 1,000m -> ₦400 (1km * 400/km)
+    assert.equal(calculateDeliveryFee(1000), 400);
 
-    // 1,250m -> ₦250
-    assert.equal(calculateDeliveryFee(1250), 250);
+    // 1,250m -> ₦500
+    assert.equal(calculateDeliveryFee(1250), 500);
 
-    // 1,500m -> ₦300
-    assert.equal(calculateDeliveryFee(1500), 300);
+    // 1,500m -> ₦600
+    assert.equal(calculateDeliveryFee(1500), 600);
 
-    // 2,000m -> ₦400
-    assert.equal(calculateDeliveryFee(2000), 400);
+    // 2,000m -> ₦800
+    assert.equal(calculateDeliveryFee(2000), 800);
 
-    // 2,750m -> ₦550
-    assert.equal(calculateDeliveryFee(2750), 550);
+    // 2,750m -> ₦1,100
+    assert.equal(calculateDeliveryFee(2750), 1100);
 
-    // 3,500m -> ₦700
-    assert.equal(calculateDeliveryFee(3500), 700);
+    // 3,500m -> ₦1,400
+    assert.equal(calculateDeliveryFee(3500), 1400);
 
-    // 5,000m -> ₦1,000
-    assert.equal(calculateDeliveryFee(5000), 1000);
+    // 5,000m -> ₦2,000
+    assert.equal(calculateDeliveryFee(5000), 2000);
 
-    // 10,000m -> ₦2,000
-    assert.equal(calculateDeliveryFee(10000), 2000);
+    // 10,000m -> ₦4,000
+    assert.equal(calculateDeliveryFee(10000), 4000);
   });
 
   test("Ceil rounds up fractional naira to next whole naira", () => {
-    // 1,001 metres -> (1.001 * 200) = 200.2 -> ceil is 201
-    assert.equal(calculateDeliveryFee(1001), 201);
-    // 1,010 metres -> (1.01 * 200) = 202 -> 202
-    assert.equal(calculateDeliveryFee(1010), 202);
+    // 1,001 metres -> (1.001 * 400) = 400.4 -> ceil is 401
+    assert.equal(calculateDeliveryFee(1001), 401);
+    // 1,010 metres -> (1.01 * 400) = 404 -> 404
+    assert.equal(calculateDeliveryFee(1010), 404);
   });
 
   test("Rejects invalid negative or non-finite distances", () => {

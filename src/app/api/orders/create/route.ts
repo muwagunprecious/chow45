@@ -172,7 +172,7 @@ export async function POST(request: Request) {
       serviceFee,
       subtotal,
       total,
-      formula: "max(200, ceil((distanceMeters / 1000) * 200))",
+      formula: `max(${minDeliveryFee}, ceil((distanceMeters / 1000) * ${ratePerKm}))`,
       calculatedAt: now.toISOString(),
     };
 
