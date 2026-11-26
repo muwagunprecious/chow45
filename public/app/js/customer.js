@@ -15,13 +15,20 @@ function _esc(str) {
 }
 
 function safeFormatNaira(amount) {
-  if (typeof formatNaira === 'function') {
+  if (typeof window !== 'undefined' && typeof window.formatNaira === 'function' && window.formatNaira !== safeFormatNaira) {
     try {
-      return formatNaira(amount);
+      return window.formatNaira(amount);
     } catch (e) {}
   }
   const n = Number(amount) || 0;
   return '₦' + n.toLocaleString('en-NG');
+}
+
+if (typeof window !== 'undefined' && typeof window.formatNaira !== 'function') {
+  window.formatNaira = safeFormatNaira;
+}
+if (typeof formatNaira === 'undefined') {
+  var formatNaira = safeFormatNaira;
 }
 
 function safeDeliveryConfig() {
@@ -489,7 +496,7 @@ const CustomerController = {
               ${store.distanceKm} km
             </span>
             <span class="store-meta-item" style="color: var(--c-primary); font-weight: 700;">
-              ${formatNaira(store.deliveryFee)} delivery
+              ${safeFormatNaira(store.deliveryFee)} delivery
             </span>
           </div>
         </div>
@@ -513,10 +520,11 @@ const CustomerController = {
     // If dish has required addon groups, compulsory extras, scoop/plate portion
     // options, or sizes, open customizer. Sizes are required, so they cannot
     // take the 1-tap path or the item would land in the cart unpriced.
+    const pType = String(dish.priceType || '').toUpperCase();
     const hasRequiredAddons = (dish.addonGroups && dish.addonGroups.some(g => g.required)) ||
                               (dish.compulsoryExtras && dish.compulsoryExtras.length > 0) ||
-                              dish.priceType === 'BOTH' ||
-                              window.ChowUnits.hasSizes(dish);
+                              pType === 'BOTH' ||
+                              Boolean(window.ChowUnits && window.ChowUnits.hasSizes(dish));
     if (hasRequiredAddons) {
       this.activeRestaurant = store;
       this.openDishCustomizer(dishId);
@@ -524,7 +532,9 @@ const CustomerController = {
     }
 
     // Direct 1-tap add to cart!
-    const unitPrice = window.ChowUnits.baseUnitPrice(dish, null);
+    const unitPrice = window.ChowUnits && typeof window.ChowUnits.baseUnitPrice === 'function'
+      ? window.ChowUnits.baseUnitPrice(dish, null)
+      : (Number(dish.price) || 0);
     const item = {
       dishId: dish.id,
       name: dish.name,
@@ -537,7 +547,8 @@ const CustomerController = {
 
     const added = window.chowStore.addToCart(store, item, (conflict) => this.showSingleStoreConflictModal(conflict));
     if (added) {
-      window.chowApp.toast(`Added ${dish.name} to cart (${formatNaira(unitPrice)})`, 'success');
+      window.chowApp.toast(`Added ${dish.name} to cart (${safeFormatNaira(unitPrice)})`, 'success');
+      this.renderCartBadge();
     }
   },
 
@@ -821,7 +832,7 @@ const CustomerController = {
                   data-size-id="${this._esc(s.id)}"
                   onclick="CustomerController.selectCustomSize('${this._esc(s.id)}')">
             <span class="custom-size-name">${this._esc(s.name)}</span>
-            <span class="custom-size-price">${formatNaira(s.price)}</span>
+            <span class="custom-size-price">${safeFormatNaira(s.price)}</span>
           </button>
         `).join('');
       }
@@ -829,8 +840,10 @@ const CustomerController = {
       sizeWrap.style.display = 'none';
     }
 
+    const pType = String(dish.priceType || '').toUpperCase();
+
     // Default portion type
-    this.selectedPortionType = dish.priceType === 'SCOOP' ? 'SCOOP' : 'PLATE';
+    this.selectedPortionType = pType === 'SCOOP' ? 'SCOOP' : 'PLATE';
 
     // Handle portion selector UI (Scoop vs Plate)
     const portionSelectWrap = document.getElementById('custom-portion-select-wrap');
@@ -843,36 +856,36 @@ const CustomerController = {
       // Sizes already carry the price, so the portion UI stays hidden.
       if (portionSelectWrap) portionSelectWrap.style.display = 'none';
       if (portionSingleWrap) portionSingleWrap.style.display = 'none';
-    } else if (dish.priceType === 'BOTH') {
+    } else if (pType === 'BOTH') {
       if (portionSelectWrap) portionSelectWrap.style.display = 'block';
       if (portionSingleWrap) portionSingleWrap.style.display = 'none';
 
       const scoopPriceEl = document.getElementById('custom-portion-scoop-price');
       const platePriceEl = document.getElementById('custom-portion-plate-price');
-      if (scoopPriceEl) scoopPriceEl.innerText = formatNaira(dish.scoopPrice || dish.price);
-      if (platePriceEl) platePriceEl.innerText = formatNaira(dish.platePrice || dish.price);
+      if (scoopPriceEl) scoopPriceEl.innerText = safeFormatNaira(dish.scoopPrice || dish.price);
+      if (platePriceEl) platePriceEl.innerText = safeFormatNaira(dish.platePrice || dish.price);
 
       if (scoopCard) scoopCard.classList.toggle('selected', this.selectedPortionType === 'SCOOP');
       if (plateCard) plateCard.classList.toggle('selected', this.selectedPortionType === 'PLATE');
-    } else if (dish.priceType === 'SCOOP') {
+    } else if (pType === 'SCOOP') {
       if (portionSelectWrap) portionSelectWrap.style.display = 'none';
       if (portionSingleWrap) {
         portionSingleWrap.style.display = 'block';
-        if (singleBadge) singleBadge.innerHTML = `🥄 Price: ${formatNaira(dish.scoopPrice || dish.price)} / scoop`;
+        if (singleBadge) singleBadge.innerHTML = `🥄 Price: ${safeFormatNaira(dish.scoopPrice || dish.price)} / scoop`;
       }
-    } else if (dish.priceType === 'PLATE') {
+    } else if (pType === 'PLATE') {
       if (portionSelectWrap) portionSelectWrap.style.display = 'none';
       if (portionSingleWrap) {
         portionSingleWrap.style.display = 'block';
-        if (singleBadge) singleBadge.innerHTML = `🍽️ Price: ${formatNaira(dish.platePrice || dish.price)} / plate`;
+        if (singleBadge) singleBadge.innerHTML = `🍽️ Price: ${safeFormatNaira(dish.platePrice || dish.price)} / plate`;
       }
-    } else if (String(dish.priceType || '').toUpperCase() === 'PIECE') {
+    } else if (pType === 'PIECE') {
       // By-piece item with a single flat price.
       if (portionSelectWrap) portionSelectWrap.style.display = 'none';
       if (portionSingleWrap) {
         portionSingleWrap.style.display = 'block';
         if (singleBadge) {
-          singleBadge.innerHTML = `🥟 Price: ${formatNaira(dish.piecePrice || dish.price)} / piece`;
+          singleBadge.innerHTML = `🥟 Price: ${safeFormatNaira(dish.piecePrice || dish.price)} / piece`;
         }
       }
     } else {
@@ -931,9 +944,12 @@ const CustomerController = {
       return;
     }
 
-    sub.innerText = `${this.customizingQty} ${window.ChowUnits.pluralUnitLabel(
-      dish.priceType, this.customizingQty
-    )}`;
+    const pType = String(this.selectedPortionType || dish.priceType || '').toUpperCase();
+    const label = window.ChowUnits && typeof window.ChowUnits.pluralUnitLabel === 'function'
+      ? window.ChowUnits.pluralUnitLabel(pType, this.customizingQty)
+      : (this.customizingQty === 1 ? 'portion' : 'portions');
+
+    sub.innerText = `${this.customizingQty} ${label}`;
   },
 
   selectCustomSize(sizeId) {
@@ -975,27 +991,29 @@ const CustomerController = {
   _dishPriceLabel(dish) {
     const unit = '<span style="font-size:0.75rem;font-weight:600;color:var(--c-text-muted);">';
     const pType = String(dish.priceType || '').toUpperCase();
-    const lowestSize = window.ChowUnits.lowestSizePrice(dish);
+    const lowestSize = window.ChowUnits && typeof window.ChowUnits.lowestSizePrice === 'function'
+      ? window.ChowUnits.lowestSizePrice(dish)
+      : null;
 
     if (lowestSize !== null) {
-      return `From ${formatNaira(lowestSize)} ${unit}/ size</span>`;
+      return `From ${safeFormatNaira(lowestSize)} ${unit}/ size</span>`;
     }
 
     if (pType === 'SCOOP') {
-      return `${formatNaira(dish.scoopPrice || dish.price)} ${unit}/ scoop</span>`;
+      return `${safeFormatNaira(dish.scoopPrice || dish.price)} ${unit}/ scoop</span>`;
     }
     if (pType === 'PLATE') {
-      return `${formatNaira(dish.platePrice || dish.price)} ${unit}/ plate</span>`;
+      return `${safeFormatNaira(dish.platePrice || dish.price)} ${unit}/ plate</span>`;
     }
     if (pType === 'BOTH') {
       const minP = Math.min(dish.scoopPrice || dish.price || 0, dish.platePrice || dish.price || 0);
-      return `From ${formatNaira(minP)}`;
+      return `From ${safeFormatNaira(minP)}`;
     }
     if (pType === 'PIECE') {
-      return `${formatNaira(dish.piecePrice || dish.price)} ${unit}/ piece</span>`;
+      return `${safeFormatNaira(dish.piecePrice || dish.price)} ${unit}/ piece</span>`;
     }
 
-    return formatNaira(dish.price);
+    return safeFormatNaira(dish.price);
   },
 
   renderCustomizerAddons(dish) {
@@ -1146,8 +1164,9 @@ const CustomerController = {
   },
 
   changeCustomQty(delta) {
-    this.customizingQty = Math.max(1, this.customizingQty + delta);
-    document.getElementById('custom-dish-qty').innerText = this.customizingQty;
+    this.customizingQty = Math.max(1, (Number(this.customizingQty) || 1) + delta);
+    const qtyEl = document.getElementById('custom-dish-qty');
+    if (qtyEl) qtyEl.innerText = this.customizingQty;
 
     this._updateCustomQtySub();
     this.updateCustomizerTotalBtn();
@@ -1160,9 +1179,11 @@ const CustomerController = {
     // A chosen size replaces the base price; before one is picked the
     // per-piece price is the fallback so the total is never a surprise.
     // The selected portion matters for dishes sold as both scoop and plate.
-    const base = window.ChowUnits.baseUnitPrice(dish, this.selectedSizeId, this.selectedPortionType);
+    const base = window.ChowUnits && typeof window.ChowUnits.baseUnitPrice === 'function'
+      ? window.ChowUnits.baseUnitPrice(dish, this.selectedSizeId, this.selectedPortionType)
+      : (Number(dish.price) || 0);
 
-    const addonsTotal = this.selectedAddons.reduce((sum, a) => sum + (Number(a.price) || 0), 0);
+    const addonsTotal = (this.selectedAddons || []).reduce((sum, a) => sum + (Number(a.price) || 0), 0);
     return Math.max(0, base + addonsTotal);
   },
 
@@ -1176,13 +1197,15 @@ const CustomerController = {
       // the choice instead of presenting an amount that will change.
       const needsSize = Boolean(
         this.activeCustomizingDish &&
+        window.ChowUnits &&
+        typeof window.ChowUnits.hasSizes === 'function' &&
         window.ChowUnits.hasSizes(this.activeCustomizingDish) &&
         !this.selectedSizeId
       );
 
       btn.innerText = needsSize
         ? 'Choose a size to continue'
-        : `Add to Cart • ${formatNaira(grandTotal)}`;
+        : `Add to Cart • ${safeFormatNaira(grandTotal)}`;
       btn.classList.toggle('is-pending', needsSize);
     }
   },
@@ -1192,11 +1215,11 @@ const CustomerController = {
     const dish = this.activeCustomizingDish;
 
     // Sizes are required, so a sized item cannot reach the cart unpriced.
-    const chosenSize = window.ChowUnits.hasSizes(dish)
+    const chosenSize = window.ChowUnits && typeof window.ChowUnits.hasSizes === 'function' && window.ChowUnits.hasSizes(dish)
       ? (dish.sizes || []).find(s => s.id === this.selectedSizeId)
       : null;
 
-    if (window.ChowUnits.hasSizes(dish) && !chosenSize) {
+    if (window.ChowUnits && typeof window.ChowUnits.hasSizes === 'function' && window.ChowUnits.hasSizes(dish) && !chosenSize) {
       window.chowApp.toast('Please choose a size', 'warning');
       const wrap = document.getElementById('custom-size-select-wrap');
       if (wrap) wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1214,16 +1237,17 @@ const CustomerController = {
 
     const unitPrice = this.calculateCustomItemUnitPrice();
     let portionLabel = '';
+    const pType = String(dish.priceType || '').toUpperCase();
 
     if (chosenSize) {
       portionLabel = ` (${chosenSize.name})`;
-    } else if (dish.priceType === 'BOTH') {
+    } else if (pType === 'BOTH') {
       portionLabel = this.selectedPortionType === 'SCOOP' ? ' (Per Scoop)' : ' (Per Plate)';
-    } else if (dish.priceType === 'SCOOP') {
+    } else if (pType === 'SCOOP') {
       portionLabel = ' (Per Scoop)';
-    } else if (dish.priceType === 'PLATE') {
+    } else if (pType === 'PLATE') {
       portionLabel = ' (Per Plate)';
-    } else if (String(dish.priceType || '').toUpperCase() === 'PIECE') {
+    } else if (pType === 'PIECE') {
       portionLabel = ' (Per Piece)';
     }
 
@@ -1291,6 +1315,14 @@ const CustomerController = {
     });
   },
 
+  changeCartItemQty(idx, delta) {
+    if (window.chowStore && typeof window.chowStore.updateCartItemQty === 'function') {
+      window.chowStore.updateCartItemQty(idx, delta);
+      this.openCart();
+      this.renderCartBadge();
+    }
+  },
+
   openCart() {
     this.setActiveCustomerTab('cart');
     const modal = document.getElementById('cart-modal');
@@ -1347,9 +1379,9 @@ const CustomerController = {
               </div>
             </div>
             <div class="qty-control" style="padding: 3px 8px;">
-              <button class="qty-btn" onclick="window.chowStore?.updateCartItemQty ? window.chowStore.updateCartItemQty(${idx}, -1) : null">−</button>
+              <button type="button" class="qty-btn" onclick="CustomerController.changeCartItemQty(${idx}, -1)" aria-label="Decrease quantity">−</button>
               <span class="qty-display">${item.qty}</span>
-              <button class="qty-btn" onclick="window.chowStore?.updateCartItemQty ? window.chowStore.updateCartItemQty(${idx}, 1) : null">+</button>
+              <button type="button" class="qty-btn" onclick="CustomerController.changeCartItemQty(${idx}, 1)" aria-label="Increase quantity">+</button>
             </div>
           </div>
         `).join('');

@@ -1434,13 +1434,13 @@
 
           <div style="display: flex; align-items: center; justify-content: space-between; margin-top: var(--space-16); padding-top: 14px; border-top: 1px solid var(--c-border-subtle);">
             <div>
-              <span style="font-weight: 700; font-size: 0.95rem; display: block; color: #111827;">Quantity</span>
+              <span id="custom-dish-qty-label" style="font-weight: 700; font-size: 0.95rem; display: block; color: #111827;">Quantity / Portions</span>
               <span id="custom-dish-qty-sub" style="font-size: 0.78rem; color: var(--c-text-muted);">1 plate</span>
             </div>
             <div class="qty-control">
-              <button class="qty-btn" onclick="CustomerController.changeCustomQty(-1)">−</button>
+              <button type="button" class="qty-btn" onclick="CustomerController.changeCustomQty(-1)" aria-label="Decrease portions">−</button>
               <span id="custom-dish-qty" class="qty-display">1</span>
-              <button class="qty-btn" onclick="CustomerController.changeCustomQty(1)">+</button>
+              <button type="button" class="qty-btn" onclick="CustomerController.changeCustomQty(1)" aria-label="Increase portions">+</button>
             </div>
           </div>
         </div>

@@ -152,7 +152,19 @@ export default function AdminDashboardPage() {
   const [passwordInput, setPasswordInput] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [authError, setAuthError] = useState('');
-  const [activeTab, setActiveTab] = useState<'waitlist' | 'vendors' | 'foods' | 'riders'>('vendors');
+  const [activeTab, setActiveTab] = useState<'waitlist' | 'vendors' | 'foods' | 'riders' | 'fees'>('vendors');
+
+  // Delivery & Service Fees state
+  const [feeConfigLoading, setFeeConfigLoading] = useState(false);
+  const [feeConfigSaving, setFeeConfigSaving] = useState(false);
+  const [feeRatePerKm, setFeeRatePerKm] = useState<number>(400);
+  const [feeRatePerMeter, setFeeRatePerMeter] = useState<number>(0.4);
+  const [feeServiceFee, setFeeServiceFee] = useState<number>(200);
+  const [feeMinDeliveryFee, setFeeMinDeliveryFee] = useState<number>(200);
+  const [feeBaseFee, setFeeBaseFee] = useState<number>(200);
+  const [feeLastUpdated, setFeeLastUpdated] = useState<string | null>(null);
+  const [feeSaveSuccess, setFeeSaveSuccess] = useState<string | null>(null);
+  const [feeSaveError, setFeeSaveError] = useState<string | null>(null);
 
   // Rider & Dispatch Operations state
   const [riders, setRiders] = useState<AdminRider[]>([]);
@@ -239,8 +251,16 @@ export default function AdminDashboardPage() {
       loadWaitlist();
       loadFoods();
       loadRiders();
+      loadFeeConfig();
     }
   }, [isAuthenticated]);
+
+  // Refresh when switching to fees tab
+  useEffect(() => {
+    if (isAuthenticated && activeTab === 'fees') {
+      loadFeeConfig();
+    }
+  }, [isAuthenticated, activeTab]);
 
   // Periodic refresh when on riders / dispatch tab
   useEffect(() => {
@@ -317,6 +337,67 @@ export default function AdminDashboardPage() {
       console.error('Failed to load riders and packages:', err);
     } finally {
       setRidersLoading(false);
+    }
+  };
+
+  const loadFeeConfig = async () => {
+    setFeeConfigLoading(true);
+    try {
+      const res = await fetch('/api/delivery-config?adminKey=admin2026', {
+        headers: { 'x-admin-key': 'admin2026' }
+      });
+      const data = await res.json();
+      if (data && data.config) {
+        setFeeRatePerKm(data.config.ratePerKm ?? 400);
+        setFeeRatePerMeter(data.config.ratePerMeter ?? 0.40);
+        setFeeServiceFee(data.config.serviceFee ?? 200);
+        setFeeMinDeliveryFee(data.config.minDeliveryFee ?? 200);
+        setFeeBaseFee(data.config.baseFee ?? 200);
+        setFeeLastUpdated(data.config.updatedAt || new Date().toISOString());
+      }
+    } catch (err) {
+      console.error('Failed to load delivery fee config:', err);
+    } finally {
+      setFeeConfigLoading(false);
+    }
+  };
+
+  const handleSaveFeeConfig = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    setFeeConfigSaving(true);
+    setFeeSaveSuccess(null);
+    setFeeSaveError(null);
+
+    try {
+      const res = await fetch('/api/delivery-config?adminKey=admin2026', {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-key': 'admin2026',
+        },
+        body: JSON.stringify({
+          ratePerKm: feeRatePerKm,
+          ratePerMeter: feeRatePerMeter,
+          serviceFee: feeServiceFee,
+          minDeliveryFee: feeMinDeliveryFee,
+          baseFee: feeBaseFee,
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'Failed to update delivery fees.');
+      }
+
+      setFeeSaveSuccess(`✓ Updated! Delivery: ₦${data.config.ratePerKm}/km (₦${data.config.ratePerMeter}/meter) • Service Fee: ₦${data.config.serviceFee}`);
+      setToastMessage('✓ Delivery & Service fees saved to database!');
+      setTimeout(() => setToastMessage(null), 4000);
+      setTimeout(() => setFeeSaveSuccess(null), 6000);
+      loadFeeConfig();
+    } catch (err: any) {
+      setFeeSaveError(err.message || 'Error updating fee configuration');
+    } finally {
+      setFeeConfigSaving(false);
     }
   };
 
@@ -829,6 +910,24 @@ export default function AdminDashboardPage() {
               }`}
             >
               {foodStats.totalItems}
+            </span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab('fees')}
+            className={`px-5 py-2.5 text-xs font-extrabold rounded-full transition-all flex items-center gap-2 border ${
+              activeTab === 'fees'
+                ? 'bg-[#0C513F] text-white border-[#0C513F] shadow-[0_4px_14px_rgba(12,81,63,0.18)]'
+                : 'text-[#6E6D66] hover:text-[#111111] bg-white border-gray-200 hover:bg-[#FAF6EB]'
+            }`}
+          >
+            <span>⚡ Delivery &amp; Service Fees</span>
+            <span
+              className={`px-2 py-0.5 rounded-full text-[11px] font-black ${
+                activeTab === 'fees' ? 'bg-[#FFC928] text-[#111111]' : 'bg-gray-100 text-gray-700'
+              }`}
+            >
+              ₦{feeRatePerKm}/km • ₦{feeServiceFee} fee
             </span>
           </button>
         </div>
@@ -2739,6 +2838,334 @@ export default function AdminDashboardPage() {
                 })()}
               </div>
             )}
+          </div>
+        )}
+
+        {/* ========================================================= */}
+        {/* TAB 5: DELIVERY & SERVICE FEES MANAGEMENT                 */}
+        {/* ========================================================= */}
+        {activeTab === 'fees' && (
+          <div className="space-y-8 animate-fade-in pb-12">
+            {/* Header info */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-gray-100 shadow-sm">
+              <div>
+                <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#E4F7EC] text-[#0C513F] text-xs font-black rounded-full mb-2">
+                  <span>⚡ LIVE PLATFORM PRICING</span>
+                </div>
+                <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
+                  Delivery &amp; Service Fee Engine
+                </h2>
+                <p className="text-xs sm:text-sm text-gray-500 font-medium mt-1 max-w-2xl">
+                  Configure live delivery rates per kilometer and per meter, minimum delivery fees, base fees, and the platform-wide mandatory service fee. All updates immediately apply across checkout calculations and vendor service zones.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => loadFeeConfig()}
+                  disabled={feeConfigLoading}
+                  className="px-4 py-2.5 rounded-xl border border-gray-200 text-xs font-bold text-gray-700 hover:bg-gray-50 transition-all flex items-center gap-2"
+                >
+                  <span className={feeConfigLoading ? 'animate-spin' : ''}>🔄</span>
+                  <span>Refresh</span>
+                </button>
+                {feeLastUpdated && (
+                  <span className="text-[11px] text-gray-400 font-medium">
+                    Updated: {new Date(feeLastUpdated).toLocaleTimeString()}
+                  </span>
+                )}
+              </div>
+            </div>
+
+            {/* Notification Banners */}
+            {feeSaveSuccess && (
+              <div className="p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-2xl text-xs font-bold flex items-center gap-2">
+                <span>✓</span>
+                <span>{feeSaveSuccess}</span>
+              </div>
+            )}
+            {feeSaveError && (
+              <div className="p-4 bg-rose-50 border border-rose-200 text-rose-800 rounded-2xl text-xs font-bold flex items-center gap-2">
+                <span>⚠️</span>
+                <span>{feeSaveError}</span>
+              </div>
+            )}
+
+            {/* 4 Metric KPI Cards */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm">
+                <span className="text-xs font-extrabold text-gray-400 uppercase tracking-wider block mb-1">Rate per KM</span>
+                <span className="text-2xl font-black text-[#0C513F]">₦{feeRatePerKm.toLocaleString()}</span>
+                <span className="text-[11px] text-gray-500 block mt-1">Charged per 1,000 meters</span>
+              </div>
+
+              <div className="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm">
+                <span className="text-xs font-extrabold text-gray-400 uppercase tracking-wider block mb-1">Rate per Meter</span>
+                <span className="text-2xl font-black text-[#0C513F]">₦{Number(feeRatePerMeter).toFixed(2)}</span>
+                <span className="text-[11px] text-gray-500 block mt-1">Granular per-meter rate</span>
+              </div>
+
+              <div className="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm">
+                <span className="text-xs font-extrabold text-gray-400 uppercase tracking-wider block mb-1">Mandatory Service Fee</span>
+                <span className="text-2xl font-black text-[#111111]">₦{feeServiceFee.toLocaleString()}</span>
+                <span className="text-[11px] text-gray-500 block mt-1">Platform operations fee</span>
+              </div>
+
+              <div className="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm">
+                <span className="text-xs font-extrabold text-gray-400 uppercase tracking-wider block mb-1">Min Delivery Fee</span>
+                <span className="text-2xl font-black text-[#111111]">₦{feeMinDeliveryFee.toLocaleString()}</span>
+                <span className="text-[11px] text-gray-500 block mt-1">Floor delivery charge</span>
+              </div>
+            </div>
+
+            {/* Edit Form & Presets */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div className="lg:col-span-2 bg-white p-6 sm:p-8 rounded-3xl border border-gray-100 shadow-sm">
+                <h3 className="text-base sm:text-lg font-black text-[#111111] mb-6 flex items-center gap-2">
+                  <span>⚙️ Adjust Pricing Parameters</span>
+                </h3>
+
+                <form onSubmit={handleSaveFeeConfig} className="space-y-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    {/* Rate per KM */}
+                    <div>
+                      <label className="block text-xs font-extrabold uppercase text-gray-700 tracking-wider mb-2">
+                        Delivery Fee per Kilometer (₦/km) <span className="text-rose-500">*</span>
+                      </label>
+                      <div className="relative">
+                        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 font-bold text-sm">₦</span>
+                        <input
+                          type="number"
+                          min="0"
+                          step="10"
+                          value={feeRatePerKm}
+                          onChange={(e) => {
+                            const val = Math.max(0, Number(e.target.value) || 0);
+                            setFeeRatePerKm(val);
+                            setFeeRatePerMeter(Number((val / 1000).toFixed(4)));
+                          }}
+                          className="w-full pl-9 pr-4 py-3 rounded-2xl border border-gray-200 text-sm font-black text-[#111111] focus:outline-none focus:border-[#0C513F] transition-all"
+                          required
+                        />
+                      </div>
+                      <span className="text-[11px] text-gray-400 mt-1 block">
+                        Changing this automatically calculates ₦{(feeRatePerKm / 1000).toFixed(2)}/meter
+                      </span>
+                    </div>
+
+                    {/* Rate per Meter */}
+                    <div>
+                      <label className="block text-xs font-extrabold uppercase text-gray-700 tracking-wider mb-2">
+                        Delivery Fee per Meter (₦/meter) <span className="text-rose-500">*</span>
+                      </label>
+                      <div className="relative">
+                        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 font-bold text-sm">₦</span>
+                        <input
+                          type="number"
+                          min="0"
+                          step="0.01"
+                          value={feeRatePerMeter}
+                          onChange={(e) => {
+                            const val = Math.max(0, Number(e.target.value) || 0);
+                            setFeeRatePerMeter(val);
+                            setFeeRatePerKm(Math.round(val * 1000));
+                          }}
+                          className="w-full pl-9 pr-4 py-3 rounded-2xl border border-gray-200 text-sm font-black text-[#111111] focus:outline-none focus:border-[#0C513F] transition-all"
+                          required
+                        />
+                      </div>
+                      <span className="text-[11px] text-gray-400 mt-1 block">
+                        Changing this automatically calculates ₦{Math.round(feeRatePerMeter * 1000)}/km
+                      </span>
+                    </div>
+
+                    {/* Service Fee */}
+                    <div>
+                      <label className="block text-xs font-extrabold uppercase text-gray-700 tracking-wider mb-2">
+                        Platform Service Fee (₦) <span className="text-rose-500">*</span>
+                      </label>
+                      <div className="relative">
+                        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 font-bold text-sm">₦</span>
+                        <input
+                          type="number"
+                          min="0"
+                          step="10"
+                          value={feeServiceFee}
+                          onChange={(e) => setFeeServiceFee(Math.max(0, Number(e.target.value) || 0))}
+                          className="w-full pl-9 pr-4 py-3 rounded-2xl border border-gray-200 text-sm font-black text-[#111111] focus:outline-none focus:border-[#0C513F] transition-all"
+                          required
+                        />
+                      </div>
+                      <span className="text-[11px] text-gray-400 mt-1 block">
+                        Mandatory fee on every customer checkout (currently ₦{feeServiceFee})
+                      </span>
+                    </div>
+
+                    {/* Minimum Delivery Fee */}
+                    <div>
+                      <label className="block text-xs font-extrabold uppercase text-gray-700 tracking-wider mb-2">
+                        Minimum Delivery Fee Floor (₦)
+                      </label>
+                      <div className="relative">
+                        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 font-bold text-sm">₦</span>
+                        <input
+                          type="number"
+                          min="0"
+                          step="10"
+                          value={feeMinDeliveryFee}
+                          onChange={(e) => setFeeMinDeliveryFee(Math.max(0, Number(e.target.value) || 0))}
+                          className="w-full pl-9 pr-4 py-3 rounded-2xl border border-gray-200 text-sm font-black text-[#111111] focus:outline-none focus:border-[#0C513F] transition-all"
+                        />
+                      </div>
+                      <span className="text-[11px] text-gray-400 mt-1 block">
+                        Lowest possible delivery charge regardless of short distance
+                      </span>
+                    </div>
+
+                    {/* Base Starting Fee */}
+                    <div className="sm:col-span-2">
+                      <label className="block text-xs font-extrabold uppercase text-gray-700 tracking-wider mb-2">
+                        Base Starting Fee (₦)
+                      </label>
+                      <div className="relative">
+                        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 font-bold text-sm">₦</span>
+                        <input
+                          type="number"
+                          min="0"
+                          step="10"
+                          value={feeBaseFee}
+                          onChange={(e) => setFeeBaseFee(Math.max(0, Number(e.target.value) || 0))}
+                          className="w-full pl-9 pr-4 py-3 rounded-2xl border border-gray-200 text-sm font-black text-[#111111] focus:outline-none focus:border-[#0C513F] transition-all"
+                        />
+                      </div>
+                      <span className="text-[11px] text-gray-400 mt-1 block">
+                        Base starting dispatch fee before distance rate is added
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Quick Presets */}
+                  <div>
+                    <span className="block text-xs font-extrabold uppercase text-gray-500 tracking-wider mb-2">
+                      Quick Pricing Presets
+                    </span>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setFeeRatePerKm(400);
+                          setFeeRatePerMeter(0.40);
+                          setFeeServiceFee(200);
+                          setFeeMinDeliveryFee(200);
+                          setFeeBaseFee(200);
+                        }}
+                        className="px-3 py-1.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 text-xs font-extrabold hover:bg-emerald-100 transition-all"
+                      >
+                        ⚡ ₦400/km (₦0.40/m) + ₦200 Service (Recommended)
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setFeeRatePerKm(350);
+                          setFeeRatePerMeter(0.35);
+                          setFeeServiceFee(200);
+                          setFeeMinDeliveryFee(200);
+                          setFeeBaseFee(200);
+                        }}
+                        className="px-3 py-1.5 rounded-xl border border-gray-200 bg-gray-50 text-gray-700 text-xs font-extrabold hover:bg-gray-100 transition-all"
+                      >
+                        ₦350/km (₦0.35/m) + ₦200 Service
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setFeeRatePerKm(500);
+                          setFeeRatePerMeter(0.50);
+                          setFeeServiceFee(200);
+                          setFeeMinDeliveryFee(250);
+                          setFeeBaseFee(250);
+                        }}
+                        className="px-3 py-1.5 rounded-xl border border-gray-200 bg-gray-50 text-gray-700 text-xs font-extrabold hover:bg-gray-100 transition-all"
+                      >
+                        ₦500/km (₦0.50/m) + ₦200 Service
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Submit Button */}
+                  <div className="pt-2">
+                    <button
+                      type="submit"
+                      disabled={feeConfigSaving}
+                      className="w-full py-4 rounded-2xl bg-[#0C513F] hover:bg-[#073B2E] text-white font-black text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                    >
+                      {feeConfigSaving ? (
+                        <>
+                          <span className="animate-spin">⏳</span>
+                          <span>Saving Platform Pricing...</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>💾 Save &amp; Apply Pricing Platform-Wide</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              {/* Simulation Table Card */}
+              <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm flex flex-col justify-between">
+                <div>
+                  <h3 className="text-base font-black text-[#111111] mb-2 flex items-center gap-2">
+                    <span>🧮 Live Checkout Simulation</span>
+                  </h3>
+                  <p className="text-xs text-gray-500 mb-4">
+                    Sample checkout delivery fees for an order with ₦3,000 food subtotal:
+                  </p>
+
+                  <div className="overflow-hidden rounded-2xl border border-gray-100">
+                    <table className="w-full text-left text-xs">
+                      <thead className="bg-[#FAF6EB] text-gray-600 font-extrabold">
+                        <tr>
+                          <th className="py-2.5 px-3">Distance</th>
+                          <th className="py-2.5 px-3">Delivery</th>
+                          <th className="py-2.5 px-3">Service</th>
+                          <th className="py-2.5 px-3 text-right">Total</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-gray-100 font-bold text-gray-700">
+                        {[
+                          { dist: '250 m', meters: 250 },
+                          { dist: '500 m', meters: 500 },
+                          { dist: '1.0 km', meters: 1000 },
+                          { dist: '2.0 km', meters: 2000 },
+                          { dist: '3.5 km', meters: 3500 },
+                          { dist: '5.0 km', meters: 5000 },
+                        ].map((row) => {
+                          const distFee = Math.round(row.meters * feeRatePerMeter);
+                          const finalDelivery = Math.max(feeMinDeliveryFee, feeBaseFee + distFee);
+                          const total = 3000 + finalDelivery + feeServiceFee;
+                          return (
+                            <tr key={row.dist} className="hover:bg-gray-50 transition-colors">
+                              <td className="py-2 px-3 font-medium text-gray-500">{row.dist}</td>
+                              <td className="py-2 px-3 text-[#0C513F] font-black">₦{finalDelivery.toLocaleString()}</td>
+                              <td className="py-2 px-3 text-gray-500">₦{feeServiceFee}</td>
+                              <td className="py-2 px-3 text-right font-black text-[#111111]">₦{total.toLocaleString()}</td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div className="mt-6 p-4 rounded-2xl bg-[#E4F7EC] text-[#0C513F] text-xs font-bold">
+                  <span>ℹ️ All delivery calculations use exact meter precision with ₦{feeRatePerKm}/km (₦{feeRatePerMeter}/meter) and ₦{feeServiceFee} service fee.</span>
+                </div>
+              </div>
+            </div>
           </div>
         )}
 

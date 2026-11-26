@@ -169,8 +169,8 @@ const OGUN_STATE_BOUNDARY = [
  */
 const DEFAULT_DELIVERY_FEE_CONFIG = {
   baseFee: 200,
-  serviceFee: 100,
-  ratePerMeter: 0.20,
+  serviceFee: 200,
+  ratePerMeter: 0.40,
   minDeliveryFee: 200
 };
 
@@ -249,6 +249,9 @@ function formatDistanceMeters(meters) {
 function formatNaira(amount) {
   const n = Number(amount);
   return `₦${(Number.isFinite(n) ? n : 0).toLocaleString()}`;
+}
+if (typeof window !== 'undefined') {
+  window.formatNaira = formatNaira;
 }
 
 /**

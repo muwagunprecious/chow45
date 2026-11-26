@@ -42,17 +42,23 @@
         return "scoop";
       case "PLATE":
         return "plate";
+      case "BOTH":
+        return "portion";
+      case "PORTION":
+        return "portion";
       case PIECE:
         return "piece";
       default:
-        return "piece";
+        return "portion";
     }
   }
 
   function pluralUnitLabel(priceType, qty) {
     const label = unitLabel(priceType);
     if (Number(qty) === 1) return label;
-    return label === "piece" ? "pieces" : label + "s";
+    if (label === "piece") return "pieces";
+    if (label === "portion") return "portions";
+    return label + "s";
   }
 
   // Sizes are only meaningful for by-piece items, so this is also the
