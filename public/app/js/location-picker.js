@@ -70,7 +70,7 @@ const Chow45LocationPicker = {
         modalBtn.textContent = '⏳ Detecting your location...';
       } else {
         modalBtn.disabled = false;
-        modalBtn.textContent = '📍 Get My Live Location';
+        modalBtn.textContent = 'Get My Live Location';
       }
     }
   },
@@ -416,7 +416,7 @@ const Chow45LocationPicker = {
 
     if (code === 1) { // PERMISSION_DENIED
       const title = 'Location permission denied';
-      const detail = 'Please tap the lock or tune icon 🔒 in your browser address bar to allow location access, or select your campus zone below.';
+      const detail = 'Please tap the lock or tune icon in your browser address bar to allow location access, or select your campus zone below.';
       this.setGpsError(title, detail, 'Search manually');
       if (window.chowApp && window.chowApp.toast) {
         window.chowApp.toast('Location permission denied. Tap the lock icon in the address bar to allow.', 'warning');
@@ -461,7 +461,7 @@ const Chow45LocationPicker = {
         </div>
         <div style="display: flex; gap: 6px; flex-shrink: 0; align-items: center;">
           <button class="picker-chip-btn" onclick="${click}">${action}</button>
-          <button class="picker-chip-btn" onclick="Chow45LocationPicker.flyToZone('ifo')">📍 Moboluwaduro</button>
+          <button class="picker-chip-btn" onclick="Chow45LocationPicker.flyToZone('ifo')">Moboluwaduro</button>
         </div>
       `;
     }
@@ -703,7 +703,7 @@ const Chow45LocationPicker = {
       addressText.innerHTML = `
         <div style="display:flex; align-items:center; gap:8px;">
           <strong style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:210px;">${customNote ? customNote : this._titleFromAddress(loc)}</strong>
-          <button type="button" onclick="Chow45LocationPicker.editExactDetails()" style="border:none; background:#E8F6F0; color:#00a205; font-size:0.75rem; font-weight:700; padding:2px 8px; border-radius:6px; cursor:pointer;" title="Add specific building, flat or landmark">✏️ Edit</button>
+          <button type="button" onclick="Chow45LocationPicker.editExactDetails()" style="border:none; background:#E8F6F0; color:#00a205; font-size:0.75rem; font-weight:700; padding:2px 8px; border-radius:6px; cursor:pointer;" title="Add specific building, flat or landmark">Edit</button>
         </div>
         <span style="display:block; font-size:0.78rem; color:#6E6D66; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:240px;">${this._subtitleFromAddress(loc)}</span>
       `;

@@ -162,7 +162,7 @@ const RiderController = {
     const ratingEl = document.getElementById('rider-kpi-rating');
     if (ratingEl) {
       const r = Number(rider.rating || 0);
-      ratingEl.innerText = r > 0 ? `${r.toFixed(1)} ★` : 'New ★';
+      ratingEl.innerText = r > 0 ? `${r.toFixed(1)} Rating` : 'New';
     }
 
     // Daily earnings & completed drops
@@ -199,7 +199,7 @@ const RiderController = {
     if (availableOrders.length === 0) {
       container.innerHTML = `
         <div style="text-align: center; padding: 48px 16px; background: white; border-radius: var(--radius-xl); border: 1px dashed var(--c-border);">
-          <div style="font-size: 2.2rem; margin-bottom: 8px;">📡</div>
+          <div style="margin-bottom: 8px;"><svg class="chow-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.8"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg></div>
           <h4 style="font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; margin-bottom: 4px;">Searching for nearby deliveries...</h4>
           <p style="color: var(--c-text-secondary); font-size: 0.85rem;">You are online in the Idimu / Lagos dispatch zone. New orders will appear here in real-time.</p>
         </div>
@@ -227,9 +227,9 @@ const RiderController = {
             ${order.isPreorder ? `
             <div style="background: #FFFBEB; border: 1.5px solid #FCD34D; border-radius: 10px; padding: 8px 12px; margin: 4px 0 8px; font-size: 0.8rem;">
               <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
-                <span style="font-weight: 800; color: #92400E; font-size: 0.76rem;">🗓️ PRE-ORDER DELIVERY</span>
+                <span style="font-weight: 800; color: #92400E; font-size: 0.76rem;">PRE-ORDER DELIVERY</span>
                 <span style="font-weight: 800; font-size: 0.74rem; color: ${order.isFoodReady ? "#15803D" : "#B45309"}; background: ${order.isFoodReady ? "#DCFCE7" : "#FEF3C7"}; padding: 2px 8px; border-radius: 999px; border: 1px solid ${order.isFoodReady ? "#86EFAC" : "#FDE68A"};">
-                  ${order.isFoodReady ? "✅ Food Ready for Pickup" : "⏳ Kitchen Preparing"}
+                  ${order.isFoodReady ? "Food Ready for Pickup" : "Kitchen Preparing"}
                 </span>
               </div>
               <div style="color: #78350F; font-weight: 700;">
@@ -290,7 +290,7 @@ const RiderController = {
     if (preBanner && preReadyTag && preDateTime) {
       if (order.isPreorder) {
         preBanner.style.display = 'block';
-        preReadyTag.innerText = order.isFoodReady ? '✅ Food Ready for Pickup' : '⏳ Kitchen Preparing';
+        preReadyTag.innerText = order.isFoodReady ? 'Food Ready for Pickup' : 'Kitchen Preparing';
         preReadyTag.style.background = order.isFoodReady ? '#DCFCE7' : '#FEF3C7';
         preReadyTag.style.color = order.isFoodReady ? '#15803D' : '#B45309';
         preReadyTag.style.border = order.isFoodReady ? '1px solid #86EFAC' : '1px solid #FDE68A';
@@ -384,7 +384,7 @@ const RiderController = {
         <div class="mission-phase-badge">Phase 1: Navigate to Store</div>
         <p style="font-size: 0.85rem; color: var(--c-text-secondary); margin: 6px 0 12px;">Head to <strong>${order.storeName}</strong> to pick up the order.</p>
         <button class="mission-step-btn" onclick="RiderController.advanceMission('RIDER_AT_STORE')">
-          📍 I've Arrived at the Restaurant
+          I've Arrived at the Restaurant
         </button>
       `;
     } else if (status === 'RIDER_AT_STORE') {
@@ -395,7 +395,7 @@ const RiderController = {
           ${order.items.map(i => `<div>✓ ${i.qty}x ${i.name}</div>`).join('')}
         </div>
         <button class="mission-step-btn" onclick="RiderController.advanceMission('PICKED_UP')">
-          🛍️ I've Picked Up the Order
+          I've Picked Up the Order
         </button>
       `;
     } else if (status === 'PICKED_UP' || status === 'OUT_FOR_DELIVERY' || status === 'RIDER_NEARBY') {
@@ -405,7 +405,7 @@ const RiderController = {
           Deliver to: <strong>${order.customerName}</strong> at <strong>${order.deliveryAddress}</strong>
         </p>
         <button class="mission-step-btn" style="background: #10B981; margin-bottom: 8px;" onclick="RiderController.openPinModal('${order.id}')">
-          ✅ Complete Delivery
+          Complete Delivery
         </button>
       `;
     }

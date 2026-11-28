@@ -844,7 +844,7 @@ export default function AdminDashboardPage() {
                 : 'text-[#6E6D66] hover:text-[#111111] bg-white border-gray-200 hover:bg-[#FAF6EB]'
             }`}
           >
-            <span>📋 Waitlist Signups</span>
+            <span>Waitlist Signups</span>
             <span
               className={`px-2 py-0.5 rounded-full text-[11px] font-black ${
                 activeTab === 'waitlist' ? 'bg-[#FFC928] text-[#111111]' : 'bg-gray-100 text-gray-700'
@@ -862,7 +862,7 @@ export default function AdminDashboardPage() {
                 : 'text-[#6E6D66] hover:text-[#111111] bg-white border-gray-200 hover:bg-[#FAF6EB]'
             }`}
           >
-            <span>🏪 All Registered Vendors</span>
+            <span>All Registered Vendors</span>
             <span
               className={`px-2 py-0.5 rounded-full text-[11px] font-black ${
                 activeTab === 'vendors' ? 'bg-[#FFC928] text-[#111111]' : 'bg-gray-100 text-gray-700'
@@ -880,7 +880,7 @@ export default function AdminDashboardPage() {
                 : 'text-[#6E6D66] hover:text-[#111111] bg-white border-gray-200 hover:bg-[#FAF6EB]'
             }`}
           >
-            <span>🚴 Riders & Dispatch</span>
+            <span>Riders & Dispatch</span>
             <span
               className={`px-2 py-0.5 rounded-full text-[11px] font-black ${
                 activeTab === 'riders' ? 'bg-[#FFC928] text-[#111111]' : 'bg-gray-100 text-gray-700'
@@ -903,7 +903,7 @@ export default function AdminDashboardPage() {
                 : 'text-[#6E6D66] hover:text-[#111111] bg-white border-gray-200 hover:bg-[#FAF6EB]'
             }`}
           >
-            <span>🍲 Food Verification Queue</span>
+            <span>Food Verification Queue</span>
             <span
               className={`px-2 py-0.5 rounded-full text-[11px] font-black ${
                 activeTab === 'foods' ? 'bg-[#FFC928] text-[#111111]' : 'bg-gray-100 text-gray-700'
@@ -921,7 +921,7 @@ export default function AdminDashboardPage() {
                 : 'text-[#6E6D66] hover:text-[#111111] bg-white border-gray-200 hover:bg-[#FAF6EB]'
             }`}
           >
-            <span>⚡ Delivery &amp; Service Fees</span>
+            <span className="inline-flex items-center gap-1.5"><svg className="w-4 h-4 inline-block -mt-0.5 shrink-0 fill-current" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Delivery &amp; Service Fees</span>
             <span
               className={`px-2 py-0.5 rounded-full text-[11px] font-black ${
                 activeTab === 'fees' ? 'bg-[#FFC928] text-[#111111]' : 'bg-gray-100 text-gray-700'
@@ -2193,7 +2193,7 @@ export default function AdminDashboardPage() {
                   disabled={ridersLoading}
                   className="px-4 py-2 bg-white hover:bg-[#FAF6EB] text-[#0C513F] border border-[#0C513F]/20 rounded-full text-xs font-bold transition-all shadow-sm flex items-center gap-2"
                 >
-                  <span className={ridersLoading ? 'animate-spin' : ''}>🔄</span>
+                  <span className={ridersLoading ? 'animate-spin' : ''}><svg className="w-3.5 h-3.5 inline-block shrink-0 fill-none stroke-current stroke-2" viewBox="0 0 24 24"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg></span>
                   <span>{ridersLoading ? 'Refreshing...' : 'Refresh Telemetry'}</span>
                 </button>
               </div>
@@ -2248,7 +2248,7 @@ export default function AdminDashboardPage() {
                     : 'text-[#6E6D66] hover:text-[#111111]'
                 }`}
               >
-                <span>📦 Packages & Deliveries</span>
+                <span>Packages & Deliveries</span>
                 <span className={`px-2 py-0.5 rounded-full text-xs font-black ${
                   dispatchSubTab === 'packages' ? 'bg-[#0C513F] text-white' : 'bg-gray-100 text-gray-700'
                 }`}>
@@ -2268,7 +2268,7 @@ export default function AdminDashboardPage() {
                     : 'text-[#6E6D66] hover:text-[#111111]'
                 }`}
               >
-                <span>🚴 Rider Directory & Profiles</span>
+                <span>Rider Directory & Profiles</span>
                 <span className={`px-2 py-0.5 rounded-full text-xs font-black ${
                   dispatchSubTab === 'riders' ? 'bg-[#0C513F] text-white' : 'bg-gray-100 text-gray-700'
                 }`}>
@@ -2288,7 +2288,7 @@ export default function AdminDashboardPage() {
                 {/* Search & Filters */}
                 <div className="bg-white p-4 rounded-3xl border border-[#0C513F]/10 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
                   <div className="relative flex-1">
-                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400">🔍</span>
+                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"><svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
                     <input
                       type="text"
                       placeholder="Search Order ID (#CH...), PIN code, customer name, phone, or rider..."
@@ -2413,7 +2413,7 @@ export default function AdminDashboardPage() {
                             <div className="bg-[#FAF6EB] border-2 border-[#0C513F]/30 rounded-2xl p-3.5 flex items-center justify-between shadow-sm">
                               <div>
                                 <div className="text-[10px] font-black text-[#6E6D66] uppercase tracking-wider flex items-center gap-1.5">
-                                  <span>🔐 Hand-off Verification PIN Code</span>
+                                  <span>Hand-off Verification PIN Code</span>
                                 </div>
                                 <div className="text-2xl font-black font-mono tracking-widest text-[#0C513F] mt-0.5">
                                   {pkg.pin || '----'}
@@ -2450,7 +2450,7 @@ export default function AdminDashboardPage() {
                                   <span>{pkg.storeName}</span>
                                 </div>
                                 <div className="text-[11px] text-gray-500 mt-1">
-                                  Status: {pkg.isFoodReady ? '🟢 Food Packed & Ready' : '🟡 Preparing in Kitchen'}
+                                  Status: {pkg.isFoodReady ? 'Food Packed & Ready' : 'Preparing in Kitchen'}
                                 </div>
                               </div>
 
@@ -2570,7 +2570,7 @@ export default function AdminDashboardPage() {
                 {/* Search & Status Filters */}
                 <div className="bg-white p-4 rounded-3xl border border-[#0C513F]/10 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
                   <div className="relative flex-1">
-                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400">🔍</span>
+                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"><svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
                     <input
                       type="text"
                       placeholder="Search rider by name, phone, email, vehicle, institution..."
@@ -2583,7 +2583,7 @@ export default function AdminDashboardPage() {
                   <div className="flex flex-wrap gap-1.5">
                     {[
                       { key: 'ALL', label: 'All Riders', count: riders.length },
-                      { key: 'ONLINE', label: '🟢 Online Now', count: riders.filter((r) => r.isOnline).length },
+                      { key: 'ONLINE', label: 'Online Now', count: riders.filter((r) => r.isOnline).length },
                       { key: 'APPROVED', label: 'Approved', count: riders.filter((r) => r.approvalStatus === 'APPROVED').length },
                       { key: 'PENDING_REVIEW', label: 'Pending Review', count: riders.filter((r) => r.approvalStatus === 'PENDING_REVIEW').length },
                       { key: 'SUSPENDED', label: 'Suspended', count: riders.filter((r) => r.approvalStatus === 'SUSPENDED').length },
@@ -2765,7 +2765,7 @@ export default function AdminDashboardPage() {
                               {rider.activeOrders && rider.activeOrders.length > 0 && (
                                 <div className="mt-3 p-2.5 bg-amber-50 rounded-2xl border border-amber-200 text-xs">
                                   <div className="text-[10px] font-black text-amber-800 uppercase tracking-wider flex items-center gap-1">
-                                    <span>📦 Active Delivery Mission:</span>
+                                    <span>Active Delivery Mission:</span>
                                   </div>
                                   {rider.activeOrders.map((ao) => (
                                     <div key={ao.id} className="mt-1 flex items-center justify-between font-bold text-amber-900">
@@ -2850,7 +2850,7 @@ export default function AdminDashboardPage() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-gray-100 shadow-sm">
               <div>
                 <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#E4F7EC] text-[#0C513F] text-xs font-black rounded-full mb-2">
-                  <span>⚡ LIVE PLATFORM PRICING</span>
+                  <span className="inline-flex items-center gap-1.5"><svg className="w-4 h-4 inline-block -mt-0.5 shrink-0 fill-current" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> LIVE PLATFORM PRICING</span>
                 </div>
                 <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
                   Delivery &amp; Service Fee Engine
@@ -2867,7 +2867,7 @@ export default function AdminDashboardPage() {
                   disabled={feeConfigLoading}
                   className="px-4 py-2.5 rounded-xl border border-gray-200 text-xs font-bold text-gray-700 hover:bg-gray-50 transition-all flex items-center gap-2"
                 >
-                  <span className={feeConfigLoading ? 'animate-spin' : ''}>🔄</span>
+                  <span className={feeConfigLoading ? 'animate-spin' : ''}><svg className="w-3.5 h-3.5 inline-block shrink-0 fill-none stroke-current stroke-2" viewBox="0 0 24 24"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg></span>
                   <span>Refresh</span>
                 </button>
                 {feeLastUpdated && (
@@ -2923,7 +2923,7 @@ export default function AdminDashboardPage() {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               <div className="lg:col-span-2 bg-white p-6 sm:p-8 rounded-3xl border border-gray-100 shadow-sm">
                 <h3 className="text-base sm:text-lg font-black text-[#111111] mb-6 flex items-center gap-2">
-                  <span>⚙️ Adjust Pricing Parameters</span>
+                  <span>Adjust Pricing Parameters</span>
                 </h3>
 
                 <form onSubmit={handleSaveFeeConfig} className="space-y-6">
@@ -3062,7 +3062,7 @@ export default function AdminDashboardPage() {
                         }}
                         className="px-3 py-1.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 text-xs font-extrabold hover:bg-emerald-100 transition-all"
                       >
-                        ⚡ ₦400/km (₦0.40/m) + ₦200 Service (Recommended)
+                        ₦400/km (₦0.40/m) + ₦200 Service (Recommended)
                       </button>
                       <button
                         type="button"
@@ -3107,7 +3107,7 @@ export default function AdminDashboardPage() {
                         </>
                       ) : (
                         <>
-                          <span>💾 Save &amp; Apply Pricing Platform-Wide</span>
+                          <span>Save &amp; Apply Pricing Platform-Wide</span>
                         </>
                       )}
                     </button>
@@ -3119,7 +3119,7 @@ export default function AdminDashboardPage() {
               <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm flex flex-col justify-between">
                 <div>
                   <h3 className="text-base font-black text-[#111111] mb-2 flex items-center gap-2">
-                    <span>🧮 Live Checkout Simulation</span>
+                    <span>Live Checkout Simulation</span>
                   </h3>
                   <p className="text-xs text-gray-500 mb-4">
                     Sample checkout delivery fees for an order with ₦3,000 food subtotal:
@@ -3546,7 +3546,7 @@ export default function AdminDashboardPage() {
                 onClick={() => handleAssignOrder(assignModalPackage.id, selectedRiderToAssign)}
                 className="flex-1 py-3 rounded-2xl bg-[#0C513F] hover:bg-[#073B2E] text-white text-xs font-extrabold shadow-md disabled:opacity-50 transition-all"
               >
-                Confirm Rider Assignment 🛵
+                Confirm Rider Assignment
               </button>
             </div>
           </div>

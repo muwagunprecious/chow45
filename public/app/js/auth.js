@@ -572,7 +572,7 @@ const Chow45Auth = {
         }
         if (vndPhoneEl) vndPhoneEl.textContent = storePhone || 'No phone set';
         if (vndEmailEl) vndEmailEl.textContent = storeEmail;
-        if (vndAddrEl) vndAddrEl.textContent = '📍 ' + storeAddress;
+        if (vndAddrEl) vndAddrEl.textContent = storeAddress;
         if (vndAvatarEl && store?.image) {
           vndAvatarEl.src = store.image;
         }
@@ -664,15 +664,15 @@ const Chow45Auth = {
           let progressPercent = 35;
 
           if (points >= 250) {
-            tier = '🥇 Campus VIP';
+            tier = 'Campus VIP';
             perk = 'Free delivery perks unlocked! • 10% off selected restaurants';
             progressPercent = 100;
           } else if (points >= 100) {
-            tier = '🥈 Silver Gourmet';
+            tier = 'Silver Gourmet';
             perk = '₦200 off campus delivery • Priority rider dispatch';
             progressPercent = Math.min(90, Math.round((points / 250) * 100));
           } else {
-            tier = '🥉 Campus Bronze';
+            tier = 'Campus Bronze';
             perk = 'Earn 15 pts on every order • Reach 100 pts for Silver Gourmet';
             progressPercent = Math.min(65, Math.max(25, Math.round((points / 100) * 100)));
           }
@@ -699,7 +699,7 @@ const Chow45Auth = {
           if (avatarEl) avatarEl.textContent = 'G';
 
           if (ptsEl) ptsEl.textContent = '50';
-          if (tierEl) tierEl.textContent = '🎁 Welcome Bonus';
+          if (tierEl) tierEl.textContent = 'Welcome Bonus';
           if (barEl) barEl.style.width = '30%';
           if (perkEl) perkEl.textContent = 'Sign in to claim your 50 ChowPoints welcome bonus!';
 
@@ -1588,7 +1588,7 @@ const Chow45Auth = {
     if (latInput) latInput.value = lat;
     if (lngInput) lngInput.value = lng;
     if (badge && badgeText) {
-      badgeText.textContent = `📍 Coordinates: ${Number(lat).toFixed(4)}, ${Number(lng).toFixed(4)} (Delivery fee calculation active)`;
+      badgeText.textContent = `Coordinates: ${Number(lat).toFixed(4)}, ${Number(lng).toFixed(4)} (Delivery fee calculation active)`;
       badge.style.display = 'inline-flex';
     }
     if (window.chowStore && window.chowStore.state) {
@@ -1616,7 +1616,7 @@ const Chow45Auth = {
       latInput.value = resolved.lat;
       lngInput.value = resolved.lng;
       if (badge && badgeText) {
-        badgeText.textContent = `📍 Coordinates: ${resolved.lat.toFixed(4)}, ${resolved.lng.toFixed(4)} (Delivery fee calculation active)`;
+        badgeText.textContent = `Coordinates: ${resolved.lat.toFixed(4)}, ${resolved.lng.toFixed(4)} (Delivery fee calculation active)`;
         badge.style.display = 'inline-flex';
       }
     }

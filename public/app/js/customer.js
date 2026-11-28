@@ -198,7 +198,7 @@ const CustomerController = {
     const activeCat = window.chowStore.state.activeCategory;
     container.innerHTML = CHOW45_CATEGORIES.map(cat => `
       <div class="category-card ${activeCat === cat.id ? 'active' : ''}" onclick="CustomerController.selectCategory('${cat.id}')">
-        <img class="category-img" src="${cat.img}" alt="${cat.name}" loading="lazy" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'80\' height=\'80\' viewBox=\'0 0 80 80\'%3E%3Crect width=\'100%25\' height=\'100%25\' fill=\'%23F1F5F9\'/%3E%3Ctext x=\'50%25\' y=\'55%25\' font-size=\'34\' text-anchor=\'middle\' dominant-baseline=\'middle\'%3E' + encodeURIComponent(cat.icon || '🍽️') + '%3C/text%3E%3C/svg%3E';" />
+        <img class="category-img" src="${cat.img}" alt="${cat.name}" loading="lazy" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'80\' height=\'80\' viewBox=\'0 0 80 80\'%3E%3Crect width=\'100%25\' height=\'100%25\' fill=\'%23F1F5F9\'/%3E%3Ctext x=\'50%25\' y=\'55%25\' font-size=\'34\' text-anchor=\'middle\' dominant-baseline=\'middle\'%3E' + encodeURIComponent(cat.name ? cat.name.charAt(0) : 'C') + '%3C/text%3E%3C/svg%3E';" />
         <span class="category-name">${cat.name}</span>
       </div>
     `).join('');
@@ -260,7 +260,7 @@ const CustomerController = {
       if (selectedCampus === 'ibogun') {
         container.innerHTML = `
           <div style="text-align: center; padding: 48px 20px; background: white; border-radius: var(--radius-xl); border: 1.5px dashed #CBD5E1; margin: 24px 0; box-shadow: 0 4px 20px rgba(0,0,0,0.03);">
-            <div style="font-size: 2.8rem; margin-bottom: 10px;">🏫</div>
+            <div style="margin-bottom: 10px;"><svg class="chow-icon" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#1E40AF" stroke-width="1.8"><path d="m4 6 8-4 8 4v10l-8 4-8-4V6Z"/><path d="m18 10 4 2v6"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
             <div style="display: inline-block; padding: 4px 12px; background: #DBEAFE; color: #1E40AF; border-radius: 999px; font-size: 0.76rem; font-weight: 700; margin-bottom: 12px;">
               Ibogun Campus · OGITECH
             </div>
@@ -272,10 +272,10 @@ const CustomerController = {
             </p>
             <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
               <button class="action-btn-primary" style="padding: 12px 24px; font-weight: 700; border-radius: 12px;" onclick="Chow45App.chooseCampusStep('sagamu')">
-                Switch to Sagamu Campus 🏥
+                Switch to Sagamu Campus
               </button>
               <a href="/vendor" class="action-btn-secondary" style="padding: 12px 24px; font-weight: 700; border-radius: 12px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
-                Become an Ibogun Vendor 🍳
+                Become an Ibogun Vendor
               </a>
             </div>
           </div>
@@ -285,7 +285,7 @@ const CustomerController = {
 
       container.innerHTML = `
         <div style="text-align: center; padding: 48px 16px; background: white; border-radius: var(--radius-xl); border: 1px dashed var(--c-border); margin: 24px 0;">
-          <div style="font-size: 2.4rem; margin-bottom: 8px;">🍽️</div>
+          <div style="margin-bottom: 8px;"><svg class="chow-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5"/></svg></div>
           <h3 style="font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; margin-bottom: 4px;">We couldn't find that.</h3>
           <p style="color: var(--c-text-secondary); font-size: 0.88rem; max-width: 360px; margin: 0 auto 16px;">
             Try searching for <strong>rice</strong>, <strong>chicken</strong>, <strong>suya</strong>, <strong>shawarma</strong>, or popular restaurants.
@@ -341,7 +341,7 @@ const CustomerController = {
       if (allDishes.length === 0 && filteredStores.length === 0) {
         container.innerHTML = `
           <div style="text-align: center; padding: 48px 16px; background: white; border-radius: var(--radius-xl); border: 1px dashed var(--c-border); margin: 24px 0;">
-            <div style="font-size: 2.4rem; margin-bottom: 8px;">🍽️</div>
+            <div style="margin-bottom: 8px;"><svg class="chow-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5"/></svg></div>
             <h3 style="font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; margin-bottom: 4px;">No matching dishes found</h3>
             <p style="color: var(--c-text-secondary); font-size: 0.88rem; max-width: 360px; margin: 0 auto 16px;">
               No dishes match your active filter around ${campusLabel}.
@@ -397,7 +397,7 @@ const CustomerController = {
       <div style="margin-bottom: var(--space-32);">
         <div class="section-header">
           <div>
-            <h2 class="section-title">⚡ Fast Delivery (Under 25 min)</h2>
+            <h2 class="section-title"><svg class="chow-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="color: #00a205; margin-right: 6px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Fast Delivery (Under 25 min)</h2>
             <p style="font-size: 0.8rem; color: var(--c-text-secondary);">Straight to your hostel or room in minutes</p>
           </div>
         </div>
@@ -423,7 +423,7 @@ const CustomerController = {
     if (isOut) {
       statusPill = `<div class="food-time-pill" style="background:#B91C1C;">Out of stock</div>`;
     } else if (isPreorder) {
-      statusPill = `<div class="food-time-pill" style="background:#92400E;">🟡 Pre-order · ${dish.preorderDate || 'Soon'}</div>`;
+      statusPill = `<div class="food-time-pill" style="background:#92400E;"><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#F59E0B;margin-right:4px;"></span>Pre-order · ${dish.preorderDate || 'Soon'}</div>`;
     }
 
     const dishImgSrc = (dish.img && !dish.img.includes('unsplash.com'))
@@ -440,13 +440,13 @@ const CustomerController = {
           <img class="food-card-thumb" src="${dishImgSrc}" alt="${dish.name}" loading="lazy" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'120\' height=\'120\' viewBox=\'0 0 120 120\'%3E%3Crect width=\'100%25\' height=\'100%25\' fill=\'%23F8FAFC\'/%3E%3Ctext x=\'50%25\' y=\'55%25\' font-size=\'44\' text-anchor=\'middle\' dominant-baseline=\'middle\'%3E%F0%9F%8D%B2%3C/text%3E%3C/svg%3E';" />
           <button class="food-fav-btn ${isFav ? 'active' : ''}" title="Save to favorites" 
                   onclick="event.stopPropagation(); CustomerController.toggleFavFood('${dish.id}')">
-            ${isFav ? '❤️' : '🤍'}
+            ${isFav ? '<svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="#EF4444" stroke="#EF4444" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>' : '<svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>'}
           </button>
           ${statusPill}
         </div>
         <div class="food-card-body">
           <div class="food-card-name">${dish.name}</div>
-          <div class="food-card-store">${dish.storeName}${Number(dish.reviewsCount || 0) > 0 && Number(dish.rating || 0) > 0 ? ` • ★ ${Number(dish.rating).toFixed(1)}` : ''}</div>
+          <div class="food-card-store">${dish.storeName}${Number(dish.reviewsCount || 0) > 0 && Number(dish.rating || 0) > 0 ? ` • <svg class="chow-icon" width="12" height="12" viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> ${Number(dish.rating).toFixed(1)}` : ''}</div>
           <div class="food-card-bottom">
             <span class="food-card-price">${priceLabel}</span>
             ${isOut ? `
@@ -476,13 +476,13 @@ const CustomerController = {
           <div class="store-badge-open">
             <span style="width: 6px; height: 6px; border-radius: 50%; background: #10B981;"></span> Open Now
           </div>
-          ${store.isBudget ? `<div class="store-badge-promo">🎓 Budget Deal</div>` : ''}
+          ${store.isBudget ? `<div class="store-badge-promo"><svg class="chow-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:3px;"><path d="m4 6 8-4 8 4v10l-8 4-8-4V6Z"/><path d="m18 10 4 2v6"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>Budget Deal</div>` : ''}
         </div>
         <div class="store-content">
           <div class="store-name-row">
             <h3 class="store-title">${store.name}</h3>
             ${Number(store.reviewsCount || 0) > 0 && Number(store.rating || 0) > 0 
-              ? `<span class="store-rating">★ ${Number(store.rating).toFixed(1)}</span>` 
+              ? `<span class="store-rating"><svg class="chow-icon" width="12" height="12" viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> ${Number(store.rating).toFixed(1)}</span>` 
               : `<span class="store-rating" style="background:#F1F5F9; color:#64748B;">New</span>`}
           </div>
           <div class="store-tags">${(Array.isArray(store.tags) ? store.tags : (store.cuisine ? [store.cuisine] : ['Verified Store'])).join(' • ')}</div>
@@ -554,7 +554,7 @@ const CustomerController = {
 
   toggleFavFood(dishId) {
     const added = window.chowStore.toggleFavoriteFood(dishId);
-    window.chowApp.toast(added ? 'Saved to favorites ❤️' : 'Removed from favorites', added ? 'success' : 'info');
+    window.chowApp.toast(added ? 'Saved to favorites' : 'Removed from favorites', added ? 'success' : 'info');
   },
 
   async openStoreMenu(storeId) {
@@ -730,7 +730,7 @@ const CustomerController = {
       const totalDishes = Array.isArray(store.menu) ? store.menu.length : 0;
       menuGrid.innerHTML = `
         <div style="text-align: center; padding: 40px 16px; background: #FAF9F5; border-radius: 18px; border: 1px dashed #E2E8F0;">
-          <div style="font-size: 2.2rem; margin-bottom: 8px;">🍽️</div>
+          <div style="margin-bottom: 8px;"><svg class="chow-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5"/></svg></div>
           <h4 style="font-weight: 800; font-size: 1rem; color: #0F172A; margin: 0 0 4px 0;">No dishes found</h4>
           <p style="font-size: 0.82rem; color: #64748B; margin: 0 0 14px 0;">Try selecting a different category or clearing your search.</p>
           ${totalDishes > 0 ? `
@@ -769,7 +769,7 @@ const CustomerController = {
                 ${displayPrice}
               </div>
               ${isOut ? '<span style="font-size:0.75rem;font-weight:700;color:#DC2626;">Out of stock</span>' : ''}
-              ${isPreorder ? `<span style="font-size:0.75rem;font-weight:700;color:#92400E;">🟡 Pre-order · ${dish.preorderDate || 'Soon'}</span>` : ''}
+              ${isPreorder ? `<span style="font-size:0.75rem;font-weight:700;color:#92400E;"><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#F59E0B;margin-right:4px;"></span>Pre-order · ${dish.preorderDate || 'Soon'}</span>` : ''}
             </div>
           </div>
 
@@ -871,13 +871,13 @@ const CustomerController = {
       if (portionSelectWrap) portionSelectWrap.style.display = 'none';
       if (portionSingleWrap) {
         portionSingleWrap.style.display = 'block';
-        if (singleBadge) singleBadge.innerHTML = `🥄 Price: ${safeFormatNaira(dish.scoopPrice || dish.price)} / scoop`;
+        if (singleBadge) singleBadge.innerHTML = `<svg class="chow-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 0-4 4c0 2.5 2 4.5 4 6 2-1.5 4-3.5 4-6a4 4 0 0 0-4-4z"/><line x1="12" y1="12" x2="12" y2="22"/></svg> Price: ${safeFormatNaira(dish.scoopPrice || dish.price)} / scoop`;
       }
     } else if (pType === 'PLATE') {
       if (portionSelectWrap) portionSelectWrap.style.display = 'none';
       if (portionSingleWrap) {
         portionSingleWrap.style.display = 'block';
-        if (singleBadge) singleBadge.innerHTML = `🍽️ Price: ${safeFormatNaira(dish.platePrice || dish.price)} / plate`;
+        if (singleBadge) singleBadge.innerHTML = `<svg class="chow-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5"/></svg> Price: ${safeFormatNaira(dish.platePrice || dish.price)} / plate`;
       }
     } else if (pType === 'PIECE') {
       // By-piece item with a single flat price.
@@ -885,7 +885,7 @@ const CustomerController = {
       if (portionSingleWrap) {
         portionSingleWrap.style.display = 'block';
         if (singleBadge) {
-          singleBadge.innerHTML = `🥟 Price: ${safeFormatNaira(dish.piecePrice || dish.price)} / piece`;
+          singleBadge.innerHTML = `<svg class="chow-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> Price: ${safeFormatNaira(dish.piecePrice || dish.price)} / piece`;
         }
       }
     } else {
@@ -1342,7 +1342,7 @@ const CustomerController = {
         if (itemsList) {
           itemsList.innerHTML = `
             <div style="text-align: center; padding: 48px 16px;">
-              <div style="font-size: 2.8rem; margin-bottom: 8px;">🛒</div>
+              <div style="margin-bottom: 8px;"><svg class="chow-icon" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.5"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></div>
               <h4 style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; margin-bottom: 4px;">Your cart is waiting for something delicious</h4>
               <p style="color: var(--c-text-secondary); font-size: 0.85rem; margin-bottom: 20px;">Explore nearby kitchens and add your favorite Nigerian meals.</p>
               <button class="cta-primary-btn" onclick="CustomerController.closeCart()">Explore Food</button>
@@ -1442,7 +1442,7 @@ const CustomerController = {
       row.style.display = 'block';
       row.innerHTML = `
         <div class="dq-block" style="border-left: 3px solid #f59e0b;">
-          <span class="dq-icon">📍</span>
+          <span class="dq-icon"><svg class="chow-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
           <div><strong>Delivery location required</strong><span>Please choose your delivery address on the map</span></div>
           <button type="button" class="dq-change" onclick="CustomerController.changeDeliveryLocation()">Select</button>
         </div>`;
@@ -1453,7 +1453,7 @@ const CustomerController = {
     row.style.display = 'block';
     row.innerHTML = `
       <div class="dq-block">
-        <span class="dq-icon">🚴</span>
+        <span class="dq-icon"><svg class="chow-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg></span>
         <div><strong>Calculating live delivery…</strong><span>Using GPS distance</span></div>
       </div>`;
 
@@ -1468,7 +1468,7 @@ const CustomerController = {
       this.quoteCache = quote;
       row.innerHTML = `
         <div class="dq-block" style="border-left: 3px solid #e11d48;">
-          <span class="dq-icon">⚠️</span>
+          <span class="dq-icon"><svg class="chow-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
           <div><strong style="color: #e11d48;">Location Issue</strong><span>${quote.error}</span></div>
           <button type="button" class="dq-change" onclick="CustomerController.changeDeliveryLocation()">Select Pin</button>
         </div>`;
@@ -1504,7 +1504,7 @@ const CustomerController = {
 
       row.innerHTML = `
         <div class="dq-block">
-          <span class="dq-icon">🚴</span>
+          <span class="dq-icon"><svg class="chow-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg></span>
           <div>
             <strong>${quote.distanceLabel} • ${quote.durationLabel}</strong>
             <span>${quote.deliveryFeeLabel} delivery from ${store.name}</span>
@@ -1904,7 +1904,7 @@ const CustomerController = {
         preDateEl.innerText = order.preorderReadyDate || 'Scheduled date pending';
         preTimeEl.innerText = order.preorderReadyTime || 'Scheduled time pending';
         if (order.isFoodReady) {
-          preReadyBadge.innerText = '✅ Food Ready for Delivery';
+          preReadyBadge.innerText = 'Food Ready for Delivery';
           preReadyBadge.style.background = '#DCFCE7';
           preReadyBadge.style.color = '#15803D';
           preReadyBadge.style.border = '1px solid #86EFAC';
@@ -2007,7 +2007,7 @@ const CustomerController = {
               }
 
               if (window.chowApp && window.chowApp.toast) {
-                window.chowApp.toast('🎉 Order completed! +0.7 points awarded to your account.', 'success');
+                window.chowApp.toast('Order completed! +0.7 points awarded to your account.', 'success');
               }
             }
           }
@@ -2029,7 +2029,7 @@ const CustomerController = {
                 if (trackData.preorderReadyDate) preDateEl.innerText = trackData.preorderReadyDate;
                 if (trackData.preorderReadyTime) preTimeEl.innerText = trackData.preorderReadyTime;
                 if (trackData.isFoodReady) {
-                  preReadyBadge.innerText = '✅ Food Ready for Delivery';
+                  preReadyBadge.innerText = 'Food Ready for Delivery';
                   preReadyBadge.style.background = '#DCFCE7';
                   preReadyBadge.style.color = '#15803D';
                   preReadyBadge.style.border = '1px solid #86EFAC';
@@ -2287,7 +2287,7 @@ const CustomerController = {
       if (!orders || orders.length === 0) {
         container.innerHTML = `
           <div style="text-align: center; padding: 40px;">
-            <div style="font-size: 2.5rem; margin-bottom: 8px;">📦</div>
+            <div style="margin-bottom: 8px;"><svg class="chow-icon" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.5"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div>
             <p style="font-weight: 700; color: #1E293B;">You haven't placed an order yet.</p>
             <p style="font-size: 0.85rem; color: #64748B; margin-top: 4px;">Hungry? Discover dishes from popular campus kitchens.</p>
             <button class="cta-primary-btn" style="margin-top: 14px;" onclick="CustomerController.closeOrderHistory()">Find Food</button>
@@ -2395,7 +2395,7 @@ const CustomerController = {
     const comment = document.getElementById('review-comment-input').value.trim();
     window.chowStore.submitOrderReview(orderId, 5, comment || 'Great food and super fast delivery!');
     document.getElementById('review-modal').classList.remove('open');
-    window.chowApp.toast('Thank you for rating your order! ⭐⭐⭐⭐⭐', 'success');
+    window.chowApp.toast('Thank you for rating your order!', 'success');
   }
 };
 

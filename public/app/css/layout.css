@@ -23,6 +23,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.chow-icon {
+  display: inline-block;
+  vertical-align: -0.15em;
+  flex-shrink: 0;
+}
+
 /* -------------------------------------------------------------
    Typography Headings from User Specification
    ------------------------------------------------------------- */

@@ -226,11 +226,11 @@ export default function MarketingPage() {
       setDetectingGps(false);
       let msg = "Could not access location. Please type your hostel or address below.";
       if (err.code === 1) {
-        msg = "🔒 Location access was denied by your browser. Please allow location in your address bar, or type your hostel below.";
+        msg = "Location access was denied by your browser. Please allow location in your address bar, or type your hostel below.";
       } else if (err.code === 2) {
-        msg = "📡 GPS signal unavailable on your device. Please type your hostel or street name below.";
+        msg = "GPS signal unavailable on your device. Please type your hostel or street name below.";
       } else if (err.code === 3) {
-        msg = "⏱️ Location request timed out. Please enter your hostel or street name below.";
+        msg = "Location request timed out. Please enter your hostel or street name below.";
       }
       setCampusError(msg);
     };
@@ -605,15 +605,26 @@ export default function MarketingPage() {
               {/* Micro Trust Strip */}
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-[#4B5563]">
                 <span className="flex items-center gap-1.5">
-                  <span className="text-[#00a205]">⚡</span> 15–25m delivery
+                  <svg className="w-3.5 h-3.5 text-[#00a205]" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M13 2L3 14h7v8l11-12h-8V2z" />
+                  </svg>
+                  <span>15–25m delivery</span>
                 </span>
                 <span className="text-[#D1D5DB]">•</span>
                 <span className="flex items-center gap-1.5">
-                  <span className="text-[#00a205]">🔒</span> Secure Paystack checkout
+                  <svg className="w-3.5 h-3.5 text-[#00a205]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                  <span>Secure Paystack checkout</span>
                 </span>
                 <span className="text-[#D1D5DB]">•</span>
                 <span className="flex items-center gap-1.5">
-                  <span className="text-[#00a205]">📍</span> Live GPS tracking
+                  <svg className="w-3.5 h-3.5 text-[#00a205]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  <span>Live GPS tracking</span>
                 </span>
               </div>
             </div>
@@ -633,7 +644,9 @@ export default function MarketingPage() {
                     <span className="text-[12px] font-extrabold text-[#111827]">Fast Campus Dispatch</span>
                   </div>
                   <div className="absolute bottom-4 right-4 bg-black/85 backdrop-blur-md px-3.5 py-1.5 rounded-full shadow-lg border border-white/10 flex items-center gap-1.5">
-                    <span className="text-amber-400 text-xs">⭐</span>
+                    <svg className="w-3.5 h-3.5 text-amber-400 fill-amber-400" viewBox="0 0 24 24">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                    </svg>
                     <span className="text-[12px] font-bold text-white">4.9 • Top Rated Meals</span>
                   </div>
                 </div>
@@ -860,7 +873,14 @@ export default function MarketingPage() {
                   />
                 </div>
                 <div className="inline-flex items-center gap-2 mt-4 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-[#CBDBC9] text-xs font-semibold text-[#166534] shadow-sm">
-                  <span>🍲 Authentically Nigerian &amp; Campus-Made</span>
+                  <svg className="w-4 h-4 text-[#166534]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
+                    <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+                    <line x1="6" y1="1" x2="6" y2="4" />
+                    <line x1="10" y1="1" x2="10" y2="4" />
+                    <line x1="14" y1="1" x2="14" y2="4" />
+                  </svg>
+                  <span>Authentically Nigerian &amp; Campus-Made</span>
                 </div>
               </div>
 
@@ -1159,8 +1179,11 @@ export default function MarketingPage() {
             {campusStep === 1 ? (
               <div>
                 <div className="text-center mb-6">
-                  <span className="inline-block p-3 bg-[#E8F5E9] rounded-2xl mb-3 text-2xl">
-                    🎓
+                  <span className="inline-flex items-center justify-center p-3 bg-[#E8F5E9] rounded-2xl mb-3 text-[#00a205]">
+                    <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                      <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                    </svg>
                   </span>
                   <h3 className="text-2xl font-extrabold text-[#111827]">
                     Select Your Campus
@@ -1225,7 +1248,10 @@ export default function MarketingPage() {
                   disabled={detectingGps}
                   className="w-full mb-4 py-2.5 px-4 bg-[#F0FDF4] border border-[#86EFAC] rounded-xl text-xs font-bold text-[#166534] hover:bg-[#DCFCE7] transition flex items-center justify-center gap-2"
                 >
-                  <span>📍</span>
+                  <svg className="w-4 h-4 text-[#166534]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
                   <span>{detectingGps ? "Detecting GPS location..." : "Use My Current GPS Location"}</span>
                 </button>
 

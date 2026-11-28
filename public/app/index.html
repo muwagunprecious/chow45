@@ -151,7 +151,7 @@
         <!-- Right Actions: Orders, Profile, Auth & Cart -->
         <div class="nav-actions">
           <button type="button" id="nav-auth-btn" class="nav-auth-pill" onclick="event.preventDefault(); Chow45Auth.openProfile(event);" title="Account & Profile">
-            <span class="nav-auth-icon">👤</span>
+            <span class="nav-auth-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="chow-icon"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
             <span class="nav-auth-label">Sign In</span>
           </button>
 
@@ -170,7 +170,7 @@
 
           <!-- Vendor Active Orders Button (Visible on /vendor) -->
           <button type="button" class="cart-pill-btn vendor-nav-orders-pill" data-nav-for="vendor" onclick="event.preventDefault(); VendorController.switchSubTab('orders')" title="Vendor Active Orders" style="padding: 7px 14px; background: #E8F6F0; border-color: #A7F3D0; color: #008751;" hidden>
-            <span aria-hidden="true">🍳</span>
+            <span aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="chow-icon"><path d="M6 13.8a4.5 4.5 0 1 1 8.2-2.6 4.5 4.5 0 0 1 4.8 4.6 3 3 0 0 1-.5 6H5.5a3 3 0 0 1-.5-6 4.5 4.5 0 0 1 1-2z"/><line x1="6" y1="22" x2="18" y2="22"/></svg></span>
             <span style="font-size: 0.82rem; font-weight: 700;">Active Orders</span>
             <span class="vendor-orders-badge-count tab-badge" style="display: none; background: #E11D48; color: #FFF; font-size: 0.72rem; padding: 1px 6px; border-radius: 999px;">0</span>
           </button>
@@ -243,7 +243,7 @@
             <!-- Right: Promotional Merchandising Card -->
             <div class="hero-promo-card">
               <div>
-                <span class="promo-badge">⚡ FLASH SPECIAL</span>
+                <span class="promo-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" class="chow-icon" style="margin-right: 4px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>FLASH SPECIAL</span>
                 <h3 class="hero-promo-title">Express Delivery Under 25 mins</h3>
                 <p class="hero-promo-desc">Hot, fresh meals straight from the best local kitchens right to your door with zero delays.</p>
               </div>
@@ -256,9 +256,9 @@
           <!-- Filter Chips (Point 6) -->
           <div style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: var(--space-20); scrollbar-width: none;">
             <button class="filter-chip active" data-filter="all" onclick="CustomerController.setFilter('all')">All Food</button>
-            <button class="filter-chip" data-filter="fast" onclick="CustomerController.setFilter('fast')">⚡ Fast Delivery (<25m)</button>
-            <button class="filter-chip" data-filter="budget" onclick="CustomerController.setFilter('budget')">🎓 Budget Friendly (≤₦2k)</button>
-            <button class="filter-chip" data-filter="rating" onclick="CustomerController.setFilter('rating')">★ Top Rated</button>
+            <button class="filter-chip" data-filter="fast" onclick="CustomerController.setFilter('fast')"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="none" class="chow-icon" style="margin-right: 4px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Fast Delivery (&lt;25m)</button>
+            <button class="filter-chip" data-filter="budget" onclick="CustomerController.setFilter('budget')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="chow-icon" style="margin-right: 4px;"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>Budget Friendly (≤₦2k)</button>
+            <button class="filter-chip" data-filter="rating" onclick="CustomerController.setFilter('rating')"><svg width="13" height="13" viewBox="0 0 24 24" fill="#F59E0B" stroke="none" class="chow-icon" style="margin-right: 4px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Top Rated</button>
           </div>
 
           <!-- Circular Food Category Buttons (Point 5) -->
@@ -322,8 +322,8 @@
               <div style="background: #FFFFFF; border: 1.5px solid #E2E8F0; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 16px rgba(0,0,0,0.03); transition: transform 0.2s ease, border-color 0.2s ease;">
                 <div>
                   <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
-                    <div style="width: 44px; height: 44px; border-radius: 12px; background: #F0FDF4; border: 1px solid #BBF7D0; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0;">
-                      🍳
+                    <div style="width: 44px; height: 44px; border-radius: 12px; background: #F0FDF4; border: 1px solid #BBF7D0; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #00a205;">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13.8a4.5 4.5 0 1 1 8.2-2.6 4.5 4.5 0 0 1 4.8 4.6 3 3 0 0 1-.5 6H5.5a3 3 0 0 1-.5-6 4.5 4.5 0 0 1 1-2z"/><line x1="6" y1="22" x2="18" y2="22"/></svg>
                     </div>
                     <div>
                       <span style="font-size: 0.72rem; font-weight: 800; color: #00a205; text-transform: uppercase; letter-spacing: 0.05em;">Kitchens & Cafeterias</span>
@@ -346,8 +346,8 @@
               <div style="background: #FFFFFF; border: 1.5px solid #E2E8F0; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 16px rgba(0,0,0,0.03); transition: transform 0.2s ease, border-color 0.2s ease;">
                 <div>
                   <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
-                    <div style="width: 44px; height: 44px; border-radius: 12px; background: #F0FDF4; border: 1px solid #BBF7D0; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0;">
-                      🛵
+                    <div style="width: 44px; height: 44px; border-radius: 12px; background: #F0FDF4; border: 1px solid #BBF7D0; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #00a205;">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><path d="M15 6h-3.5L9 14h6.5l3.5-8zM9 17.5h6"/></svg>
                     </div>
                     <div>
                       <span style="font-size: 0.72rem; font-weight: 800; color: #00a205; text-transform: uppercase; letter-spacing: 0.05em;">Dispatch Fleet</span>
@@ -387,9 +387,9 @@
                 <h4 style="font-size: 0.75rem; font-weight: 800; color: #0F172A; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 12px 0;">Marketplace</h4>
                 <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 0.84rem;">
                   <li><a href="/app" onclick="if(window.CustomerController) { CustomerController.selectCategory('all'); } return true;" style="color: #475569; text-decoration: none;">All Food & Restaurants</a></li>
-                  <li><a href="/app" onclick="if(window.CustomerController) { CustomerController.setFilter('fast'); } return false;" style="color: #475569; text-decoration: none;">⚡ Fast Delivery (&lt;25m)</a></li>
-                  <li><a href="/app" onclick="if(window.CustomerController) { CustomerController.setFilter('budget'); } return false;" style="color: #475569; text-decoration: none;">🎓 Budget Deals (≤₦2k)</a></li>
-                  <li><a href="/app" onclick="if(window.CustomerController) { CustomerController.openOrderHistory(); } return false;" style="color: #475569; text-decoration: none;">📦 Track My Orders</a></li>
+                  <li><a href="/app" onclick="if(window.CustomerController) { CustomerController.setFilter('fast'); } return false;" style="color: #475569; text-decoration: none;"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" class="chow-icon" style="margin-right: 5px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Fast Delivery (&lt;25m)</a></li>
+                  <li><a href="/app" onclick="if(window.CustomerController) { CustomerController.setFilter('budget'); } return false;" style="color: #475569; text-decoration: none;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="chow-icon" style="margin-right: 5px;"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>Budget Deals (≤₦2k)</a></li>
+                  <li><a href="/app" onclick="if(window.CustomerController) { CustomerController.openOrderHistory(); } return false;" style="color: #475569; text-decoration: none;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="chow-icon" style="margin-right: 5px;"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Track My Orders</a></li>
                 </ul>
               </div>
 
@@ -448,7 +448,7 @@
                 <p id="store-detail-tags" style="color: #64748B; font-size: 0.88rem; margin: 0;"></p>
               </div>
               <div style="display: flex; align-items: center; gap: 4px; font-weight: 700; font-size: 0.88rem; color: #334155; background: #FFF; padding: 4px 10px; border-radius: 999px; border: 1px solid #E2E8F0; flex-shrink: 0;">
-                <span style="color: #F59E0B;">★</span> <span id="store-detail-rating">New Kitchen</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#F59E0B" class="chow-icon"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> <span id="store-detail-rating">New Kitchen</span>
               </div>
             </div>
 
@@ -497,14 +497,14 @@
           <div style="background: #FAF9F5; border: 1.5px solid #F1EFE9; border-radius: 20px; padding: 20px 22px; text-align: left; margin-bottom: 34px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 0.92rem; color: #334155;">
               <span style="display: flex; align-items: center; gap: 8px;">
-                <span style="font-size: 1.1rem;">⭐</span> Points to be added
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" class="chow-icon"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Points to be added
               </span>
               <strong id="confirmed-points-base" style="color: #0F172A; font-weight: 800;">+ 0.5 pts</strong>
             </div>
 
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 0.92rem; color: #334155;">
               <span style="display: flex; align-items: center; gap: 8px;">
-                <span style="font-size: 1.1rem;">⚡</span> Streak Bonus (1.2x)
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="none" class="chow-icon" style="color: #F59E0B;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Streak Bonus (1.2x)
               </span>
               <strong id="confirmed-points-bonus" style="color: #0F172A; font-weight: 800;">+ 0.2 pts</strong>
             </div>
@@ -570,10 +570,10 @@
             <div id="track-preorder-banner" style="display: none; background: #FFFBEB; border: 1.5px solid #FCD34D; border-radius: 16px; padding: 14px 18px; margin: 12px 0 8px; box-shadow: 0 2px 8px rgba(245, 158, 11, 0.08);">
               <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
                 <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 800; color: #92400E; text-transform: uppercase; letter-spacing: 0.04em;">
-                  🗓️ Pre-Order Delivery
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="chow-icon"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Pre-Order Delivery
                 </span>
-                <span id="track-preorder-readiness-badge" style="font-size: 0.76rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A;">
-                  ⏳ Kitchen Preparing
+                <span id="track-preorder-readiness-badge" style="font-size: 0.76rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; display: inline-flex; align-items: center; gap: 4px;">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="chow-icon"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Kitchen Preparing
                 </span>
               </div>
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.85rem; color: #78350F; background: #FEF3C7; padding: 10px 12px; border-radius: 10px;">
@@ -603,8 +603,8 @@
               <!-- Rider Dispatch Profile Row -->
               <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid #F1F5F9;">
                 <div style="display: flex; align-items: center; gap: 12px;">
-                  <div style="width: 46px; height: 46px; border-radius: 50%; background: #fafafa; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0;">
-                    🛵
+                  <div style="width: 46px; height: 46px; border-radius: 50%; background: #F8FAFC; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #0F172A; border: 1px solid #E2E8F0;">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><path d="M15 6h-3.5L9 14h6.5l3.5-8zM9 17.5h6"/></svg>
                   </div>
                   <div>
                     <h3 id="track-rider-name" style="font-size: 0.98rem; font-weight: 800; color: #0F172A; margin: 0 0 2px 0;">Assigning rider...</h3>
@@ -615,20 +615,20 @@
                 <!-- Three Action Buttons: Call, WhatsApp, Report -->
                 <div style="display: flex; align-items: center; gap: 8px;">
                   <a id="track-rider-call-btn" href="#" title="Call Dispatch" style="display: none; width: 38px; height: 38px; border-radius: 50%; background: #F8FAFC; border: 1px solid #E2E8F0; align-items: center; justify-content: center; color: #0F172A; text-decoration: none; font-size: 1rem;">
-                    📞
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                   </a>
                   <a id="track-rider-wa-btn" href="#" target="_blank" rel="noopener" title="WhatsApp" style="display: none; width: 38px; height: 38px; border-radius: 50%; background: #F8FAFC; border: 1px solid #E2E8F0; align-items: center; justify-content: center; color: #0F172A; text-decoration: none; font-size: 1rem;">
-                    💬
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                   </a>
                   <button type="button" onclick="window.chowApp.toast('Contacting Chow45 Support Team...', 'info')" title="Report Issue" style="width: 38px; height: 38px; border-radius: 50%; background: #F8FAFC; border: 1px solid #E2E8F0; display: flex; align-items: center; justify-content: center; color: #0F172A; cursor: pointer; font-size: 1rem;">
-                    🚩
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
                   </button>
                 </div>
               </div>
 
               <!-- Delivery Destination Row -->
               <div style="display: flex; align-items: flex-start; gap: 12px; padding: 14px 0; border-bottom: 1px solid #F1F5F9;">
-                <span style="font-size: 1.2rem; flex-shrink: 0; margin-top: 1px;">📍</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00a205" stroke-width="2.2" style="flex-shrink: 0; margin-top: 2px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                 <div style="flex: 1; min-width: 0;">
                   <div style="font-size: 0.74rem; font-weight: 700; color: #64748B; text-transform: uppercase;">Delivery Dropoff</div>
                   <strong id="track-dest-address" style="font-size: 0.92rem; color: #0F172A; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></strong>
@@ -649,7 +649,7 @@
               <!-- Order Note Row -->
               <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 6px; font-size: 0.85rem; color: #475569;">
                 <span style="display: flex; align-items: center; gap: 8px;">
-                  <span>💬</span> <span id="track-order-note-display">Add Order Note</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="chow-icon"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> <span id="track-order-note-display">Add Order Note</span>
                 </span>
                 <span id="track-store-name" style="font-weight: 700; color: #00a205;"></span>
               </div>
@@ -694,7 +694,7 @@
           <!-- ── Verification Holding Screen ─────────────────────── -->
           <div id="vendor-holding-screen" class="vnd-holding" style="display: none;">
             <div class="vnd-holding-card">
-              <div class="vnd-holding-icon">⏳</div>
+              <div class="vnd-holding-icon"><svg class="chow-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
               <h2 class="vnd-holding-title">Account Under Verification</h2>
               <p class="vnd-holding-text">Our team is reviewing your details. You will be notified once approved.</p>
               <div id="vnd-holding-reason" class="vnd-holding-note" style="display: none;"></div>
@@ -710,7 +710,7 @@
             <div id="vnd-live-order-alert" class="vnd-live-alert-banner" style="display: none; margin: 12px 0 18px; padding: 16px 20px; border-radius: 14px; border: 1.5px solid #FDA4AF; background: linear-gradient(135deg, #FFF1F2 0%, #FFE4E6 100%); box-shadow: 0 4px 14px rgba(225, 29, 72, 0.15);">
               <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
                 <div>
-                  <h4 id="vnd-live-alert-title" style="margin: 0 0 4px; font-size: 1.05rem; font-weight: 800; color: #9F1239; font-family: var(--font-display);">🔔 New Order Received!</h4>
+                  <h4 id="vnd-live-alert-title" style="margin: 0 0 4px; font-size: 1.05rem; font-weight: 800; color: #9F1239; font-family: var(--font-display);"><svg class="chow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg> New Order Received!</h4>
                   <p id="vnd-live-alert-desc" style="margin: 0; font-size: 0.88rem; color: #BE123C; font-weight: 500;">Customer is waiting for kitchen acceptance. Tap to view and accept.</p>
                 </div>
                 <button type="button" id="vnd-live-alert-btn" onclick="VendorController.switchSubTab('orders')" style="padding: 10px 18px; border-radius: 999px; background: #E11D48; color: #FFF; font-weight: 800; font-size: 0.9rem; border: none; cursor: pointer; white-space: nowrap; box-shadow: 0 2px 8px rgba(225, 29, 72, 0.3);">
@@ -723,20 +723,20 @@
                  offered here instead of the old five-tab subnav. -->
             <nav class="vendor-topnav" data-nav-for="vendor" aria-label="Vendor Sections" hidden>
               <button class="vnd-topnav-btn active" data-vendor-tab="food" onclick="VendorController.switchSubTab('food')">
-                <span aria-hidden="true">🍗</span> Foods
+                <span aria-hidden="true"><svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2v8a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V2"/><path d="M14 12v10"/><path d="M18 6H6"/><line x1="6" y1="2" x2="6" y2="12"/><path d="M6 12v10"/></svg></span> Foods
               </button>
               <button class="vnd-topnav-btn" data-vendor-tab="orders" onclick="VendorController.switchSubTab('orders')">
-                <span aria-hidden="true">🍳</span> Active orders
+                <span aria-hidden="true"><svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="m4 8 16-4"/></svg></span> Active orders
                 <span class="vendor-orders-badge-count vnd-topnav-badge" style="display:none;">0</span>
               </button>
               <button class="vnd-topnav-btn" data-vendor-tab="store" onclick="VendorController.switchSubTab('store')">
-                <span aria-hidden="true">🏪</span> Store
+                <span aria-hidden="true"><svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/></svg></span> Store
               </button>
               <button class="vnd-topnav-btn" data-vendor-tab="money" onclick="VendorController.switchSubTab('money')">
-                <span aria-hidden="true">💰</span> Earnings
+                <span aria-hidden="true"><svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/><circle cx="16" cy="14" r="2"/></svg></span> Earnings
               </button>
               <button class="vnd-topnav-btn vnd-topnav-logout" onclick="Chow45Auth.openAccountModal()" title="My Profile & Logout" style="margin-left: auto;">
-                <span aria-hidden="true">👤</span> Profile &amp; Logout
+                <span aria-hidden="true"><svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span> Profile &amp; Logout
               </button>
             </nav>
 
@@ -749,7 +749,7 @@
                 </div>
                 <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
                   <button type="button" class="vnd-btn-active-orders" onclick="VendorController.switchSubTab('orders')" title="View Active Orders" style="display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; background: #008751; color: #FFF; font-weight: 700; font-size: 0.88rem; border: none; cursor: pointer; box-shadow: 0 4px 12px rgba(0, 135, 81, 0.25);">
-                    <span aria-hidden="true">🍳</span>
+                    <span aria-hidden="true"><svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="m4 8 16-4"/></svg></span>
                     <span>Active Orders</span>
                     <span class="vendor-orders-badge-count" style="display: none; background: #FFF; color: #008751; font-size: 0.72rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; margin-left: 2px;">0</span>
                   </button>
@@ -800,7 +800,7 @@
 
               <!-- Empty state (Point 45) -->
               <div id="vnd-food-empty-state" class="vnd-empty-menu-box" style="display: none;">
-                <div class="vnd-empty-plate-icon">🍲</div>
+                <div class="vnd-empty-plate-icon"><svg class="chow-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5"/><line x1="12" y1="2" x2="12" y2="4"/></svg></div>
                 <h3 class="vnd-empty-h">Your menu is empty.</h3>
                 <p class="vnd-empty-p">Add your first food and start selling.</p>
                 <button class="vnd-btn-add-food-star" onclick="VendorController.openAddFoodFlow()">＋ Add Food</button>
@@ -816,21 +816,21 @@
                     <span class="vnd-live">● Live Orders</span>
                   </div>
                   <button type="button" class="vnd-btn vnd-btn-secondary" onclick="VendorController.syncOrdersFromServer(true)" style="padding: 6px 12px; font-size: 0.8rem; border-radius: 8px; display: inline-flex; align-items: center; gap: 4px; cursor: pointer;">
-                    🔄 Refresh
+                    <svg class="chow-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg> Refresh
                   </button>
                 </div>
                 <div class="vendor-tabs vnd-tabs">
                   <button class="vendor-tab-btn vnd-tab active" data-tab="new" onclick="VendorController.setTab('new')">
-                    🔴 New Orders <span id="vendor-count-new" class="tab-count">0</span>
+                    <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#EF4444; margin-right:4px;"></span> New Orders <span id="vendor-count-new" class="tab-count">0</span>
                   </button>
                   <button class="vendor-tab-btn vnd-tab" data-tab="preparing" onclick="VendorController.setTab('preparing')">
-                    🟡 Preparing <span id="vendor-count-preparing" class="tab-count">0</span>
+                    <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#F59E0B; margin-right:4px;"></span> Preparing <span id="vendor-count-preparing" class="tab-count">0</span>
                   </button>
                   <button class="vendor-tab-btn vnd-tab" data-tab="preorders" onclick="VendorController.setTab('preorders')">
-                    🗓️ Pre-orders <span id="vendor-count-preorders" class="tab-count">0</span>
+                    <svg class="chow-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px;"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg> Pre-orders <span id="vendor-count-preorders" class="tab-count">0</span>
                   </button>
                   <button class="vendor-tab-btn vnd-tab" data-tab="complete" onclick="VendorController.setTab('complete')">
-                    🟢 Completed / In Transit
+                    <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#10B981; margin-right:4px;"></span> Completed / In Transit
                   </button>
                 </div>
                 <div id="vendor-orders-list" class="kitchen-orders-list">
@@ -842,7 +842,7 @@
             <!-- SUB-TAB 3: MONEY -->
             <div id="vnd-tab-pane-money" class="vnd-tab-pane">
               <div class="vnd-empty vnd-empty-sm">
-                <div class="vnd-empty-emoji" aria-hidden="true">💳</div>
+                <div class="vnd-empty-emoji" aria-hidden="true"><svg class="chow-icon" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg></div>
                 <div class="vnd-empty-title">Earnings &amp; payouts</div>
                 <div class="vnd-empty-hint">
                   Your balance, earnings history and bank payouts will appear here once
@@ -862,7 +862,7 @@
                   <div>
                     <h2 id="vendor-store-name" class="vendor-title">Your Store</h2>
                     <div id="vendor-store-location" class="vendor-location-tag" onclick="event.stopPropagation(); VendorController.openAddressModal()" style="cursor: pointer;" title="Click to set/update store pickup address">Set your pickup/delivery address</div>
-                    <div id="vendor-store-hours" class="vendor-hours-tag">🕐 Set your operating hours</div>
+                    <div id="vendor-store-hours" class="vendor-hours-tag"><svg class="chow-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 3px;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Set your operating hours</div>
                   </div>
                 </div>
 
@@ -879,7 +879,7 @@
               <!-- Quick Jump Cards -->
               <div class="vnd-quick-grid">
                 <div class="vnd-quick-card" onclick="VendorController.switchSubTab('food')">
-                  <div class="vnd-quick-icon">🍗</div>
+                  <div class="vnd-quick-icon"><svg class="chow-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2v8a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V2"/><path d="M14 12v10"/><path d="M18 6H6"/><line x1="6" y1="2" x2="6" y2="12"/><path d="M6 12v10"/></svg></div>
                   <div class="vnd-quick-text">
                     <div class="vnd-quick-title">Manage Food</div>
                     <div class="vnd-quick-sub" id="vnd-quick-food-count">0 items on your menu</div>
@@ -887,7 +887,7 @@
                   <div class="vnd-quick-arrow">→</div>
                 </div>
                 <div class="vnd-quick-card" onclick="VendorController.switchSubTab('orders')">
-                  <div class="vnd-quick-icon">📋</div>
+                  <div class="vnd-quick-icon"><svg class="chow-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/></svg></div>
                   <div class="vnd-quick-text">
                     <div class="vnd-quick-title">Active Orders</div>
                     <div class="vnd-quick-sub" id="vnd-quick-orders-count">0 live orders</div>
@@ -907,7 +907,7 @@
                     <div>
                       <input type="file" id="vnd-change-banner-input" accept="image/*" style="display: none;" onchange="VendorController.handleStoreBannerUpload(event)" />
                       <button type="button" class="vnd-btn vnd-btn-secondary" onclick="document.getElementById('vnd-change-banner-input').click()" style="padding: 8px 16px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px;">
-                        📸 Upload Store Picture
+                        <svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg> Upload Store Picture
                       </button>
                       <div style="font-size: 0.74rem; color: #94A3B8; margin-top: 6px;">Upload a storefront, restaurant signboard, or kitchen photo</div>
                     </div>
@@ -942,13 +942,13 @@
                     <div>
                       <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
                         <label style="font-size: 0.76rem; font-weight: 700; color: #475569; text-transform: uppercase;">Pickup / Kitchen Location</label>
-                        <button type="button" onclick="Chow45Auth._captureLiveLocation('vnd-settings-address', 'Pickup address')" style="background: none; border: none; font-size: 0.74rem; font-weight: 700; color: #00a205; cursor: pointer; padding: 0;">📍 GPS Location</button>
+                        <button type="button" onclick="Chow45Auth._captureLiveLocation('vnd-settings-address', 'Pickup address')" style="background: none; border: none; font-size: 0.74rem; font-weight: 700; color: #00a205; cursor: pointer; padding: 0; display: inline-flex; align-items: center; gap: 3px;"><svg class="chow-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> GPS Location</button>
                       </div>
                       <input type="text" id="vnd-settings-address" placeholder="e.g. Sagamu Campus (OSUTH), Sagamu" style="width: 100%; height: 42px; padding: 0 14px; border: 1.5px solid #CBD5E1; border-radius: 10px; font-size: 0.9rem; box-sizing: border-box; outline: none; margin-bottom: 8px;" />
                       <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-                        <button type="button" class="vnd-addr-chip" onclick="document.getElementById('vnd-settings-address').value = 'Sagamu Campus (OSUTH), Sagamu, Ogun State'" style="padding: 4px 8px; border-radius: 6px; border: 1px solid #CBD5E1; background: #F8FAFC; font-size: 0.74rem; font-weight: 600; cursor: pointer;">🏥 Sagamu (OSUTH)</button>
-                        <button type="button" class="vnd-addr-chip" onclick="document.getElementById('vnd-settings-address').value = 'Ibogun Campus (OGITECH), Ibogun, Ogun State'" style="padding: 4px 8px; border-radius: 6px; border: 1px solid #CBD5E1; background: #F8FAFC; font-size: 0.74rem; font-weight: 600; cursor: pointer;">🏫 Ibogun (OGITECH)</button>
-                        <button type="button" class="vnd-addr-chip" onclick="document.getElementById('vnd-settings-address').value = 'Hospital Road, Sagamu, Ogun State'" style="padding: 4px 8px; border-radius: 6px; border: 1px solid #CBD5E1; background: #F8FAFC; font-size: 0.74rem; font-weight: 600; cursor: pointer;">🏠 Hospital Road</button>
+                        <button type="button" class="vnd-addr-chip" onclick="document.getElementById('vnd-settings-address').value = 'Sagamu Campus (OSUTH), Sagamu, Ogun State'" style="padding: 4px 8px; border-radius: 6px; border: 1px solid #CBD5E1; background: #F8FAFC; font-size: 0.74rem; font-weight: 600; cursor: pointer;"><svg class="chow-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 3px;"><path d="M18 20V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v14"/><line x1="2" x2="22" y1="20" y2="20"/><path d="M10 10h4"/><path d="M12 8v4"/></svg> Sagamu (OSUTH)</button>
+                        <button type="button" class="vnd-addr-chip" onclick="document.getElementById('vnd-settings-address').value = 'Ibogun Campus (OGITECH), Ibogun, Ogun State'" style="padding: 4px 8px; border-radius: 6px; border: 1px solid #CBD5E1; background: #F8FAFC; font-size: 0.74rem; font-weight: 600; cursor: pointer;"><svg class="chow-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 3px;"><path d="m4 6 8-4 8 4v10l-8 4-8-4V6Z"/><path d="m18 10 4 2v6"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> Ibogun (OGITECH)</button>
+                        <button type="button" class="vnd-addr-chip" onclick="document.getElementById('vnd-settings-address').value = 'Hospital Road, Sagamu, Ogun State'" style="padding: 4px 8px; border-radius: 6px; border: 1px solid #CBD5E1; background: #F8FAFC; font-size: 0.74rem; font-weight: 600; cursor: pointer;"><svg class="chow-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 3px;"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Hospital Road</button>
                       </div>
                     </div>
 
@@ -963,7 +963,7 @@
                       </button>
                       <button type="button" class="vendor-register-link" onclick="VendorController.openRegistrationModal()">Register New Store +</button>
                       <button type="button" class="vnd-btn vnd-btn-secondary" onclick="Chow45Auth.openAccountModal()" style="color: #e11d48; border-color: #fecdd3; background: #fff1f2; font-weight: 700; cursor: pointer; margin-left: auto;">
-                        🚪 Sign Out
+                        <svg class="chow-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg> Sign Out
                       </button>
                     </div>
                   </form>
@@ -1009,7 +1009,7 @@
                 <span id="rider-duty-text">On Duty</span>
               </div>
               <button class="rider-profile-pill" onclick="Chow45Auth.openAccountModal()" title="Profile & Sign Out">
-                <span class="rider-profile-icon">👤</span>
+                <span class="rider-profile-icon"><svg class="chow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
                 <span class="rider-profile-label">Profile</span>
               </button>
             </div>
@@ -1087,8 +1087,8 @@
               <!-- Pre-Order Mission Schedule Card (Shown when order is preorder) -->
               <div id="mission-preorder-banner" style="display: none; background: #FFFBEB; border: 1.5px solid #FCD34D; border-radius: 14px; padding: 12px 16px; margin-bottom: 14px;">
                 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-                  <span style="font-weight: 800; font-size: 0.8rem; color: #92400E; text-transform: uppercase;">🗓️ PRE-ORDER DELIVERY</span>
-                  <span id="mission-preorder-ready-tag" style="font-size: 0.76rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: #FEF3C7; color: #B45309;">⏳ Kitchen Preparing</span>
+                  <span style="font-weight: 800; font-size: 0.8rem; color: #92400E; text-transform: uppercase;"><svg class="chow-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg> PRE-ORDER DELIVERY</span>
+                  <span id="mission-preorder-ready-tag" style="font-size: 0.76rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: #FEF3C7; color: #B45309;"><svg class="chow-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 3px;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Kitchen Preparing</span>
                 </div>
                 <div style="font-size: 0.85rem; color: #78350F; font-weight: 600;">
                   Ready for Delivery: <strong id="mission-preorder-datetime" style="color: #92400E;"></strong>
@@ -1105,7 +1105,7 @@
                     <div id="mission-store-name" class="mission-stop-name"></div>
                     <div id="mission-store-addr" class="mission-stop-address"></div>
                     <div class="mission-stop-contact">
-                      <a id="mission-store-phone-link" href="#" class="mission-contact-btn">📞 Call Restaurant</a>
+                      <a id="mission-store-phone-link" href="#" class="mission-contact-btn"><svg class="chow-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call Restaurant</a>
                     </div>
                   </div>
                 </div>
@@ -1120,11 +1120,11 @@
                     <div id="mission-customer-info" class="mission-stop-name"></div>
                     <div id="mission-dropoff-addr" class="mission-stop-address"></div>
                     <div id="mission-delivery-notes-box" class="mission-notes-box" style="display: none;">
-                      <span class="notes-icon">📝</span>
+                      <span class="notes-icon"><svg class="chow-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
                       <span id="mission-delivery-notes-text"></span>
                     </div>
                     <div class="mission-stop-contact">
-                      <a id="mission-customer-phone-link" href="#" class="mission-contact-btn">📞 Call Customer</a>
+                      <a id="mission-customer-phone-link" href="#" class="mission-contact-btn"><svg class="chow-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call Customer</a>
                     </div>
                   </div>
                 </div>
@@ -1134,7 +1134,7 @@
               <div class="mission-manifest-card">
                 <div class="mission-manifest-header">
                   <div style="display: flex; align-items: center; gap: 8px;">
-                    <span style="font-size: 1.1rem;">🛍️</span>
+                    <svg class="chow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
                     <strong style="font-size: 0.95rem;">Customer Order Details</strong>
                   </div>
                   <span id="mission-items-count-badge" class="badge-tag"></span>
@@ -1322,7 +1322,7 @@
 
     <!-- Floating Support Affordance (ilueats design system) -->
     <button type="button" class="support-floating-affordance" onclick="window.chowApp && window.chowApp.toast ? window.chowApp.toast('Contacting Chow45 Support at support@chow45.com', 'info') : alert('Support: support@chow45.com')" title="Help & Support" aria-label="Support and Help">
-      <span class="support-icon">💬</span>
+      <span class="support-icon"><svg class="chow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
       <span>Support</span>
     </button>
 
@@ -1403,12 +1403,12 @@
             <label style="display: block; font-weight: 700; font-size: 0.88rem; color: #111827; margin-bottom: 8px;">How would you like it served?</label>
             <div class="custom-portion-grid">
               <div id="custom-portion-scoop" class="custom-portion-card" onclick="CustomerController.selectCustomPortion('SCOOP')">
-                <div style="font-size: 1.3rem;">🥄</div>
+                <div style="margin-bottom: 4px;"><svg class="chow-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 0-4 4c0 2.5 2 4.5 4 6 2-1.5 4-3.5 4-6a4 4 0 0 0-4-4z"/><line x1="12" y1="12" x2="12" y2="22"/></svg></div>
                 <div style="font-weight: 700; font-size: 0.88rem; margin: 2px 0;">Per Scoop</div>
                 <div id="custom-portion-scoop-price" style="font-size: 0.85rem; color: #00a205; font-weight: 800;">₦500</div>
               </div>
               <div id="custom-portion-plate" class="custom-portion-card selected" onclick="CustomerController.selectCustomPortion('PLATE')">
-                <div style="font-size: 1.3rem;">🍽️</div>
+                <div style="margin-bottom: 4px;"><svg class="chow-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5"/></svg></div>
                 <div style="font-weight: 700; font-size: 0.88rem; margin: 2px 0;">Per Plate</div>
                 <div id="custom-portion-plate-price" style="font-size: 0.85rem; color: #00a205; font-weight: 800;">₦2,000</div>
               </div>
@@ -1522,11 +1522,11 @@
             <div class="checkout-input-group">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
                 <label class="checkout-label" style="margin-bottom: 0;">DELIVER TO <span style="color: #e11d48;">*</span></label>
-                <button type="button" style="border: none; background: transparent; color: var(--c-primary); font-size: 0.78rem; font-weight: 700; cursor: pointer;" onclick="Chow45App.openLocationModal()">📍 Change / Map</button>
+                <button type="button" style="border: none; background: transparent; color: var(--c-primary); font-size: 0.78rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;" onclick="Chow45App.openLocationModal()"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Change / Map</button>
               </div>
               <input type="text" id="checkout-address-input" class="checkout-input" placeholder="Enter your delivery address / street..." value="" required oninput="document.getElementById('checkout-address-error') && (document.getElementById('checkout-address-error').style.display='none'); if (CustomerController && CustomerController.onDeliveryAddressChanged) CustomerController.onDeliveryAddressChanged(this.value);" />
               <div id="checkout-address-error" style="display: none; color: #E11D48; font-size: 0.8rem; font-weight: 700; margin-top: 5px; align-items: center; gap: 4px;">
-                <span>⚠️ Please input your delivery address to place your order.</span>
+                <span style="display: inline-flex; align-items: center; gap: 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Please input your delivery address to place your order.</span>
               </div>
             </div>
 
@@ -1591,8 +1591,8 @@
             <!-- Sagamu Campus Option -->
             <button type="button" class="campus-card-btn" onclick="Chow45App.chooseCampusStep('sagamu')"
               style="display: flex; align-items: flex-start; gap: 14px; text-align: left; padding: 16px; border-radius: 18px; border: 2px solid #E2E8F0; background: #FAFAFA; cursor: pointer; transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1); width: 100%;">
-              <div style="width: 44px; height: 44px; border-radius: 14px; background: #E8F8EE; color: #00a205; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0;">
-                🏥
+              <div style="width: 44px; height: 44px; border-radius: 14px; background: #E8F8EE; color: #00a205; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/><path d="M10 9h4M12 7v4"/></svg>
               </div>
               <div style="flex: 1; min-width: 0;">
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 2px;">
@@ -1608,8 +1608,8 @@
             <!-- Ibogun Campus Option -->
             <button type="button" class="campus-card-btn" onclick="Chow45App.chooseCampusStep('ibogun')"
               style="display: flex; align-items: flex-start; gap: 14px; text-align: left; padding: 16px; border-radius: 18px; border: 2px solid #E2E8F0; background: #FAFAFA; cursor: pointer; transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1); width: 100%;">
-              <div style="width: 44px; height: 44px; border-radius: 14px; background: #EFF6FF; color: #2563EB; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0;">
-                🏫
+              <div style="width: 44px; height: 44px; border-radius: 14px; background: #EFF6FF; color: #2563EB; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
               </div>
               <div style="flex: 1; min-width: 0;">
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 2px;">
@@ -1644,14 +1644,14 @@
           <div style="margin-bottom: 14px;">
             <button type="button" id="campus-modal-gps-btn" onclick="Chow45App.useLiveLocationForCampusModal()"
               style="width: 100%; height: 42px; background: #F8FAFC; border: 1.5px dashed #00a205; border-radius: 12px; font-size: 0.84rem; font-weight: 700; color: #008704; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s;">
-              📍 Detect My Street via Google Maps
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="chow-icon"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Detect My Street via Google Maps
             </button>
           </div>
 
           <!-- Detected Location Confirmation Box ("Is this correct?") -->
           <div id="campus-gps-confirm-card" style="display: none; margin-bottom: 16px; padding: 14px 16px; background: #F0FDF4; border: 1.5px solid #86EFAC; border-radius: 16px; box-shadow: 0 4px 14px rgba(0,162,5,0.08);">
             <div style="font-size: 0.72rem; font-weight: 800; color: #166534; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; display: flex; align-items: center; gap: 6px;">
-              <span>📍</span> Street detected on Google Maps
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="chow-icon"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Street detected on Google Maps
             </div>
             <div id="campus-gps-detected-street" style="font-size: 1.05rem; font-weight: 800; color: #0F172A; margin-bottom: 2px;"></div>
             <div id="campus-gps-detected-full" style="font-size: 0.78rem; color: #475569; margin-bottom: 12px; line-height: 1.35;"></div>
@@ -1660,10 +1660,10 @@
             </div>
             <div style="display: flex; gap: 8px;">
               <button type="button" onclick="Chow45App.confirmGpsLocation()" style="flex: 1; height: 40px; background: #00a205; color: #ffffff; border: none; border-radius: 10px; font-weight: 800; font-size: 0.86rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
-                Yes, Deliver Here ✓
+                Yes, Deliver Here <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="chow-icon"><polyline points="20 6 9 17 4 12"/></svg>
               </button>
-              <button type="button" onclick="Chow45App.rejectGpsLocation()" style="padding: 0 16px; height: 40px; background: #FFFFFF; color: #475569; border: 1px solid #CBD5E1; border-radius: 10px; font-weight: 700; font-size: 0.82rem; cursor: pointer;">
-                No, Change ✎
+              <button type="button" onclick="Chow45App.rejectGpsLocation()" style="padding: 0 16px; height: 40px; background: #FFFFFF; color: #475569; border: 1px solid #CBD5E1; border-radius: 10px; font-weight: 700; font-size: 0.82rem; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+                No, Change <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="chow-icon"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
               </button>
             </div>
           </div>
@@ -1708,7 +1708,7 @@
 
           <button type="button" id="campus-modal-submit-btn" onclick="Chow45App.submitCampusDeliveryLocation()"
             style="width: 100%; height: 48px; background: #00a205; color: #ffffff; border: none; border-radius: 14px; font-weight: 800; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 14px rgba(0,162,5,0.3); transition: all 0.2s ease;">
-            Confirm &amp; Explore Vendors 🚀
+            <span>Confirm &amp; Explore Vendors</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="chow-icon"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </button>
         </div>
 
@@ -1725,7 +1725,7 @@
         <div class="modal-body">
           <div style="display: flex; gap: 8px; margin-bottom: 14px;">
             <button id="location-modal-gps-btn" class="cta-primary-btn" style="padding: 8px 12px; font-size: 0.8rem; background: var(--c-primary-surface); color: var(--c-primary); border: 1px solid var(--c-primary); cursor: pointer;" onclick="document.getElementById('location-modal').classList.remove('open'); if (window.chowLocationPicker) { window.chowLocationPicker.open(); window.chowLocationPicker.useCurrentLocation(); } else if (window.Chow45Auth) { window.Chow45Auth.useCurrentLocationForCustomer(); }">
-              📍 Get My Live Location
+              <svg class="chow-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Get My Live Location
             </button>
           </div>
           <p style="font-size: 0.8rem; color: var(--c-text-secondary); margin-bottom: 8px; font-weight: 700;">SAVED ADDRESSES & POPULAR ZONES:</p>
@@ -1757,19 +1757,19 @@
         <!-- Quick Zones Selector (for 1-tap jump to Ogun delivery zones if ISP detected Ikeja/Lagos) -->
         <div class="picker-quick-zones" style="display: flex; gap: 8px; align-items: center; overflow-x: auto; padding: 10px 16px; background: #FFF7ED; border-bottom: 1px solid #FED7AA; -webkit-overflow-scrolling: touch; scrollbar-width: none;">
           <span style="font-size: 0.75rem; font-weight: 800; color: #C2410C; display: inline-flex; align-items: center; white-space: nowrap; gap: 4px;">
-            ⚡ Quick Zones:
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" class="chow-icon"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Quick Zones:
           </span>
           <button type="button" class="picker-zone-chip" onclick="Chow45LocationPicker.flyToZone('ifo')" style="padding: 6px 12px; border-radius: 999px; border: 1.5px solid #FB923C; background: #FFFFFF; color: #C2410C; font-size: 0.78rem; font-weight: 700; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">
-            📍 Moboluwaduro / Ifo
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="chow-icon"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Moboluwaduro / Ifo
           </button>
           <button type="button" class="picker-zone-chip" onclick="Chow45LocationPicker.flyToZone('sagamu')" style="padding: 6px 12px; border-radius: 999px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155; font-size: 0.78rem; font-weight: 600; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px;">
-            🏥 Sagamu (OOUTH)
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="chow-icon"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/><path d="M10 9h4M12 7v4"/></svg> Sagamu (OOUTH)
           </button>
           <button type="button" class="picker-zone-chip" onclick="Chow45LocationPicker.flyToZone('agoiwoye')" style="padding: 6px 12px; border-radius: 999px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155; font-size: 0.78rem; font-weight: 600; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px;">
-            🎓 Ago-Iwoye (OOU Main)
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="chow-icon"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> Ago-Iwoye (OOU Main)
           </button>
           <button type="button" class="picker-zone-chip" onclick="Chow45LocationPicker.flyToZone('ibogun')" style="padding: 6px 12px; border-radius: 999px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155; font-size: 0.78rem; font-weight: 600; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px;">
-            🏫 Ibogun Campus
+            <svg class="chow-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="chow-icon"><path d="m4 6 8-4 8 4v10l-8 4-8-4V6Z"/><path d="m18 10 4 2v6"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> Ibogun Campus
           </button>
         </div>
 
@@ -1782,7 +1782,7 @@
           <div id="picker-map-canvas"></div>
           <div id="picker-center-pin" class="picker-center-pin" aria-hidden="true"></div>
           <div class="picker-map-hint" style="position: absolute; top: 12px; left: 50%; transform: translateX(-50%); background: rgba(17, 24, 39, 0.88); backdrop-filter: blur(8px); color: #FFFFFF; padding: 7px 16px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; pointer-events: none; z-index: 10; box-shadow: 0 4px 12px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 6px; letter-spacing: 0.2px;">
-            <span>📍</span> Drag map to pinpoint your exact gate or building
+            <span><svg class="chow-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span> Drag map to pinpoint your exact gate or building
           </div>
           <div class="picker-float-controls">
             <button id="picker-gps-btn" class="picker-map-btn primary" onclick="Chow45LocationPicker.useCurrentLocation()" aria-label="Get My Live Location">
@@ -1827,7 +1827,7 @@
         <div class="modal-body" style="padding: 20px 22px;">
           <!-- Slot Badge banner -->
           <div id="save-place-slot-banner" style="display: flex; align-items: center; gap: 12px; background: #fafafa; padding: 12px 16px; border-radius: 12px; margin-bottom: 16px; border: 1px solid rgba(12,81,63,0.18);">
-            <span id="save-place-slot-icon" style="font-size: 1.8rem;">🏫</span>
+            <span id="save-place-slot-icon" style="font-size: 1.8rem; display: inline-flex; align-items: center; justify-content: center;"><svg class="chow-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00a205" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 8-4 8 4v10l-8 4-8-4V6Z"/><path d="m18 10 4 2v6"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
             <div style="flex: 1; min-width: 0;">
               <strong id="save-place-slot-name" style="display: block; font-size: 0.95rem; color: #00a205;">Campus Address</strong>
               <small id="save-place-slot-hint" style="font-size: 0.8rem; color: #6E6D66;">e.g. OOU Main Campus Gate, Ago-Iwoye</small>
@@ -1840,11 +1840,11 @@
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
                 <label class="checkout-label" for="save-place-address-input" style="font-weight: 700; font-size: 0.85rem; color: #1F2937;">Address / Campus Landmark</label>
                 <button type="button" onclick="Chow45LocationPicker.useCurrentLocationForSavePlace()" style="background: none; border: none; font-size: 0.78rem; font-weight: 700; color: #00a205; cursor: pointer; display: flex; align-items: center; gap: 4px;">
-                  📍 <span>Use GPS location</span>
+                  <svg class="chow-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> <span>Use GPS location</span>
                 </button>
               </div>
               <div class="auth-input-wrap">
-                <span class="auth-input-icon">📍</span>
+                <span class="auth-input-icon"><svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
                 <input type="text" id="save-place-address-input" oninput="Chow45LocationPicker.onSavePlaceInput()" class="checkout-input auth-input" placeholder="Type address or campus landmark..." required autocomplete="street-address" autofocus />
               </div>
             </div>
@@ -1863,7 +1863,7 @@
                 Hostel / Room / Landmark Note <small style="color: #6E6D66; font-weight: 400;">(Optional)</small>
               </label>
               <div class="auth-input-wrap">
-                <span class="auth-input-icon">📝</span>
+                <span class="auth-input-icon"><svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
                 <input type="text" id="save-place-note-input" class="checkout-input auth-input" placeholder="e.g. Block B, Room 14 or beside Library" />
               </div>
             </div>
@@ -1874,7 +1874,7 @@
                 Cancel
               </button>
               <button type="submit" id="save-place-confirm-btn" class="cta-primary-btn" style="flex: 1.6; padding: 13px 18px; border-radius: 12px; font-weight: 800; font-size: 0.92rem; cursor: pointer;">
-                Save Address ✓
+                Save Address
               </button>
             </div>
           </form>
@@ -1937,10 +1937,10 @@
                 <input type="text" id="v-reg-address" class="checkout-input vnd-input vnd-pickup-input" readonly
                        placeholder="Tap to pick your pickup point on the map"
                        onclick="VendorController.pickPickupAddress()" />
-                <button type="button" class="vnd-pickup-map-btn" onclick="VendorController.pickPickupAddress()" title="Pick on map">📍</button>
+                <button type="button" class="vnd-pickup-map-btn" onclick="VendorController.pickPickupAddress()" title="Pick on map"><svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></button>
               </div>
               <button type="button" class="vnd-btn vnd-btn-secondary vnd-btn-big vnd-gps-btn" onclick="VendorController.useCurrentLocationAsPickup()">
-                📍 Use My Current Location
+                <svg class="chow-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Use My Current Location
               </button>
               <div class="vnd-pickup-hint" id="vnd-pickup-hint">Tap the address to open the map, or use your current location.</div>
             </div>
@@ -1992,7 +1992,7 @@
             <div class="vnd-uploader">
               <input type="file" id="v-reg-banner-input" accept="image/*" style="display: none;" />
               <div id="v-reg-banner-pick" class="vnd-upload-box" onclick="document.getElementById('v-reg-banner-input').click()">
-                <div class="vnd-upload-emoji">📸</div>
+                <div class="vnd-upload-emoji"><svg class="chow-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></div>
                 <div class="vnd-upload-title">Tap to add your store banner</div>
                 <div class="vnd-upload-hint">Take or choose a photo</div>
               </div>
@@ -2001,13 +2001,13 @@
             </div>
             <div style="display: flex; gap: 8px;">
               <button class="vnd-btn vnd-btn-secondary" style="flex: 1;" onclick="VendorController.setRegStep(2)">← Back</button>
-              <button class="cta-primary-btn vnd-btn-big" style="flex: 2;" onclick="VendorController.submitVendorRegistration()">Submit for Verification ✓</button>
+              <button class="cta-primary-btn vnd-btn-big" style="flex: 2;" onclick="VendorController.submitVendorRegistration()">Submit for Verification</button>
             </div>
           </div>
 
           <!-- Step 4: Verification Holding -->
           <div id="v-reg-step-4" class="vnd-step vnd-step-center" style="display: none;">
-            <div class="vnd-holding-icon">⏳</div>
+            <div class="vnd-holding-icon"><svg class="chow-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
             <h3 class="vnd-holding-title">Account Under Verification</h3>
             <p class="vnd-holding-text">Our team is reviewing your details. You will be notified once approved.</p>
             <button class="cta-primary-btn vnd-btn-big" onclick="VendorController.closeRegistrationModal()">Got it, I'll wait</button>
@@ -2031,7 +2031,7 @@
               <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
                 <div class="vnd-flow-step-tag" id="vnd-flow-step-tag">Step 1 of 6 · Food Details</div>
                 <div id="vnd-draft-status-pill" style="display: none; align-items: center; gap: 4px; font-size: 0.72rem; color: #00a205; background: #E8F6F0; padding: 2px 8px; border-radius: 999px; font-weight: 700;">
-                  <span style="font-size: 0.65rem;">🟢</span> Draft auto-saved
+                  <span style="display:inline-block; width:6px; height:6px; border-radius:50%; background:#10B981; margin-right:4px;"></span> Draft auto-saved
                 </div>
               </div>
             </div>
@@ -2075,7 +2075,7 @@
               <div class="vnd-photo-dropzone" id="vnd-photo-dropzone" onclick="document.getElementById('vnd-flow-file-input').click()">
                 <input type="file" id="vnd-flow-file-input" accept="image/*,.png,.jpg,.jpeg,.webp,.avif,.heic,.heif,.bmp,.gif,.svg,.jfif,.tif,.tiff" style="display: none;" />
                 <div id="vnd-photo-empty-state">
-                  <div class="vnd-photo-icon">📷</div>
+                  <div class="vnd-photo-icon"><svg class="chow-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></div>
                   <div class="vnd-photo-title">Add food photo</div>
                   <div class="vnd-photo-sub">Choose any picture format (PNG, JPG, WebP, GIF, SVG, etc.)</div>
                 </div>
@@ -2124,13 +2124,13 @@
 
               <div class="vnd-extras-choice-grid" style="margin-top: 12px;">
                 <div class="vnd-choice-card" id="vnd-choice-sizes-yes" onclick="VendorController.setHasSizes(true)">
-                  <div class="vnd-choice-emoji">📏</div>
+                  <div class="vnd-choice-emoji"><svg class="chow-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
                   <div class="vnd-choice-title">YES</div>
                   <div class="vnd-choice-sub">It has sizes</div>
                 </div>
 
                 <div class="vnd-choice-card selected" id="vnd-choice-sizes-no" onclick="VendorController.setHasSizes(false)">
-                  <div class="vnd-choice-emoji">🚫</div>
+                  <div class="vnd-choice-emoji"><svg class="chow-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></div>
                   <div class="vnd-choice-title">NO</div>
                   <div class="vnd-choice-sub">One price only</div>
                 </div>
@@ -2159,19 +2159,19 @@
             <div id="vnd-portion-price-wrap" style="display: none;">
               <div class="vnd-price-type-grid">
                 <div class="vnd-price-type-card" id="vnd-pt-scoop" onclick="VendorController.setPriceType('SCOOP')">
-                  <div class="vnd-pt-icon">🥄</div>
+                  <div class="vnd-pt-icon"><svg class="chow-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 0-4 4c0 2.5 2 4.5 4 6 2-1.5 4-3.5 4-6a4 4 0 0 0-4-4z"/><line x1="12" y1="12" x2="12" y2="22"/></svg></div>
                   <div class="vnd-pt-title">Per Scoop</div>
                   <div class="vnd-pt-sub">Price each scoop</div>
                 </div>
 
                 <div class="vnd-price-type-card selected" id="vnd-pt-plate" onclick="VendorController.setPriceType('PLATE')">
-                  <div class="vnd-pt-icon">🍽️</div>
+                  <div class="vnd-pt-icon"><svg class="chow-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5"/></svg></div>
                   <div class="vnd-pt-title">Per Plate</div>
                   <div class="vnd-pt-sub">Price each plate</div>
                 </div>
 
                 <div class="vnd-price-type-card" id="vnd-pt-both" onclick="VendorController.setPriceType('BOTH')">
-                  <div class="vnd-pt-icon">➕</div>
+                  <div class="vnd-pt-icon"><svg class="chow-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
                   <div class="vnd-pt-title">Both</div>
                   <div class="vnd-pt-sub">Scoop + Plate</div>
                 </div>
@@ -2208,13 +2208,13 @@
 
             <div class="vnd-extras-choice-grid">
               <div class="vnd-choice-card" id="vnd-choice-extras-yes" onclick="VendorController.setHasExtras(true)">
-                <div class="vnd-choice-emoji">🍗</div>
+                <div class="vnd-choice-emoji"><svg class="chow-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2v8a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V2"/><path d="M14 12v10"/><path d="M18 6H6"/><line x1="6" y1="2" x2="6" y2="12"/><path d="M6 12v10"/></svg></div>
                 <div class="vnd-choice-title">YES</div>
                 <div class="vnd-choice-sub">Add extras</div>
               </div>
 
               <div class="vnd-choice-card selected" id="vnd-choice-extras-no" onclick="VendorController.setHasExtras(false)">
-                <div class="vnd-choice-emoji">🚫</div>
+                <div class="vnd-choice-emoji"><svg class="chow-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></div>
                 <div class="vnd-choice-title">NO</div>
                 <div class="vnd-choice-sub">No extras</div>
               </div>
@@ -2291,7 +2291,7 @@
             <div class="vnd-avail-card" id="vnd-avail-card">
               <div class="vnd-avail-info">
                 <div class="vnd-avail-badge" id="vnd-avail-status-badge">
-                  <span id="vnd-avail-dot">🟢</span> <span id="vnd-avail-text">Available</span>
+                  <span id="vnd-avail-dot" style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#10B981; margin-right:4px;"></span> <span id="vnd-avail-text">Available</span>
                 </div>
                 <div class="vnd-avail-sub" id="vnd-avail-subtext">Customers can order this food right now.</div>
               </div>
@@ -2373,7 +2373,7 @@
                 </div>
 
                 <div class="vnd-review-status-row">
-                  <span class="vnd-badge-status" id="vnd-review-status-badge">🟢 Available</span>
+                  <span class="vnd-badge-status" id="vnd-review-status-badge"><span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#10B981; margin-right:4px;"></span> Available</span>
                 </div>
               </div>
             </div>
@@ -2384,14 +2384,14 @@
             <div class="vnd-flow-actions-dual">
               <button class="vnd-btn vnd-btn-secondary vnd-btn-big" onclick="VendorController.goToStep(5)">← Edit</button>
               <button class="cta-primary-btn vnd-btn-big vnd-btn-publish" id="vnd-flow-publish-btn" onclick="VendorController.publishFoodDraft()">
-                Publish Food ✓
+                Publish Food
               </button>
             </div>
           </div>
 
           <!-- ════ STEP 7: Success Screen (Points 25 & 26) ════ -->
           <div id="vnd-step-pane-7" class="vnd-step-pane vnd-step-center" style="display: none;">
-            <div class="vnd-success-icon">🎉</div>
+            <div class="vnd-success-icon"><svg class="chow-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
             <h2 class="vnd-success-title">Food added!</h2>
             <p class="vnd-success-text" id="vnd-success-message">Your food is now live on your Chow45 menu.</p>
 
@@ -2435,7 +2435,7 @@
         <div class="modal-body" style="text-align: center;">
           <p style="font-size: 0.85rem; color: var(--c-text-secondary); margin-bottom: 12px;">Order #<span id="review-order-id"></span></p>
           <div style="font-size: 2rem; margin-bottom: 12px; cursor: pointer;">
-            ⭐⭐⭐⭐⭐
+            <span style="display: inline-flex; gap: 4px; color: #F59E0B;"><svg class="chow-icon" width="28" height="28" viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="chow-icon" width="28" height="28" viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="chow-icon" width="28" height="28" viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="chow-icon" width="28" height="28" viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="chow-icon" width="28" height="28" viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
           </div>
           <div class="checkout-input-group">
             <textarea id="review-comment-input" class="checkout-textarea" rows="3" placeholder="Leave a short review for the restaurant and rider..."></textarea>
@@ -2455,7 +2455,7 @@
           <button class="modal-close-btn" onclick="RiderController.closePinModal()">✕</button>
         </div>
         <div class="modal-body" style="padding: 24px 20px 20px;">
-          <div style="font-size: 2.5rem; line-height: 1; margin-bottom: 10px;">🔐</div>
+          <div style="font-size: 2.5rem; line-height: 1; margin-bottom: 10px;"><svg class="chow-icon" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#00a205" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
           <h3 style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; margin: 0 0 6px;">Customer Delivery PIN</h3>
           <p style="font-size: 0.85rem; color: var(--c-text-secondary); margin: 0 0 20px;">
             Ask the customer for their 4-digit confirmation PIN to confirm meal handover.
@@ -2492,13 +2492,13 @@
         </div>
 
         <div class="vnd-onb-step active" data-onb-step="0">
-          <div class="vnd-onb-icon" aria-hidden="true">🍽️</div>
+          <div class="vnd-onb-icon" aria-hidden="true"><svg class="chow-icon" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#00a205" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5"/></svg></div>
           <h1 class="vnd-onb-title" id="vnd-onb-title">Welcome to Chow45 Vendors</h1>
           <p class="vnd-onb-text">Sell your food to students around campus. Setting up takes three quick steps.</p>
           <ul class="vnd-onb-perks">
-            <li><span aria-hidden="true">🎓</span> Reach hungry students near you</li>
-            <li><span aria-hidden="true">🍛</span> Set your own prices and menu</li>
-            <li><span aria-hidden="true">💸</span> Get paid straight to your account</li>
+            <li><span aria-hidden="true"><svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 8-4 8 4v10l-8 4-8-4V6Z"/><path d="m18 10 4 2v6"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span> Reach hungry students near you</li>
+            <li><span aria-hidden="true"><svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2v8a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V2"/><path d="M14 12v10"/><path d="M18 6H6"/><line x1="6" y1="2" x2="6" y2="12"/><path d="M6 12v10"/></svg></span> Set your own prices and menu</li>
+            <li><span aria-hidden="true"><svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/><circle cx="16" cy="14" r="2"/></svg></span> Get paid straight to your account</li>
           </ul>
           <button type="button" class="vnd-onb-btn" onclick="VendorOnboarding.next(0)">
             <span>Get Started</span>
@@ -2506,14 +2506,14 @@
         </div>
 
         <div class="vnd-onb-step" data-onb-step="1">
-          <div class="vnd-onb-icon" aria-hidden="true">📍</div>
+          <div class="vnd-onb-icon" aria-hidden="true"><svg class="chow-icon" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#00a205" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
           <h1 class="vnd-onb-title">Where do you sell?</h1>
           <p class="vnd-onb-text">Pick the area your store is in so we can show you to the right customers.</p>
 
           <div class="checkout-input-group">
             <label class="checkout-label" for="vnd-onb-zone">Your area</label>
             <div class="auth-input-wrap">
-              <span class="auth-input-icon" aria-hidden="true">📍</span>
+              <span class="auth-input-icon" aria-hidden="true"><svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
               <select id="vnd-onb-zone" class="checkout-input auth-input" onchange="VendorOnboarding.chooseZone();">
                 <option value="">Select your area...</option>
                 <option value="ibogun-campus">Ibogun</option>
@@ -2534,7 +2534,7 @@
         </div>
 
         <div class="vnd-onb-step" data-onb-step="2">
-          <div class="vnd-onb-icon" aria-hidden="true">🔐</div>
+          <div class="vnd-onb-icon" aria-hidden="true"><svg class="chow-icon" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#00a205" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
           <h1 class="vnd-onb-title">Sign in to your account</h1>
           <p class="vnd-onb-text">Enter your email to continue. If you are new here, we will set up your vendor account for you.</p>
           <span class="vnd-onb-chip" id="vnd-onb-zone-chip" style="display: none;"></span>
@@ -2595,7 +2595,7 @@
               <div class="checkout-input-group" style="margin-top: 14px;">
                 <label class="checkout-label" for="auth-step1-email">Email Address</label>
                 <div class="auth-input-wrap">
-                  <span class="auth-input-icon">✉️</span>
+                  <span class="auth-input-icon"><svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
                   <input type="email" id="auth-step1-email" class="checkout-input auth-input" placeholder="e.g. name@student.oou.edu.ng" required autofocus autocomplete="email" onblur="Chow45Auth.checkStep1EmailInput(true)" />
                 </div>
               </div>
@@ -2623,7 +2623,7 @@
             <!-- Email Banner with Change button -->
             <div style="display: flex; align-items: center; justify-content: space-between; background: #fafafa; padding: 10px 14px; border-radius: 12px; margin-top: 12px; margin-bottom: 14px; border: 1px solid rgba(12,81,63,0.15);">
               <div style="display: flex; align-items: center; gap: 8px; overflow: hidden;">
-                <span style="font-size: 1rem;">✉️</span>
+                <svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                 <div style="overflow: hidden;">
                   <span style="font-size: 0.7rem; color: #6E6D66; display: block; text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em;">Signing in as</span>
                   <strong id="auth-password-email-display" style="font-size: 0.88rem; color: #111111; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></strong>
@@ -2638,9 +2638,9 @@
               <div class="checkout-input-group">
                 <label class="checkout-label" for="auth-password">Password</label>
                 <div class="auth-input-wrap">
-                  <span class="auth-input-icon">🔒</span>
+                  <span class="auth-input-icon"><svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
                   <input type="password" id="auth-password" class="checkout-input auth-input" placeholder="••••••••" required autocomplete="current-password" />
-                  <button type="button" class="auth-pw-toggle" onclick="Chow45Auth.togglePasswordVisibility('auth-password', this)">👁️</button>
+                  <button type="button" class="auth-pw-toggle" onclick="Chow45Auth.togglePasswordVisibility('auth-password', this)"><svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
                 </div>
               </div>
 
@@ -2678,7 +2678,7 @@
             <!-- Email banner with Change button -->
             <div style="display: flex; align-items: center; justify-content: space-between; background: #fafafa; padding: 10px 14px; border-radius: 12px; margin-top: 12px; margin-bottom: 12px; border: 1px solid rgba(12,81,63,0.15);">
               <div style="display: flex; align-items: center; gap: 8px; overflow: hidden;">
-                <span style="font-size: 1rem;">✉️</span>
+                <svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                 <div style="overflow: hidden;">
                   <span style="font-size: 0.7rem; color: #6E6D66; display: block; text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em;">New account for</span>
                   <strong id="auth-cust-email-display" style="font-size: 0.88rem; color: #111111; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></strong>
@@ -2690,10 +2690,10 @@
             <!-- Account Type Switcher: Customer vs Vendor -->
             <div style="display: flex; gap: 8px; margin-bottom: 14px;">
               <button type="button" style="flex: 1; padding: 8px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 800; background: #00a205; color: #fff; border: 1px solid #00a205; cursor: default;">
-                🛍️ Order Food
+                <svg class="chow-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> Order Food
               </button>
               <button type="button" onclick="Chow45Auth.showVendorStep()" style="flex: 1; padding: 8px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; background: #fafafa; color: #383834; border: 1px solid #E6DEC8; cursor: pointer;">
-                🍳 Sell Food (Vendor) →
+                <svg class="chow-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="m4 8 16-4"/></svg> Sell Food (Vendor) →
               </button>
             </div>
 
@@ -2705,7 +2705,7 @@
               <div class="checkout-input-group">
                 <label class="checkout-label" for="auth-cust-phone">Phone Number</label>
                 <div class="auth-input-wrap">
-                  <span class="auth-input-icon">📱</span>
+                  <span class="auth-input-icon"><svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></span>
                     <input type="tel" id="auth-cust-phone" class="checkout-input auth-input" placeholder="e.g. 0812 345 6789" required autocomplete="tel" />
                   </div>
                 </div>
@@ -2714,11 +2714,11 @@
                   <div class="auth-label-row">
                     <label class="checkout-label" for="auth-cust-address">Home / Delivery Address</label>
                     <button type="button" class="auth-use-location-btn" onclick="Chow45Auth.useCurrentLocationForCustomer()">
-                      📍 Use my current location
+                      <svg class="chow-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Use my current location
                     </button>
                   </div>
                   <div class="auth-input-wrap">
-                    <span class="auth-input-icon">📍</span>
+                    <span class="auth-input-icon"><svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
                     <input type="text" id="auth-cust-address" class="checkout-input auth-input" placeholder="e.g. Block B, Hostel 4, OOU or 12 Adeola St." required autocomplete="street-address" />
                   </div>
                   <small class="auth-field-hint">You can type your address manually, or tap “Use my current location” to fill it automatically.</small>
@@ -2727,7 +2727,7 @@
               <div class="checkout-input-group">
                 <label class="checkout-label" for="auth-cust-name">Full Name <small style="color: var(--c-text-muted); font-weight: normal;">(Optional)</small></label>
                 <div class="auth-input-wrap">
-                  <span class="auth-input-icon">👤</span>
+                  <span class="auth-input-icon"><svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
                   <input type="text" id="auth-cust-name" class="checkout-input auth-input" placeholder="e.g. Boluwatife Adebayo" autocomplete="name" />
                 </div>
               </div>
@@ -2735,14 +2735,14 @@
               <div class="checkout-input-group">
                 <label class="checkout-label" for="auth-cust-password">Create Password <small style="color: var(--c-text-muted); font-weight: normal;">(Min 6 characters)</small></label>
                 <div class="auth-input-wrap">
-                  <span class="auth-input-icon">🔒</span>
+                  <span class="auth-input-icon"><svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
                   <input type="password" id="auth-cust-password" class="checkout-input auth-input" placeholder="••••••••" minlength="6" autocomplete="new-password" />
-                  <button type="button" class="auth-pw-toggle" onclick="Chow45Auth.togglePasswordVisibility('auth-cust-password', this)">👁️</button>
+                  <button type="button" class="auth-pw-toggle" onclick="Chow45Auth.togglePasswordVisibility('auth-cust-password', this)"><svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
                 </div>
               </div>
 
               <button type="submit" id="auth-cust-btn" class="cta-primary-btn auth-submit-btn" style="margin-top: 16px;">
-                <span>Start Ordering on Chow45 ✓</span>
+                <span>Start Ordering on Chow45</span>
               </button>
             </form>
           </div>
@@ -2757,7 +2757,7 @@
             <!-- Email banner with Change button -->
             <div style="display: flex; align-items: center; justify-content: space-between; background: #fafafa; padding: 10px 14px; border-radius: 12px; margin-top: 12px; margin-bottom: 12px; border: 1px solid rgba(12,81,63,0.15);">
               <div style="display: flex; align-items: center; gap: 8px; overflow: hidden;">
-                <span style="font-size: 1rem;">✉️</span>
+                <svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                 <div style="overflow: hidden;">
                   <span style="font-size: 0.7rem; color: #6E6D66; display: block; text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em;">New vendor store for</span>
                   <strong id="auth-vnd-email-display" style="font-size: 0.88rem; color: #111111; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></strong>
@@ -2769,10 +2769,10 @@
             <!-- Account Type Switcher: Customer vs Vendor -->
             <div style="display: flex; gap: 8px; margin-bottom: 14px;">
               <button type="button" onclick="Chow45Auth.showCustomerStep()" style="flex: 1; padding: 8px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; background: #fafafa; color: #383834; border: 1px solid #E6DEC8; cursor: pointer;">
-                🛍️ Order Food (Customer) ←
+                <svg class="chow-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> Order Food (Customer) ←
               </button>
               <button type="button" style="flex: 1; padding: 8px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 800; background: #00a205; color: #fff; border: 1px solid #00a205; cursor: default;">
-                🍳 Sell Food (Vendor) ✓
+                <svg class="chow-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="m4 8 16-4"/></svg> Sell Food (Vendor)
               </button>
             </div>
 
@@ -2794,7 +2794,7 @@
               <div class="checkout-input-group">
                 <label class="checkout-label" for="auth-vnd-store-name">Store Name</label>
                 <div class="auth-input-wrap">
-                  <span class="auth-input-icon">🏪</span>
+                  <span class="auth-input-icon"><svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/></svg></span>
                   <input type="text" id="auth-vnd-store-name" class="checkout-input auth-input" placeholder="e.g. Sagamu Special Kitchen, Chef Dave Grills" required />
                 </div>
               </div>
@@ -2803,14 +2803,14 @@
                 <label class="checkout-label">Store Type</label>
                 <div class="auth-store-type-grid">
                   <div class="auth-type-card selected" id="type-card-physical" onclick="Chow45Auth.setVendorStoreType('physical')">
-                    <span class="type-icon">🏪</span>
+                    <span class="type-icon"><svg class="chow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/></svg></span>
                     <div>
                       <strong>Physical Store</strong>
                       <small>Canteen, restaurant, or walk-in shop</small>
                     </div>
                   </div>
                   <div class="auth-type-card" id="type-card-online" onclick="Chow45Auth.setVendorStoreType('online')">
-                    <span class="type-icon">🍳</span>
+                    <span class="type-icon"><svg class="chow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="m4 8 16-4"/></svg></span>
                     <div>
                       <strong>Online Store</strong>
                       <small>Home kitchen, cloud delivery & orders</small>
@@ -2827,7 +2827,7 @@
 
                 <div class="auth-upload-dropzone" onclick="Chow45Auth.triggerPhotoSelect()">
                   <div id="auth-dropzone-empty">
-                    <div id="auth-dropzone-icon" class="auth-dropzone-icon">🏪</div>
+                    <div id="auth-dropzone-icon" class="auth-dropzone-icon"><svg class="chow-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/></svg></div>
                     <div class="auth-dropzone-title">Choose from Gallery or Take Photo</div>
                     <div id="auth-vnd-upload-hint" class="auth-dropzone-hint">Upload storefront, restaurant entrance, or kitchen photo</div>
                   </div>
@@ -2847,7 +2847,7 @@
               <div class="checkout-input-group">
                 <label class="checkout-label" for="auth-vnd-phone">Store Phone Number</label>
                 <div class="auth-input-wrap">
-                  <span class="auth-input-icon">📱</span>
+                  <span class="auth-input-icon"><svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></span>
                   <input type="tel" id="auth-vnd-phone" class="checkout-input auth-input" placeholder="e.g. 0803 123 4567" required autocomplete="tel" />
                 </div>
               </div>
@@ -2856,11 +2856,11 @@
                 <div class="auth-label-row">
                     <label class="checkout-label" for="auth-vnd-address">Store / Kitchen Location <span style="color: #e11d48;">*</span></label>
                     <button type="button" class="auth-use-location-btn" id="auth-vnd-gps-btn" onclick="Chow45Auth.useCurrentLocationForVendor()">
-                      📍 Use my current GPS location
+                      <svg class="chow-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Use my current GPS location
                     </button>
                   </div>
                   <div class="auth-input-wrap">
-                    <span class="auth-input-icon">📍</span>
+                    <span class="auth-input-icon"><svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
                     <input type="text" id="auth-vnd-address" class="checkout-input auth-input" placeholder="e.g. Near OSUTH Main Gate, Hospital Road, Sagamu" required oninput="Chow45Auth.handleAddressInput(this.value)" />
                   </div>
                   <input type="hidden" id="auth-vnd-lat" value="" />
@@ -2868,15 +2868,15 @@
 
                   <!-- Quick Campus Coordinates Presets -->
                   <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px;">
-                    <button type="button" class="vnd-addr-chip" onclick="Chow45Auth.setVendorAddressPreset('Sagamu Campus (OSUTH), Sagamu, Ogun State', 6.8400, 3.6500)" style="padding: 4px 8px; border-radius: 6px; border: 1px solid #CBD5E1; background: #F8FAFC; font-size: 0.72rem; font-weight: 600; cursor: pointer; color: #334155;">🏥 Sagamu (OSUTH)</button>
-                    <button type="button" class="vnd-addr-chip" onclick="Chow45Auth.setVendorAddressPreset('Ibogun Campus (OGITECH), Ibogun, Ogun State', 6.7210, 3.3910)" style="padding: 4px 8px; border-radius: 6px; border: 1px solid #CBD5E1; background: #F8FAFC; font-size: 0.72rem; font-weight: 600; cursor: pointer; color: #334155;">🏫 Ibogun (OGITECH)</button>
+                    <button type="button" class="vnd-addr-chip" onclick="Chow45Auth.setVendorAddressPreset('Sagamu Campus (OSUTH), Sagamu, Ogun State', 6.8400, 3.6500)" style="padding: 4px 8px; border-radius: 6px; border: 1px solid #CBD5E1; background: #F8FAFC; font-size: 0.72rem; font-weight: 600; cursor: pointer; color: #334155;"><svg class="chow-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 3px;"><path d="M18 20V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v14"/><line x1="2" x2="22" y1="20" y2="20"/><path d="M10 10h4"/><path d="M12 8v4"/></svg> Sagamu (OSUTH)</button>
+                    <button type="button" class="vnd-addr-chip" onclick="Chow45Auth.setVendorAddressPreset('Ibogun Campus (OGITECH), Ibogun, Ogun State', 6.7210, 3.3910)" style="padding: 4px 8px; border-radius: 6px; border: 1px solid #CBD5E1; background: #F8FAFC; font-size: 0.72rem; font-weight: 600; cursor: pointer; color: #334155;"><svg class="chow-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 3px;"><path d="m4 6 8-4 8 4v10l-8 4-8-4V6Z"/><path d="m18 10 4 2v6"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> Ibogun (OGITECH)</button>
 
                   </div>
 
                   <!-- Coordinates Verified Badge -->
                   <div id="auth-vnd-coords-badge" style="display: none; margin-top: 8px; padding: 6px 12px; border-radius: 8px; background: #F0FDF4; border: 1px solid #86EFAC; color: #166534; font-size: 0.75rem; font-weight: 700; align-items: center; gap: 6px;">
                     <span style="display:inline-block; width: 6px; height: 6px; border-radius: 50%; background: #22C55E;"></span>
-                    <span id="auth-vnd-coords-text">📍 GPS Coordinates Detected</span>
+                    <span id="auth-vnd-coords-text"><svg class="chow-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 3px;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>GPS Coordinates Detected</span>
                   </div>
 
                   <small class="auth-field-hint" style="margin-top: 6px; display: block;">Exact GPS coordinates are required to calculate accurate delivery fees for customers ordering from your store.</small>
@@ -2885,14 +2885,14 @@
               <div class="checkout-input-group">
                 <label class="checkout-label" for="auth-vnd-password">Store Password</label>
                 <div class="auth-input-wrap">
-                  <span class="auth-input-icon">🔒</span>
+                  <span class="auth-input-icon"><svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
                   <input type="password" id="auth-vnd-password" class="checkout-input auth-input" placeholder="••••••••" minlength="6" autocomplete="new-password" />
-                  <button type="button" class="auth-pw-toggle" onclick="Chow45Auth.togglePasswordVisibility('auth-vnd-password', this)">👁️</button>
+                  <button type="button" class="auth-pw-toggle" onclick="Chow45Auth.togglePasswordVisibility('auth-vnd-password', this)"><svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
                 </div>
               </div>
 
               <button type="submit" id="auth-vnd-btn" class="cta-primary-btn auth-submit-btn" style="margin-top: 16px;">
-                <span>Register Store & Start Selling ✓</span>
+                <span>Register Store & Start Selling</span>
               </button>
             </form>
           </div>
@@ -2903,7 +2903,7 @@
     <!-- Dedicated High-Priority Alert / Error Popup Modal -->
     <div id="auth-error-popup" class="auth-popup-backdrop" style="display: none;" onclick="Chow45Auth.onBackdropErrorPopupClick(event)">
       <div class="auth-popup-card" role="alertdialog" aria-modal="true" aria-labelledby="auth-popup-title" aria-describedby="auth-popup-message">
-        <div class="auth-popup-icon-wrap" id="auth-popup-icon">⚠️</div>
+        <div class="auth-popup-icon-wrap" id="auth-popup-icon"><svg class="chow-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
         <h3 class="auth-popup-title" id="auth-popup-title">Notice</h3>
         <p class="auth-popup-message" id="auth-popup-message">Please upload your store picture to continue.</p>
         <div class="auth-popup-actions" id="auth-popup-actions">
@@ -2916,8 +2916,8 @@
     <!-- Modal 10b: Sign Out Confirmation Popup (for top profile button) -->
     <div id="signout-confirm-modal" class="modal-backdrop" style="z-index: 280;">
       <div class="modal-sheet" style="max-width: 400px; text-align: center; border-radius: 20px; overflow: hidden; padding: 26px 22px;">
-        <div style="width: 64px; height: 64px; border-radius: 50%; background: #FEE2E2; color: #DC2626; display: inline-flex; align-items: center; justify-content: center; font-size: 30px; margin: 0 auto 14px;">
-          🚪
+        <div style="width: 64px; height: 64px; border-radius: 50%; background: #FEE2E2; color: #DC2626; display: inline-flex; align-items: center; justify-content: center; margin: 0 auto 14px;">
+          <svg class="chow-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
         </div>
         <h3 style="font-size: 1.3rem; font-weight: 800; color: #111827; margin: 0 0 6px 0;">Sign out of Chow45?</h3>
         <p style="font-size: 0.88rem; color: #64748B; margin: 0 0 18px 0; line-height: 1.45;">
@@ -2939,7 +2939,7 @@
         <!-- Buttons -->
         <div style="display: flex; flex-direction: column; gap: 10px;">
           <button type="button" id="signout-confirm-btn" onclick="Chow45Auth.signOut()" style="width: 100%; padding: 14px; background: #DC2626; color: #FFFFFF; border: none; border-radius: 14px; font-weight: 800; font-size: 0.95rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 14px rgba(220,38,38,0.25);">
-            🚪 Yes, Sign Out
+            <svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg> Yes, Sign Out
           </button>
           <button type="button" onclick="Chow45Auth.closeSignOutConfirm()" style="width: 100%; padding: 13px; background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1; border-radius: 14px; font-weight: 700; font-size: 0.92rem; cursor: pointer;">
             Cancel
@@ -2974,16 +2974,16 @@
                 </div>
                 <p id="account-display-email" class="account-contact">customer@chow45.com</p>
                 <p id="account-display-phone" class="account-contact">No phone number set</p>
-                <p id="account-display-address" class="account-contact" style="color: #64748B; font-size: 0.76rem;">📍 <span id="account-display-address-text">No delivery address set</span></p>
+                <p id="account-display-address" class="account-contact" style="color: #64748B; font-size: 0.76rem;"><svg class="chow-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 3px;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span id="account-display-address-text">No delivery address set</span></p>
               </div>
             </div>
 
             <!-- ChowRewards & Loyalty Card -->
             <div id="account-rewards-card" style="background: linear-gradient(135deg, #064E3B 0%, #059669 100%); color: #FFFFFF; border-radius: 16px; padding: 16px; margin-bottom: 14px; box-shadow: 0 6px 18px rgba(6, 78, 59, 0.22); position: relative; overflow: hidden;">
-              <div style="position: absolute; right: -10px; top: -10px; font-size: 4.5rem; opacity: 0.12; pointer-events: none; user-select: none;">🪙</div>
+              <div style="position: absolute; right: 10px; top: 10px; opacity: 0.15; pointer-events: none; user-select: none;"><svg class="chow-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div>
               <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
                 <div style="display: flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;">
-                  <span>🪙 ChowRewards</span>
+                  <span style="display: inline-flex; align-items: center; gap: 5px;"><svg class="chow-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg> ChowRewards</span>
                 </div>
                 <span id="account-rewards-tier" style="background: rgba(255,255,255,0.22); backdrop-filter: blur(4px); padding: 3px 10px; border-radius: 999px; font-weight: 800; font-size: 0.74rem; letter-spacing: 0.02em;">Campus VIP</span>
               </div>
@@ -3018,7 +3018,7 @@
             <!-- Profile Action Toggle: Edit Profile -->
             <div style="margin-bottom: 14px;">
               <button type="button" class="account-edit-toggle-btn" onclick="Chow45Auth.toggleEditProfile()" style="width: 100%; padding: 10px 14px; background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 12px; font-weight: 700; font-size: 0.85rem; color: #1E293B; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: all 0.2s;">
-                <span id="account-edit-toggle-icon">✏️</span> <span id="account-edit-toggle-label">Edit Personal Profile</span>
+                <span id="account-edit-toggle-icon"><svg class="chow-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></span> <span id="account-edit-toggle-label">Edit Personal Profile</span>
               </button>
             </div>
 
@@ -3039,7 +3039,7 @@
               <div style="margin-bottom: 14px;">
                 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
                   <label style="font-size: 0.75rem; font-weight: 700; color: #475569; text-transform: uppercase;">Default Delivery Address</label>
-                  <button type="button" onclick="Chow45Auth.captureProfileAddress()" style="background: none; border: none; font-size: 0.74rem; font-weight: 700; color: #00a205; cursor: pointer; padding: 0;">📍 Use Current Location</button>
+                  <button type="button" onclick="Chow45Auth.captureProfileAddress()" style="background: none; border: none; font-size: 0.74rem; font-weight: 700; color: #00a205; cursor: pointer; padding: 0; display: inline-flex; align-items: center; gap: 3px;"><svg class="chow-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Use Current Location</button>
                 </div>
                 <input type="text" id="account-edit-address" placeholder="e.g. OSUTH Gate 2, Sagamu" style="width: 100%; height: 40px; padding: 0 12px; border: 1.5px solid #CBD5E1; border-radius: 10px; font-size: 0.88rem; box-sizing: border-box; outline: none;" />
               </div>
@@ -3056,7 +3056,7 @@
 
             <div class="account-menu-list">
               <button class="account-menu-item" onclick="CustomerController.openOrderHistory(); document.getElementById('account-modal').classList.remove('open');">
-                <span class="item-icon">🛍️</span>
+                <span class="item-icon"><svg class="chow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
                 <div class="item-text">
                   <strong>Order History & Receipts</strong>
                   <small id="account-order-history-hint">View past orders and order status</small>
@@ -3065,7 +3065,7 @@
               </button>
 
               <button class="account-menu-item" onclick="Chow45App.openLocationModal(); document.getElementById('account-modal').classList.remove('open');">
-                <span class="item-icon">📍</span>
+                <span class="item-icon"><svg class="chow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
                 <div class="item-text">
                   <strong>Saved Delivery Locations</strong>
                   <small id="account-locations-count">Campus, Home, Work</small>
@@ -3074,7 +3074,7 @@
               </button>
 
               <button id="account-vendor-dash-btn" class="account-menu-item" style="display: none; background: #E8F6F0;" onclick="window.location.href='/vendor';">
-                <span class="item-icon">🏪</span>
+                <span class="item-icon"><svg class="chow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/></svg></span>
                 <div class="item-text">
                   <strong style="color: #00a205;">Vendor Dashboard</strong>
                   <small>Manage your food, menu & orders</small>
@@ -3095,13 +3095,13 @@
                 </div>
                 <p id="account-vnd-phone-text" class="account-contact">No phone number set</p>
                 <p id="account-vnd-email-text" class="account-contact"></p>
-                <p id="account-vnd-address-text" class="account-contact" style="color: #0F766E; font-size: 0.76rem;">📍 Near OSUTH Main Gate, Hospital Road, Sagamu</p>
+                <p id="account-vnd-address-text" class="account-contact" style="color: #0F766E; font-size: 0.76rem;"><svg class="chow-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 3px;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Near OSUTH Main Gate, Hospital Road, Sagamu</p>
               </div>
             </div>
 
             <div class="account-menu-list">
               <button class="account-menu-item" onclick="VendorController.switchSubTab('store'); document.getElementById('account-modal').classList.remove('open');">
-                <span class="item-icon">⚙️</span>
+                <span class="item-icon"><svg class="chow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
                 <div class="item-text">
                   <strong>Store Profile & Hours</strong>
                   <small>Update location, hours, name & photo</small>
@@ -3110,7 +3110,7 @@
               </button>
 
               <button class="account-menu-item" onclick="VendorController.switchSubTab('food'); document.getElementById('account-modal').classList.remove('open');">
-                <span class="item-icon">🍗</span>
+                <span class="item-icon"><svg class="chow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2v8a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V2"/><path d="M14 12v10"/><path d="M18 6H6"/><line x1="6" y1="2" x2="6" y2="12"/><path d="M6 12v10"/></svg></span>
                 <div class="item-text">
                   <strong>Manage Food & Menu</strong>
                   <small>Add, edit & restock your menu items</small>
@@ -3119,7 +3119,7 @@
               </button>
 
               <button class="account-menu-item" onclick="VendorController.switchSubTab('orders'); document.getElementById('account-modal').classList.remove('open');">
-                <span class="item-icon">📋</span>
+                <span class="item-icon"><svg class="chow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/></svg></span>
                 <div class="item-text">
                   <strong>Active Orders</strong>
                   <small>Live incoming customer orders</small>
@@ -3128,7 +3128,7 @@
               </button>
 
               <button class="account-menu-item" onclick="VendorController.switchSubTab('money'); document.getElementById('account-modal').classList.remove('open');">
-                <span class="item-icon">💰</span>
+                <span class="item-icon"><svg class="chow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/><circle cx="16" cy="14" r="2"/></svg></span>
                 <div class="item-text">
                   <strong>Earnings & Payouts</strong>
                   <small>View balance, withdraw & payout history</small>
@@ -3141,10 +3141,10 @@
           <!-- Common Sign Out & Guest Sign In -->
           <div id="account-logout-section" class="account-logout-wrap" style="margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--c-border-subtle, #f1f5f9);">
             <button id="account-signout-btn" class="account-logout-btn" onclick="Chow45Auth.signOut()" style="width: 100%; padding: 13px 18px; background: #fff1f2; border: 1.5px solid #fda4af; border-radius: 14px; color: #e11d48; font-weight: 800; font-size: 0.95rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s ease;">
-              🚪 Sign Out of Chow45
+              <svg class="chow-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg> Sign Out of Chow45
             </button>
             <button id="account-guest-signin-btn" type="button" onclick="Chow45Auth.openGuestSignIn()" style="display: none; width: 100%; padding: 13px 18px; background: #00a205; border: none; border-radius: 14px; color: #ffffff; font-weight: 800; font-size: 0.98rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 14px rgba(0,162,5,0.3); transition: all 0.2s ease;">
-              🔑 Sign In or Create Account
+              <svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg> Sign In or Create Account
             </button>
           </div>
         </div>
@@ -3158,8 +3158,8 @@
         <!-- Header (Strictly NO close button) -->
         <div class="modal-header" style="border-bottom: 1px solid #F1F5F9; padding: 24px 24px 18px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; background: #FFFFFF;">
           <div style="display: flex; align-items: center; gap: 10px;">
-            <div style="width: 42px; height: 42px; border-radius: 12px; background: #E8F6F0; color: #00a205; display: flex; align-items: center; justify-content: center; font-size: 1.3rem;">
-              🔐
+            <div style="width: 42px; height: 42px; border-radius: 12px; background: #E8F6F0; color: #00a205; display: flex; align-items: center; justify-content: center;">
+              <svg class="chow-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00a205" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             </div>
             <h2 id="vnd-setup-title" style="margin: 0; font-size: 1.25rem; font-weight: 800; color: #0F172A; font-family: var(--font-display, inherit); letter-spacing: -0.02em;">
               Secure your vendor account
@@ -3195,7 +3195,7 @@
                   onclick="Chow45Auth.toggleSetupPasswordVisibility('vnd-setup-password', this)"
                   aria-label="Toggle password visibility"
                   style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 1.15rem; color: #64748B; padding: 6px;"
-                >👁️</button>
+                ><svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
               </div>
             </div>
 
@@ -3222,7 +3222,7 @@
                   onclick="Chow45Auth.toggleSetupPasswordVisibility('vnd-setup-password-confirm', this)"
                   aria-label="Toggle confirm password visibility"
                   style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 1.15rem; color: #64748B; padding: 6px;"
-                >👁️</button>
+                ><svg class="chow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
               </div>
             </div>
 
@@ -3249,8 +3249,8 @@
         <!-- Header -->
         <div class="modal-header" style="border-bottom: 1px solid #F1F5F9; padding: 22px 24px 16px; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; background: #FFFFFF;">
           <div style="display: flex; align-items: center; gap: 10px;">
-            <div style="width: 42px; height: 42px; border-radius: 12px; background: #E8F6F0; color: #00a205; display: flex; align-items: center; justify-content: center; font-size: 1.3rem;">
-              📍
+            <div style="width: 42px; height: 42px; border-radius: 12px; background: #E8F6F0; color: #00a205; display: flex; align-items: center; justify-content: center;">
+              <svg class="chow-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00a205" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
             </div>
             <div>
               <h2 id="vnd-address-modal-title" style="margin: 0; font-size: 1.25rem; font-weight: 800; color: #0F172A; font-family: var(--font-display, inherit); letter-spacing: -0.02em;">
@@ -3275,7 +3275,7 @@
               onclick="VendorController.useLiveLocationForAddressModal()"
               style="width: 100%; padding: 12px 14px; background: #F0FDF4; border: 1.5px solid #86EFAC; border-radius: 12px; color: #166534; font-weight: 700; font-size: 0.88rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s;"
             >
-              <span>📍 Use My Current GPS Location</span>
+              <span><svg class="chow-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Use My Current GPS Location</span>
             </button>
           </div>
 
@@ -3284,8 +3284,8 @@
             Quick Campus Locations
           </label>
           <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px;">
-            <button type="button" class="vnd-addr-chip" onclick="VendorController.setModalAddressPreset('Sagamu Campus (OSUTH), Sagamu, Ogun State', 6.8400, 3.6500)" style="padding: 6px 10px; border-radius: 8px; border: 1px solid #CBD5E1; background: #F8FAFC; font-size: 0.78rem; font-weight: 600; cursor: pointer;">🏥 Sagamu (OSUTH)</button>
-            <button type="button" class="vnd-addr-chip" onclick="VendorController.setModalAddressPreset('Ibogun Campus (OGITECH), Ibogun, Ogun State', 6.7210, 3.3910)" style="padding: 6px 10px; border-radius: 8px; border: 1px solid #CBD5E1; background: #F8FAFC; font-size: 0.78rem; font-weight: 600; cursor: pointer;">🏫 Ibogun (OGITECH)</button>
+            <button type="button" class="vnd-addr-chip" onclick="VendorController.setModalAddressPreset('Sagamu Campus (OSUTH), Sagamu, Ogun State', 6.8400, 3.6500)" style="padding: 6px 10px; border-radius: 8px; border: 1px solid #CBD5E1; background: #F8FAFC; font-size: 0.78rem; font-weight: 600; cursor: pointer;"><svg class="chow-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 3px;"><path d="M18 20V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v14"/><line x1="2" x2="22" y1="20" y2="20"/><path d="M10 10h4"/><path d="M12 8v4"/></svg> Sagamu (OSUTH)</button>
+            <button type="button" class="vnd-addr-chip" onclick="VendorController.setModalAddressPreset('Ibogun Campus (OGITECH), Ibogun, Ogun State', 6.7210, 3.3910)" style="padding: 6px 10px; border-radius: 8px; border: 1px solid #CBD5E1; background: #F8FAFC; font-size: 0.78rem; font-weight: 600; cursor: pointer;"><svg class="chow-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 3px;"><path d="m4 6 8-4 8 4v10l-8 4-8-4V6Z"/><path d="m18 10 4 2v6"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> Ibogun (OGITECH)</button>
 
           </div>
 
@@ -3308,7 +3308,7 @@
               <input type="hidden" id="vnd-modal-lng-input" value="" />
               <div id="vnd-modal-coords-badge" style="display: none; margin-top: 8px; padding: 6px 12px; border-radius: 8px; background: #F0FDF4; border: 1px solid #86EFAC; color: #166534; font-size: 0.76rem; font-weight: 700; align-items: center; gap: 6px;">
                 <span style="display:inline-block; width: 6px; height: 6px; border-radius: 50%; background: #22C55E;"></span>
-                <span id="vnd-modal-coords-text">📍 GPS Coordinates Detected</span>
+                <span id="vnd-modal-coords-text"><svg class="chow-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 3px;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>GPS Coordinates Detected</span>
               </div>
             </div>
 
@@ -3321,7 +3321,7 @@
               id="vnd-modal-address-submit-btn"
               style="width: 100%; height: 48px; background: #00a205; color: #ffffff; border: none; border-radius: 14px; font-weight: 800; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 14px rgba(0,162,5,0.3); transition: all 0.2s ease;"
             >
-              <span>Save Kitchen Location & Coordinates ✓</span>
+              <span>Save Kitchen Location & Coordinates</span>
             </button>
           </form>
         </div>

@@ -793,8 +793,8 @@ const VendorController = {
     const hours = document.getElementById('vendor-store-hours');
     if (hours) {
       hours.innerText = isReal && store.openingTime
-        ? `🕐 ${store.openingTime} – ${store.closingTime || '9:00 PM'}`
-        : '🕐 No opening hours set yet';
+        ? `${store.openingTime} – ${store.closingTime || '9:00 PM'}`
+        : 'No opening hours set yet';
     }
 
     const toggle = document.getElementById('vendor-open-toggle');
@@ -1101,7 +1101,7 @@ const VendorController = {
               <div style="font-size: 0.78rem; opacity: 0.8; margin-top: 4px;">Withdrawable to your verified Nigerian bank account</div>
             </div>
             <button type="button" onclick="VendorController.openWithdrawModal()" style="background: #10B981; color: white; border: none; padding: 11px 22px; border-radius: 12px; font-weight: 800; font-size: 0.9rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.2); transition: transform 0.15s ease;">
-              <span>Withdraw Funds 💳</span>
+              <span>Withdraw Funds</span>
             </button>
           </div>
 

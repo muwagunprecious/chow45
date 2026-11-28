@@ -393,7 +393,7 @@ const Chow45App = {
     sagamu: {
       name: 'Sagamu Campus',
       tag: 'Verified Kitchens',
-      badge: '🏥 Sagamu Campus',
+      badge: 'Sagamu Campus',
       centerLat: 6.8400,
       centerLng: 3.6500,
       placeholder: 'e.g. Clinical Hostel, OSUTH Gate, Room 14',
@@ -420,7 +420,7 @@ const Chow45App = {
     ibogun: {
       name: 'Ibogun Campus',
       tag: 'OGITECH / Ibogun',
-      badge: '🏫 Ibogun Campus',
+      badge: 'Ibogun Campus',
       centerLat: 6.7200,
       centerLng: 3.3900,
       placeholder: 'e.g. OGITECH Main Gate, Student Village, Room 3',
@@ -595,13 +595,13 @@ const Chow45App = {
 
     if (!navigator.geolocation) {
       if (err) {
-        err.innerHTML = '📡 Geolocation is not supported by your browser. Please type your hostel or address below.';
+        err.innerHTML = 'Geolocation is not supported by your browser. Please type your hostel or address below.';
         err.style.display = 'block';
       }
       return;
     }
 
-    const originalText = '📍 Detect My Street via Google Maps';
+    const originalText = 'Detect My Street via Google Maps';
     if (btn) {
       btn.innerHTML = '⏳ Getting your GPS coordinates...';
       btn.disabled = true;
@@ -666,9 +666,9 @@ const Chow45App = {
       }
       let msg = 'Could not access your location. Please enter your address or tap a campus spot above.';
       if (geoErr && geoErr.code === 1) {
-        msg = '🔒 Location permission was denied by your browser. Please allow location permissions in your browser address bar, or type your hostel name below.';
+        msg = 'Location permission was denied by your browser. Please allow location permissions in your browser address bar, or type your hostel name below.';
       } else if (geoErr && geoErr.code === 2) {
-        msg = '📡 GPS signal unavailable on your device. Please enter your hostel or room address below.';
+        msg = 'GPS signal unavailable on your device. Please enter your hostel or room address below.';
       } else if (geoErr && geoErr.code === 3) {
         msg = '⏱️ Location detection timed out. Please type your hostel address or tap a campus spot below.';
       }
@@ -945,7 +945,7 @@ const Chow45App = {
       return;
     }
 
-    const campusPrefix = campus === 'ibogun' ? '🏫 Ibogun' : '🏥 Sagamu';
+    const campusPrefix = campus === 'ibogun' ? 'Ibogun' : 'Sagamu';
     let addr = (loc && (loc.address || loc.name)) ? (loc.address || loc.name.split(',')[0]) : '';
     if (addr.includes('OOU Main Campus') || addr === 'oou-main') {
       addr = '';
