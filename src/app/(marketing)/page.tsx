@@ -36,7 +36,7 @@ const DISHES = [
     tag: "CAMPUS CLASSIC",
     title: "Jollof Rice & Turkey",
     price: "₦1,800",
-    image: "/marketing/dish_jollof_hd.png",
+    image: "/marketing/dish_jollof_crisp.jpg",
     cardBg: "#FEF08A",
     borderColor: "#FDE047",
     badgeBg: "#FEF9C3",
@@ -47,7 +47,7 @@ const DISHES = [
     tag: "LOCAL FAVORITE",
     title: "Egusi & Semovita",
     price: "₦1,400",
-    image: "/marketing/dish_egusi_hd.png",
+    image: "/marketing/dish_egusi_crisp.jpg",
     cardBg: "#DCFCE7",
     borderColor: "#86EFAC",
     badgeBg: "#F0FDF4",
@@ -58,7 +58,7 @@ const DISHES = [
     tag: "HOT & SPICY",
     title: "Ofada rice & Sauce",
     price: "₦1,500",
-    image: "/marketing/dish_ofada_hd.png",
+    image: "/marketing/dish_ofada_crisp.jpg",
     cardBg: "#F3E8FF",
     borderColor: "#D8B4FE",
     badgeBg: "#FAF5FF",
@@ -69,7 +69,7 @@ const DISHES = [
     tag: "AFTER-CLASS FUEL",
     title: "Fried Rice & Chicken",
     price: "₦1,900",
-    image: "/marketing/dish_fried_rice_hd.png",
+    image: "/marketing/dish_fried_rice_crisp.jpg",
     cardBg: "#FFEDD5",
     borderColor: "#FDBA74",
     badgeBg: "#FFF7ED",
@@ -618,15 +618,24 @@ export default function MarketingPage() {
               </div>
             </div>
 
-            {/* Right Column: Hero Graphic Matching Mockup Exactly */}
+            {/* Right Column: Hero Food Showcase Image */}
             <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <div className="relative w-full max-w-[440px] group">
-                <div className="relative rounded-[28px] overflow-hidden shadow-2xl transition duration-500 hover:scale-[1.01]">
+              <div className="relative w-full max-w-[460px] group">
+                <div className="relative rounded-[28px] overflow-hidden shadow-2xl transition duration-500 hover:scale-[1.01] border border-neutral-200/80 bg-neutral-100">
                   <img
-                    src="/marketing/hero_graphic_hd.png"
-                    alt="Delicious Campus Meals on Chow45"
+                    src="/marketing/hero_food_showcase.jpg"
+                    alt="Delicious Nigerian Campus Food Feast on Chow45"
                     className="w-full h-auto object-cover rounded-[28px]"
                   />
+                  {/* Floating Badges */}
+                  <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-full shadow-lg border border-white/60 flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#00a205] animate-pulse"></span>
+                    <span className="text-[12px] font-extrabold text-[#111827]">Fast Campus Dispatch</span>
+                  </div>
+                  <div className="absolute bottom-4 right-4 bg-black/85 backdrop-blur-md px-3.5 py-1.5 rounded-full shadow-lg border border-white/10 flex items-center gap-1.5">
+                    <span className="text-amber-400 text-xs">⭐</span>
+                    <span className="text-[12px] font-bold text-white">4.9 • Top Rated Meals</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -845,9 +854,9 @@ export default function MarketingPage() {
               <div className="lg:col-span-6 relative">
                 <div className="rounded-2xl overflow-hidden shadow-lg border border-[#CBDBC9] bg-white">
                   <img
-                    src="/marketing/culture_soups_hd.png"
+                    src="/marketing/culture_soups_crisp.jpg"
                     alt="Authentic Nigerian Soups and Swallow on Chow45"
-                    className="w-full h-auto object-cover"
+                    className="w-full h-auto object-cover rounded-2xl"
                   />
                 </div>
                 <div className="inline-flex items-center gap-2 mt-4 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-[#CBDBC9] text-xs font-semibold text-[#166534] shadow-sm">
