@@ -229,12 +229,12 @@ function haversineDistanceMeters(a, b) {
 }
 
 /**
- * Human readable distance: "850 m (straight-line)" / "1.50 km (straight-line)".
+ * Human readable distance: "850 m" / "1.50 km".
  */
 function formatDistanceMeters(meters) {
   const m = Math.max(0, Math.round(meters || 0));
-  if (m < 1000) return `${m} m (straight-line)`;
-  return `${(m / 1000).toFixed(2)} km (straight-line)`;
+  if (m < 1000) return `${m} m`;
+  return `${(m / 1000).toFixed(2)} km`;
 }
 
 /**

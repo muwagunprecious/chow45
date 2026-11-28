@@ -117,15 +117,15 @@ export function validateCoordinates(
 }
 
 /**
- * Formats distance into a human-readable straight-line label.
- * e.g., "1.50 km (straight-line)" or "850 m (straight-line)".
+ * Formats distance into a human-readable label.
+ * e.g., "1.50 km" or "850 m".
  */
 export function formatDistanceLabel(distanceMeters: number): string {
   const m = Math.max(0, distanceMeters);
   if (m < 1000) {
-    return `${Math.round(m)} m (straight-line)`;
+    return `${Math.round(m)} m`;
   }
-  return `${(m / 1000).toFixed(2)} km (straight-line)`;
+  return `${(m / 1000).toFixed(2)} km`;
 }
 
 export interface PricingSnapshot {

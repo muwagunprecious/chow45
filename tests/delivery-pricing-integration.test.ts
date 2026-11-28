@@ -54,7 +54,7 @@ describe("Authoritative Delivery Pricing Integration Tests (Live HTTP)", () => {
     const data = await res.json();
 
     assert.ok(data.distanceMeters > 1000 && data.distanceMeters < 1100, `Expected ~1046m, got ${data.distanceMeters}`);
-    assert.ok(data.distanceLabel.includes("straight-line"), `Expected label with straight-line, got ${data.distanceLabel}`);
+    assert.match(data.distanceLabel, /km|m/, `Expected label with distance unit, got ${data.distanceLabel}`);
     assert.equal(data.deliveryFee, Math.max(200, Math.ceil((data.distanceMeters / 1000) * 200)));
     assert.equal(data.serviceFee, 400);
   });

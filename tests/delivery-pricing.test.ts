@@ -142,10 +142,10 @@ describe("Coordinate Validation and Formatting Helpers", () => {
     assert.equal(validateCoordinates(6.84, 185), null); // lng > 180
   });
 
-  test("formatDistanceLabel outputs straight-line label correctly", () => {
-    assert.equal(formatDistanceLabel(850), "850 m (straight-line)");
-    assert.equal(formatDistanceLabel(1500), "1.50 km (straight-line)");
-    assert.equal(formatDistanceLabel(2750), "2.75 km (straight-line)");
-    assert.equal(formatDistanceLabel(10000), "10.00 km (straight-line)");
+  test("formatDistanceLabel outputs distance label correctly", () => {
+    assert.equal(formatDistanceLabel(850), "850 m");
+    assert.equal(formatDistanceLabel(1500), "1.50 km");
+    assert.equal(formatDistanceLabel(2750), "2.75 km");
+    assert.equal(formatDistanceLabel(10000), "10.00 km");
   });
 });

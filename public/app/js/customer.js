@@ -1454,7 +1454,7 @@ const CustomerController = {
     row.innerHTML = `
       <div class="dq-block">
         <span class="dq-icon">🚴</span>
-        <div><strong>Calculating live delivery…</strong><span>Using straight-line GPS distance</span></div>
+        <div><strong>Calculating live delivery…</strong><span>Using GPS distance</span></div>
       </div>`;
 
     let quote = null;

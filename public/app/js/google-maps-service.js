@@ -1058,7 +1058,7 @@ class GoogleMapsService {
         const dist = server.distanceMeters ?? haversineDist;
         const dur = server.durationSeconds ?? durationSeconds;
         const srvFee = server.deliveryFee ?? Math.max(200, Math.ceil((dist / 1000) * 200));
-        const distLabel = server.distanceLabel || (typeof formatDistanceMeters === 'function' ? formatDistanceMeters(dist) : `${(dist / 1000).toFixed(2)} km (straight-line)`);
+        const distLabel = server.distanceLabel || (typeof formatDistanceMeters === 'function' ? formatDistanceMeters(dist) : `${(dist / 1000).toFixed(2)} km`);
         const feeLabel = server.deliveryFeeLabel || (typeof formatNaira === 'function' ? formatNaira(srvFee) : `₦${srvFee.toLocaleString()}`);
 
         return {
@@ -1093,7 +1093,7 @@ class GoogleMapsService {
 
     const distLabel = typeof formatDistanceMeters === 'function'
       ? formatDistanceMeters(haversineDist)
-      : `${(haversineDist / 1000).toFixed(2)} km (straight-line)`;
+      : `${(haversineDist / 1000).toFixed(2)} km`;
 
     return {
       distanceMeters: Math.round(haversineDist),

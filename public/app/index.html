@@ -406,7 +406,7 @@
               <div>
                 <h4 style="font-size: 0.75rem; font-weight: 800; color: #0F172A; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 12px 0;">Pricing & Coverage</h4>
                 <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 0.84rem; color: #475569;">
-                  <li><span>₦200 per km straight-line</span></li>
+                  <li><span>₦400 per km</span></li>
                   <li><span>₦200 minimum delivery fee</span></li>
                   <li><span>Sagamu (OSUTH & College)</span></li>
                   <li><span>Ibogun Campus & Remo</span></li>
@@ -1501,7 +1501,7 @@
               </div>
               <div class="price-row" id="cart-distance-row">
                 <span>Delivery distance</span>
-                <span id="cart-distance-val">0.00 km (straight-line)</span>
+                <span id="cart-distance-val">0.00 km</span>
               </div>
               <div class="price-row">
                 <span>Delivery fee</span>
@@ -1548,15 +1548,13 @@
 
             <div class="checkout-input-group">
               <label class="checkout-label">Payment Method</label>
-              <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: #F0FDF4; border: 1.5px solid #86EFAC; border-radius: 14px;">
-                <div style="display: flex; align-items: center; gap: 10px;">
-                  <span style="font-size: 1.3rem;">💳</span>
-                  <div>
-                    <div style="font-size: 0.88rem; font-weight: 800; color: #166534;">Paystack Secure Checkout</div>
-                    <div style="font-size: 0.74rem; font-weight: 600; color: #15803D;">Debit Card • Bank Transfer • USSD • Apple Pay</div>
-                  </div>
+              <div style="display: flex; align-items: center; justify-content: center; padding: 14px 18px; background: #FFFFFF; border: 1.5px solid #E2E8F0; border-radius: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
+                <div style="display: inline-flex; align-items: center; gap: 9px;">
+                  <svg width="24" height="24" viewBox="0 0 612 602" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: block; flex-shrink: 0;">
+                    <path fill="#0BA4DB" d="M548.416 0H31.792C14.306 0 0 14.333 0 31.852v57.333c0 17.519 14.306 31.852 31.792 31.852h515.034c17.486 0 31.792-14.333 31.792-31.852V31.852C580.208 14.333 565.901 0 548.416 0zM548.416 320.111H31.792C14.306 320.111 0 334.444 0 351.963v57.333c0 17.519 14.306 31.852 31.792 31.852h515.034c17.486 0 31.792-14.333 31.792-31.852v-57.333c1.59-17.519-12.717-31.852-30.202-31.852zM322.691 480.963H31.792C14.306 480.963 0 495.296 0 512.815v57.333C0 587.667 14.306 602 31.792 602h290.899c17.486 0 31.792-14.333 31.792-31.852v-57.333c0-17.519-14.306-31.852-31.792-31.852zM580.208 160.852H31.792C14.306 160.852 0 175.185 0 192.703v57.334c0 17.518 14.306 31.852 31.792 31.852h548.416c17.486 0 31.792-14.334 31.792-31.852v-57.334c0-17.518-14.306-31.851-31.792-31.851z"/>
+                  </svg>
+                  <span style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 1.35rem; font-weight: 800; color: #011B33; letter-spacing: -0.04em; line-height: 1;">paystack</span>
                 </div>
-                <span style="font-size: 0.72rem; font-weight: 800; background: #DCFCE7; color: #166534; padding: 3px 8px; border-radius: 999px; border: 1px solid #86EFAC;">Active ✓</span>
               </div>
               <input type="hidden" id="checkout-payment-method" value="Card (Paystack)" />
             </div>
