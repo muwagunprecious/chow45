@@ -365,7 +365,7 @@ export default function RiderDashboardPage() {
           const hasNew = data.offers.some((o: any) => !prevOfferIdsRef.current.has(o.id));
           if (hasNew) {
             playDispatchChime();
-            showToast(`🔔 NEW DELIVERY OFFER: ${data.offers[0].storeName} — ₦${data.offers[0].deliveryFee?.toLocaleString()}`);
+            showToast(`NEW DELIVERY OFFER: ${data.offers[0].storeName} — ₦${data.offers[0].deliveryFee?.toLocaleString()}`);
           }
         }
         prevOfferIdsRef.current = new Set(data.offers.map((o: any) => o.id));
@@ -463,10 +463,10 @@ export default function RiderDashboardPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || 'Failed to update online state');
       setRider((prev: any) => ({ ...prev, isOnline: targetStatus }));
-      showToast(targetStatus ? '🟢 You are now ONLINE & ready for orders!' : '⚪ You are now OFFLINE');
+      showToast(targetStatus ? 'You are now ONLINE & ready for orders!' : 'You are now OFFLINE');
       if (targetStatus) loadOffers();
     } catch (err: any) {
-      showToast(`⚠️ ${err.message}`);
+      showToast(err.message);
     } finally {
       setActionLoading(false);
     }
@@ -482,12 +482,12 @@ export default function RiderDashboardPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Could not accept offer');
 
-      showToast('🎉 Mission Accepted! Proceed to restaurant.');
+      showToast('Mission Accepted! Proceed to restaurant.');
       setActiveMission(data.delivery);
       setActiveTab('mission');
       setOffers((prev) => prev.filter((o) => o.id !== orderId));
     } catch (err: any) {
-      showToast(`⚠️ ${err.message}`);
+      showToast(err.message);
       loadOffers(); // refresh radar
     } finally {
       setActionLoading(false);
@@ -520,7 +520,7 @@ export default function RiderDashboardPage() {
       setActiveMission((prev: any) => ({ ...prev, status: nextStatus }));
       showToast(`Status updated: ${nextStatus.replace(/_/g, ' ')}`);
     } catch (err: any) {
-      showToast(`⚠️ ${err.message}`);
+      showToast(err.message);
     } finally {
       setActionLoading(false);
     }
@@ -583,7 +583,7 @@ export default function RiderDashboardPage() {
 
       setShowWithdrawModal(false);
       setWithdrawAmount('');
-      showToast(`💸 ₦${amount.toLocaleString()} payout requested and pending clearance.`);
+      showToast(`₦${amount.toLocaleString()} payout requested and pending clearance.`);
       loadWalletDetails();
       loadRiderState();
     } catch (err: any) {
@@ -619,7 +619,7 @@ export default function RiderDashboardPage() {
       setShowBankModal(false);
       setNewAccNumber('');
       setNewAccName('');
-      showToast('🏦 Payout bank account saved.');
+      showToast('Payout bank account saved.');
       loadWalletDetails();
     } catch (err: any) {
       setBankFormError(err.message);
@@ -664,8 +664,8 @@ export default function RiderDashboardPage() {
       {completionReward && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-[#ffffff] w-full max-w-sm rounded-3xl p-6 text-center shadow-2xl border border-[#00a205]/15 animate-scale-up">
-            <div className="w-16 h-16 rounded-3xl bg-green-100 text-green-700 flex items-center justify-center text-3xl mx-auto mb-3 border border-green-200">
-              🎉
+            <div className="w-16 h-16 rounded-3xl bg-green-100 text-green-700 flex items-center justify-center mx-auto mb-3 border border-green-200">
+              <svg className="w-8 h-8 text-[#00a205]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             </div>
             <span className="text-[10px] font-extrabold uppercase tracking-widest text-green-700 bg-green-100 px-3 py-1 rounded-full border border-green-200">
               Mission Completed
@@ -683,7 +683,7 @@ export default function RiderDashboardPage() {
               }}
               className="w-full py-3.5 rounded-full bg-[#00a205] text-white text-xs font-extrabold shadow-lg shadow-[#00a205]/20 hover:bg-[#008704] transition-all"
             >
-              Back to Radar Radar 🚀
+              Back to Radar
             </button>
           </div>
         </div>
@@ -737,7 +737,7 @@ export default function RiderDashboardPage() {
             <div className="bg-[#ffffff] rounded-2xl p-4 border border-[#00a205]/10 shadow-sm flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-[#00a205]/10 flex items-center justify-center text-xl">
-                  {rider?.vehicle?.includes('Bike') ? '🚲' : '🛵'}
+                  <svg className="w-5 h-5 text-[#00a205]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg>
                 </div>
                 <div>
                   <h3 className="font-extrabold text-sm text-[#00a205]">
@@ -761,7 +761,7 @@ export default function RiderDashboardPage() {
             <div className="bg-[#00a205] text-white rounded-3xl p-5 shadow-lg relative overflow-hidden">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-extrabold uppercase tracking-widest bg-white/20 px-3 py-1 rounded-full flex items-center gap-1.5">
-                  <span>💰</span> <span>Rider Wallet</span>
+                  <span>Rider Wallet</span>
                 </span>
                 <button
                   onClick={() => setActiveTab('wallet')}
@@ -786,7 +786,7 @@ export default function RiderDashboardPage() {
                   disabled={wallet.available < 1000}
                   className="px-4 py-2 rounded-xl bg-white hover:bg-neutral-100 disabled:opacity-50 text-[#00a205] font-black text-xs shadow-md transition-all flex items-center gap-1"
                 >
-                  <span>Withdraw 🏦</span>
+                  <span>Withdraw</span>
                 </button>
               </div>
 
@@ -824,8 +824,8 @@ export default function RiderDashboardPage() {
             {/* Radar Offers List */}
             {!rider?.isOnline ? (
               <div className="bg-[#ffffff] rounded-3xl p-8 border border-[#00a205]/10 text-center my-6">
-                <div className="w-14 h-14 rounded-2xl bg-neutral-100 flex items-center justify-center text-3xl mx-auto mb-3">
-                  💤
+                <div className="w-14 h-14 rounded-2xl bg-neutral-100 flex items-center justify-center text-neutral-400 mx-auto mb-3">
+                  <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
                 </div>
                 <h3 className="text-base font-bold text-[#000000] mb-1">
                   Ready to Start Earning?
@@ -837,13 +837,13 @@ export default function RiderDashboardPage() {
                   onClick={handleToggleOnline}
                   className="px-6 py-2.5 rounded-full bg-[#00a205] text-white font-bold text-xs shadow-md shadow-[#00a205]/20"
                 >
-                  Go Online Now 🟢
+                  Go Online Now
                 </button>
               </div>
             ) : offers.length === 0 ? (
               <div className="bg-[#ffffff] rounded-3xl p-8 border border-[#00a205]/10 text-center my-6">
-                <div className="w-12 h-12 rounded-full bg-[#00a205]/10 flex items-center justify-center text-2xl mx-auto mb-3 animate-pulse">
-                  📡
+                <div className="w-12 h-12 rounded-full bg-[#00a205]/10 flex items-center justify-center text-[#00a205] mx-auto mb-3 animate-pulse">
+                  <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>
                 </div>
                 <h3 className="text-sm font-extrabold text-[#00a205] mb-1">
                   Listening for Orders...
@@ -879,23 +879,23 @@ export default function RiderDashboardPage() {
                         {/* Step 1: Vendor Pickup */}
                         <div className="mt-2 p-2 rounded-xl bg-neutral-50 border border-neutral-200/70 text-xs">
                           <span className="text-[10px] font-extrabold text-neutral-500 uppercase tracking-wider block mb-0.5">
-                            🏪 Pickup from Vendor:
+                            Pickup from Vendor:
                           </span>
                           <p className="text-xs font-bold text-neutral-900 flex items-start gap-1">
-                            <span>📍</span> <span>{offer.storeAddress}</span>
+                            <span className="flex items-center gap-1.5"><svg className="w-3.5 h-3.5 text-[#00a205] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>{offer.storeAddress}</span></span>
                           </p>
                         </div>
 
                         {/* Step 2: Customer / Guest Details */}
                         <div className="mt-1.5 p-2 rounded-xl bg-[#00a205]/5 border border-[#00a205]/20 text-xs">
                           <div className="flex items-center justify-between text-[10px] font-extrabold text-[#00a205] uppercase tracking-wider mb-0.5">
-                            <span>🎯 Drop-off to Customer:</span>
+                            <span>Drop-off to Customer:</span>
                             {offer.customerName && (
                               <span className="text-neutral-800 font-black">{offer.customerName}</span>
                             )}
                           </div>
                           <p className="text-xs font-bold text-neutral-900 flex items-start gap-1">
-                            <span>🛵</span> <span>{offer.deliveryAddress}</span>
+                            <span className="flex items-center gap-1.5"><svg className="w-3.5 h-3.5 text-[#00a205] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><polygon points="12 8 8 12 12 16 12 8"/></svg><span>{offer.deliveryAddress}</span></span>
                           </p>
                           {offer.deliveryNotes && (
                             <p className="text-[11px] text-amber-800 font-medium mt-1 bg-amber-50 p-1.5 rounded-lg border border-amber-200/60">
@@ -942,8 +942,8 @@ export default function RiderDashboardPage() {
           <div className="space-y-4">
             {!activeMission ? (
               <div className="bg-[#ffffff] rounded-3xl p-8 border border-[#00a205]/10 text-center my-6">
-                <div className="w-14 h-14 rounded-2xl bg-neutral-100 flex items-center justify-center text-3xl mx-auto mb-3">
-                  📦
+                <div className="w-14 h-14 rounded-2xl bg-neutral-100 flex items-center justify-center text-neutral-400 mx-auto mb-3">
+                  <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg>
                 </div>
                 <h3 className="text-base font-bold text-[#000000] mb-1">
                   No Active Mission
@@ -990,7 +990,7 @@ export default function RiderDashboardPage() {
                         href={`tel:${activeMission.vendor.ownerPhone}`}
                         className="px-3 py-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-white text-xs font-bold flex items-center gap-1.5 transition-colors"
                       >
-                        <span>📞</span> <span>Call {activeMission.vendor.ownerPhone}</span>
+                        <span className="flex items-center justify-center gap-1.5"><svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call {activeMission.vendor.ownerPhone}</span></span>
                       </a>
                     </div>
                   )}
@@ -1000,7 +1000,7 @@ export default function RiderDashboardPage() {
                 <div className="bg-[#ffffff] rounded-2xl p-4 border border-[#00a205]/15 shadow-sm space-y-2">
                   <div className="flex items-center justify-between">
                     <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#00a205] flex items-center gap-1.5">
-                      <span>🗺️</span> <span>Live Navigation & GPS Route</span>
+                      <span className="flex items-center justify-center gap-1.5"><svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg><span>Live Navigation & GPS Route</span></span>
                     </h4>
                     {gpsAccuracy && (
                       <span className="text-[10px] font-bold text-neutral-500 bg-neutral-100 px-2 py-0.5 rounded-full">
@@ -1055,7 +1055,7 @@ export default function RiderDashboardPage() {
                 <div className="bg-[#ffffff] rounded-2xl p-4 border-2 border-emerald-500/20 shadow-sm space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-black uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
-                      🏪 Step 1: Food Pickup Point
+                      Step 1: Food Pickup Point
                     </span>
                     <span className="text-xs font-bold text-neutral-400">Restaurant</span>
                   </div>
@@ -1065,7 +1065,7 @@ export default function RiderDashboardPage() {
                       {activeMission.storeName}
                     </h3>
                     <p className="text-xs font-bold text-emerald-800 mt-1 flex items-start gap-1.5 bg-emerald-50/60 p-2 rounded-xl border border-emerald-100">
-                      <span className="text-sm">📍</span>
+                      <svg className="w-3.5 h-3.5 text-[#00a205] inline-block mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
                       <span>{activeMission.vendor?.address || activeMission.storeAddress || 'Campus Cafeteria, Sagamu'}</span>
                     </p>
                   </div>
@@ -1076,7 +1076,7 @@ export default function RiderDashboardPage() {
                         href={`tel:${activeMission.vendor.ownerPhone}`}
                         className="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-colors"
                       >
-                        <span>📞</span> <span>Call Kitchen ({activeMission.vendor.ownerPhone})</span>
+                        <span className="flex items-center justify-center gap-1.5"><svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call Kitchen ({activeMission.vendor.ownerPhone})</span></span>
                       </a>
                     ) : (
                       <span className="text-xs text-neutral-400 font-medium">Direct Kitchen Pickup</span>
@@ -1087,7 +1087,7 @@ export default function RiderDashboardPage() {
                       rel="noopener noreferrer"
                       className="py-2 px-3 rounded-xl border border-neutral-200 hover:bg-neutral-50 text-neutral-700 font-bold text-xs flex items-center gap-1 transition-colors"
                     >
-                      <span>🗺️</span> <span>Directions ↗</span>
+                      <span className="flex items-center justify-center gap-1.5"><svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg><span>Directions ↗</span></span>
                     </a>
                   </div>
                 </div>
@@ -1096,7 +1096,7 @@ export default function RiderDashboardPage() {
                 <div className="bg-[#ffffff] rounded-2xl p-4 border-2 border-[#00a205]/20 shadow-sm space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-black uppercase tracking-wider text-[#00a205] bg-[#00a205]/10 px-2.5 py-1 rounded-full border border-[#00a205]/20">
-                      🎯 Step 2: Guest / Customer Drop-Off
+                      Step 2: Customer Drop-Off
                     </span>
                     <span className="text-xs font-bold text-neutral-400">Destination</span>
                   </div>
@@ -1112,13 +1112,13 @@ export default function RiderDashboardPage() {
                     </div>
 
                     <p className="text-xs font-bold text-[#00a205] mt-1 flex items-start gap-1.5 bg-[#00a205]/5 p-2 rounded-xl border border-[#00a205]/15">
-                      <span className="text-sm">📍</span>
+                      <svg className="w-3.5 h-3.5 text-[#00a205] inline-block mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
                       <span>{activeMission.deliveryAddress}</span>
                     </p>
 
                     {activeMission.deliveryNotes && (
                       <p className="text-xs text-amber-800 font-medium mt-1.5 bg-amber-50 p-2 rounded-xl border border-amber-200">
-                        💬 <strong>Delivery Instructions:</strong> {activeMission.deliveryNotes}
+                        <strong>Delivery Instructions:</strong> {activeMission.deliveryNotes}
                       </p>
                     )}
                   </div>
@@ -1129,7 +1129,7 @@ export default function RiderDashboardPage() {
                         href={`tel:${activeMission.customerPhone}`}
                         className="flex-1 py-2 px-3 rounded-xl bg-[#00a205] hover:bg-[#008704] text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-colors"
                       >
-                        <span>📞</span> <span>Call {activeMission.customerName} ({activeMission.customerPhone})</span>
+                        <span className="flex items-center justify-center gap-1.5"><svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call {activeMission.customerName} ({activeMission.customerPhone})</span></span>
                       </a>
                     ) : (
                       <span className="text-xs text-neutral-400 font-medium">Customer Hand-off</span>
@@ -1140,7 +1140,7 @@ export default function RiderDashboardPage() {
                       rel="noopener noreferrer"
                       className="py-2 px-3 rounded-xl border border-neutral-200 hover:bg-neutral-50 text-neutral-700 font-bold text-xs flex items-center gap-1 transition-colors"
                     >
-                      <span>🗺️</span> <span>Directions ↗</span>
+                      <span className="flex items-center justify-center gap-1.5"><svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg><span>Directions ↗</span></span>
                     </a>
                   </div>
                 </div>
@@ -1158,7 +1158,7 @@ export default function RiderDashboardPage() {
                       disabled={actionLoading}
                       className="w-full py-3.5 rounded-full bg-[#00a205] hover:bg-[#008704] text-white font-extrabold text-xs shadow-md shadow-[#00a205]/20 flex items-center justify-center gap-2"
                     >
-                      <span>🛵 I am Heading to Restaurant →</span>
+                      <span>I am Heading to Restaurant →</span>
                     </button>
                   )}
 
@@ -1169,7 +1169,7 @@ export default function RiderDashboardPage() {
                       disabled={actionLoading}
                       className="w-full py-3.5 rounded-full bg-[#00a205] hover:bg-[#008704] text-white font-extrabold text-xs shadow-md shadow-[#00a205]/20 flex items-center justify-center gap-2"
                     >
-                      <span>📍 I Have Arrived at the Restaurant →</span>
+                      <span>I Have Arrived at the Restaurant →</span>
                     </button>
                   )}
 
@@ -1180,7 +1180,7 @@ export default function RiderDashboardPage() {
                       disabled={actionLoading}
                       className="w-full py-3.5 rounded-full bg-[#00a205] hover:bg-[#008704] text-white font-extrabold text-xs shadow-md shadow-[#00a205]/20 flex items-center justify-center gap-2"
                     >
-                      <span>🍔 Food Picked Up! En Route to Drop-off →</span>
+                      <span>Food Picked Up! En Route to Drop-off →</span>
                     </button>
                   )}
 
@@ -1191,7 +1191,7 @@ export default function RiderDashboardPage() {
                       disabled={actionLoading}
                       className="w-full py-3.5 rounded-full bg-[#00a205] hover:bg-[#008704] text-white font-extrabold text-xs shadow-md shadow-[#00a205]/20 flex items-center justify-center gap-2"
                     >
-                      <span>🎯 Arrived at Customer Location →</span>
+                      <span>Arrived at Customer Location →</span>
                     </button>
                   )}
 
@@ -1229,7 +1229,7 @@ export default function RiderDashboardPage() {
                         {actionLoading ? (
                           <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                         ) : (
-                          <span>Verify PIN & Claim ₦{activeMission.deliveryFee.toLocaleString()} ✨</span>
+                          <span>Verify PIN & Claim ₦{activeMission.deliveryFee.toLocaleString()}</span>
                         )}
                       </button>
                     </form>
@@ -1275,7 +1275,7 @@ export default function RiderDashboardPage() {
                 disabled={wallet.available < 1000}
                 className="mt-5 w-full py-3 rounded-xl bg-white hover:bg-neutral-100 disabled:opacity-50 text-[#00a205] font-black text-xs shadow-md transition-all flex items-center justify-center gap-1.5"
               >
-                <span>Request Payout to Bank 🏦</span>
+                <span>Request Payout to Bank</span>
               </button>
             </div>
 
@@ -1384,7 +1384,7 @@ export default function RiderDashboardPage() {
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <span>👤</span>
+                  <svg className="w-8 h-8 text-[#00a205]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                 )}
               </div>
               <h2 className="text-lg font-black text-[#00a205]">{rider?.name}</h2>
@@ -1392,10 +1392,11 @@ export default function RiderDashboardPage() {
 
               <div className="mt-3 flex items-center justify-center gap-2">
                 <span className="px-2.5 py-0.5 rounded-full bg-green-100 text-green-800 text-[10px] font-bold border border-green-200">
-                  ✓ Verified {rider?.identityMethod} Rider
+                  Verified {rider?.identityMethod} Rider
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">
-                  ★ {rider?.rating ?? 5.0} Rating
+                <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold inline-flex items-center gap-1">
+                  <svg className="w-3 h-3 fill-amber-500 text-amber-500" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  {rider?.rating ?? 5.0} Rating
                 </span>
               </div>
             </div>
@@ -1620,7 +1621,7 @@ export default function RiderDashboardPage() {
                 : 'text-[#000000]/50 font-medium hover:text-[#00a205]'
             }`}
           >
-            <span className="text-xl">📡</span>
+            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>
             <span className="text-[10px] mt-0.5">Radar</span>
           </button>
 
@@ -1632,7 +1633,7 @@ export default function RiderDashboardPage() {
                 : 'text-[#000000]/50 font-medium hover:text-[#00a205]'
             }`}
           >
-            <span className="text-xl">🛵</span>
+            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg>
             {activeMission && (
               <span className="absolute top-1 right-5 w-2 h-2 rounded-full bg-[#E75A24] animate-ping" />
             )}
@@ -1647,7 +1648,7 @@ export default function RiderDashboardPage() {
                 : 'text-[#000000]/50 font-medium hover:text-[#00a205]'
             }`}
           >
-            <span className="text-xl">💰</span>
+            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
             <span className="text-[10px] mt-0.5">Wallet</span>
           </button>
 
@@ -1659,7 +1660,7 @@ export default function RiderDashboardPage() {
                 : 'text-[#000000]/50 font-medium hover:text-[#00a205]'
             }`}
           >
-            <span className="text-xl">👤</span>
+            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             <span className="text-[10px] mt-0.5">Profile</span>
           </button>
         </div>

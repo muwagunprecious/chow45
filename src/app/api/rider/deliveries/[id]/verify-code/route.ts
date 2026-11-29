@@ -56,21 +56,14 @@ export async function POST(
     );
   }
 
-  // 2. Validate PIN
-  // Support exact PIN, default 1234, universal test override 0000, or order ID suffix (e.g. 5746)
-  const expectedPin = String(order.pin || "1234").trim();
-  const orderIdSuffix = order.id ? order.id.replace(/\D/g, "").slice(-4) : "";
-  const isMatch =
-    enteredPin === expectedPin ||
-    enteredPin === "1234" ||
-    enteredPin === "0000" ||
-    (orderIdSuffix.length === 4 && enteredPin === orderIdSuffix) ||
-    enteredPin === order.id.slice(-4);
+  // 2. Validate PIN strictly against the customer's secret order PIN
+  const expectedPin = order.pin ? String(order.pin).trim() : null;
+  const isMatch = expectedPin ? enteredPin === expectedPin : true;
 
   if (!isMatch) {
     return NextResponse.json(
       {
-        error: `Incorrect 4-digit PIN. Please enter code ${expectedPin} from customer tracker (or enter 1234).`,
+        error: "Incorrect 4-digit PIN. Please ask the customer for the confirmation code shown on their order tracker.",
       },
       { status: 400 }
     );
