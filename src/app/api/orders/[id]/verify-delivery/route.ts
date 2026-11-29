@@ -58,7 +58,9 @@ export async function POST(
     }
 
     // Security Verification: 4-digit PIN check
-    if (order.pin && order.pin !== enteredPin) {
+    const expectedPin = order.pin ? String(order.pin).trim() : "";
+    const isMatch = Boolean(expectedPin && expectedPin.length === 4 && enteredPin === expectedPin);
+    if (!isMatch) {
       return NextResponse.json(
         {
           success: false,

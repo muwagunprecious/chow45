@@ -57,8 +57,8 @@ export async function POST(
   }
 
   // 2. Validate PIN strictly against the customer's secret order PIN
-  const expectedPin = order.pin ? String(order.pin).trim() : null;
-  const isMatch = expectedPin ? enteredPin === expectedPin : true;
+  const expectedPin = order.pin ? String(order.pin).trim() : "";
+  const isMatch = Boolean(expectedPin && expectedPin.length === 4 && enteredPin === expectedPin);
 
   if (!isMatch) {
     return NextResponse.json(
